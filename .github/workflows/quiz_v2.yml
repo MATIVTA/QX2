@@ -19,6 +19,7 @@ on:
           - fixlink
           - rolecheck
           - rolesweep
+          - fixrank
 
 permissions:
   contents: write # guardar bank_queue.csv / queue.csv / state.json / ranking.csv / optins.json
