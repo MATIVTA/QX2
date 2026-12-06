@@ -2,13 +2,10 @@ name: Publicar desafío diario
 
 on:
   schedule:
-    # 7:00am hora de Chile continental (actualmente UTC-4, horario de invierno) = 11:00 UTC
-    # -> publica el desafío + abre la encuesta. Usamos minuto 7 (no en punto) para
-    # evitar la congestión que Github suele tener justo a las horas redondas,
-    # que puede sumar bastante retraso.
+    # ~7-8am hora de Chile = 11:07 UTC (verano) / 7:07 (invierno).
+    # Minuto 7 para evitar la congestión de GitHub en las horas redondas.
     - cron: "7 11 * * *"
-    # 7:00pm hora de Chile continental (12h después, coincide con POLL_DURATION_HOURS)
-    # = 23:00 UTC -> revela la respuesta
+    # ~7-8pm hora de Chile (12h después, coincide con POLL_DURATION_HOURS) -> revela
     - cron: "7 23 * * *"
   workflow_dispatch:
     inputs:
@@ -22,7 +19,7 @@ on:
           - reveal
 
 permissions:
-  contents: write # necesario para que el workflow pueda guardar queue.csv y state.json de vuelta al repo
+  contents: write # guardar bank_queue.csv / queue.csv / state.json / ranking.csv / optins.json
 
 jobs:
   ejecutar:
@@ -36,8 +33,16 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias Node
         run: npm install
+
+      - name: Instalar Python y librerías de recorte
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PyMuPDF y Pillow
+        run: pip install pymupdf pillow
 
       - name: Determinar modo (publish o reveal)
         id: mode
@@ -58,11 +63,11 @@ jobs:
           MODE: ${{ steps.mode.outputs.mode }}
         run: node index.js
 
-      - name: Guardar cambios (queue.csv / state.json)
+      - name: Guardar cambios (colas, estado, ranking, opt-ins)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add queue.csv state.json
+          git add queue.csv bank_queue.csv state.json ranking.csv optins.json
 
           if git diff --quiet --cached; then
             echo "Sin cambios que guardar."
@@ -71,9 +76,6 @@ jobs:
 
           git commit -m "Actualiza cola y estado del desafío diario"
 
-          # Puede que el Apps Script haya escrito en el repo justo mientras
-          # corría este job (ej: alguien editó el Sheet en paralelo). En vez
-          # de fallar, jalamos lo nuevo con rebase y reintentamos el push.
           intentos=5
           hasta_que=$intentos
           while [ $hasta_que -gt 0 ]; do
