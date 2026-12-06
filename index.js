@@ -174,7 +174,7 @@ async function loadStore() {
   const f = await fetch(att.url);
   if (!f.ok) throw new Error(`almacen privado: adjunto ${f.status}`);
   const data = await f.json();
-  return { enabled: true, data: { users: data.users || {}, last: data.last || '' } };
+  return { enabled: true, data: { users: data.users || {}, last: data.last || '', agg: data.agg, done: data.done || [] } };
 }
 
 async function saveStore(store) {
@@ -205,6 +205,57 @@ async function discordREST(pathSuffix, method = 'GET') {
   if (!res.ok) throw new Error(`Discord REST ${method} ${pathSuffix}: ${res.status}`);
   if (res.status === 204) return null;
   return res.json();
+}
+
+// ---------- ranking abierto: votantes, nombre visible y mensaje fijo ----------
+async function pollVoterIds(channelId, messageId, answerId) {
+  const ids = [];
+  let after = '';
+  for (let k = 0; k < 20; k++) {
+    const r = await discordREST(`/channels/${channelId}/messages/${messageId}/polls/answers/${answerId}?limit=100${after ? '&after=' + after : ''}`);
+    const us = (r && r.users) || [];
+    for (const u of us) if (!u.bot) ids.push(u.id);
+    if (us.length < 100) break;
+    after = us[us.length - 1].id;
+  }
+  return ids;
+}
+async function nombreVisible(guildId, id) {
+  try {
+    const r = await restJSON(`/guilds/${guildId}/members/${id}`);
+    if (r.status === 200) return r.data.nick || r.data.user.global_name || r.data.user.username;
+  } catch {}
+  try {
+    const u = await discordREST(`/users/${id}`);
+    return u.global_name || u.username;
+  } catch {}
+  return 'Participante';
+}
+const escMd = (t) => String(t || '').replace(/([\\*_~`|>])/g, '\\$1').replace(/@/g, '@\u200b').replace(/<#/g, '<\u200b#');
+function textoRanking(store) {
+  const medallas = ['🥇', '🥈', '🥉'];
+  const top = Object.values(store.data.users).filter((x) => x.a > 0).sort((x, y) => y.a - x.a).slice(0, 10);
+  const lista = top.length
+    ? top.map((t, i) => `${medallas[i] || `**${i + 1}.**`} ${escMd(t.u)} · ${t.a} ${t.a === 1 ? 'punto' : 'puntos'}`).join('\n')
+    : 'Todavía no hay puntajes. Vota en <#1531136613885673533> cada día y aparecerás aquí.';
+  const ag = store.data.agg;
+  const comunidad = ag && ag.votos > 0 ? `\n\nComunidad: ${ag.dias} desafíos revelados, ${Math.round((ag.aciertos / ag.votos) * 100)}% de acierto en total.` : '';
+  return `🏆 **Ranking de PAES X**\nCada desafío que aciertas suma 1 punto. Cuenta todo el que vota, no hay que inscribirse. Es acumulado, sin reinicio, y se actualiza después de cada respuesta.\n\n${lista}${comunidad}`;
+}
+async function updateRankingPin(store) {
+  const body = JSON.stringify({ content: textoRanking(store), allowed_mentions: { parse: [] } });
+  const h = { ...botHeaders(), 'Content-Type': 'application/json' };
+  const pin = await getRankingMessage();
+  if (pin && pin.author && pin.author.bot) {
+    const res = await fetch(`https://discord.com/api/v10/channels/${RANKING_CHANNEL_ID}/messages/${pin.id}`, { method: 'PATCH', headers: h, body });
+    if (!res.ok) throw new Error(`ranking pin PATCH ${res.status}`);
+  } else {
+    const res = await fetch(`https://discord.com/api/v10/channels/${RANKING_CHANNEL_ID}/messages`, { method: 'POST', headers: h, body });
+    if (!res.ok) throw new Error(`ranking pin POST ${res.status}`);
+    const m = await res.json();
+    await fetch(`https://discord.com/api/v10/channels/${RANKING_CHANNEL_ID}/pins/${m.id}`, { method: 'PUT', headers: botHeaders() });
+  }
+  console.log('ranking: mensaje fijo actualizado');
 }
 
 // Mensaje fijo de inscripcion al ranking: el fijado del canal de ranking (si no hay, el ultimo)
@@ -261,59 +312,40 @@ async function revealPreviousAnswer(client, state) {
     }
   } catch (err) { console.error('No se pudieron leer los resultados agregados:', err); }
 
-  // Inscripcion al ranking: rol "Ranking" (lo elige cada persona en Canales y roles)
-  const optins = {};
-  let optinsOk = false;
-  try {
-    const guildId = await guildIdDe(p.channelId);
-    const roles = await restJSON(`/guilds/${guildId}/roles`);
-    const rolRanking = roles.status === 200 ? roles.data.find((r) => r.name === 'Ranking') : null;
-    if (rolRanking) {
-      let after = '0';
-      for (;;) {
-        const r = await restJSON(`/guilds/${guildId}/members?limit=1000&after=${after}`);
-        if (r.status !== 200) throw new Error(`miembros: ${r.status}`);
-        if (!r.data.length) break;
-        for (const m of r.data) { if (!m.user.bot && m.roles.includes(rolRanking.id)) optins[m.user.id] = m.user.username; }
-        after = r.data[r.data.length - 1].user.id;
-        if (r.data.length < 1000) break;
-      }
-      optinsOk = true;
-    }
-  } catch (err) { console.error('No se pudieron leer las inscripciones del ranking:', err); }
-
-  // Votantes de la alternativa correcta (solo se muestran los inscritos)
+  // Ranking abierto: cuentan TODOS los que votan la alternativa correcta (ids solo en el almacen privado)
+  const optins = {}; // id -> nombre visible
   let aciertosInscritos = [];
+  let votantesOk = false;
   try {
     const correctId = ANSWER_LABELS.indexOf(p.answer) + 1;
-    const voters = await discordREST(`/channels/${p.channelId}/messages/${p.messageId}/polls/answers/${correctId}?limit=100`);
-    const voterIds = new Set((voters?.users || []).map((u) => u.id));
-    aciertosInscritos = Object.keys(optins).filter((id) => voterIds.has(id));
+    const guildId = await guildIdDe(p.channelId);
+    const ids = await pollVoterIds(p.channelId, p.messageId, correctId);
+    for (const id of ids) optins[id] = await nombreVisible(guildId, id);
+    aciertosInscritos = ids;
+    votantesOk = true;
   } catch (err) { console.error('No se pudieron leer los votantes:', err); }
 
-  // Ranking acumulado (solo inscritos), guardado en el almacen privado
+  // Ranking acumulado (todos los votantes), guardado en el almacen privado
   const fecha = new Date().toLocaleDateString('es-CL');
   let store = { enabled: false, data: { users: {}, last: '' } };
   try {
     store = await loadStore();
-    let changed = false;
-    if (store.enabled && optinsOk) {
-      for (const id of Object.keys(store.data.users)) {
-        if (!optins[id]) { delete store.data.users[id]; changed = true; } // quito la reaccion: sale del ranking
-      }
-    }
-    if (store.enabled && store.data.last !== fecha) {
+    if (store.enabled && votantesOk && store.data.last !== fecha) {
       for (const id of aciertosInscritos) {
         const r = store.data.users[id] || (store.data.users[id] = { u: optins[id], a: 0 });
         r.u = optins[id];
         r.a++;
       }
+      const ag = store.data.agg || (store.data.agg = { dias: 0, votos: 0, aciertos: 0 });
+      ag.dias++;
+      if (aggregate) { ag.votos += aggregate.total; ag.aciertos += aggregate.correctCount; }
       store.data.last = fecha;
-      changed = true;
+      await saveStore(store);
     }
-    if (changed) await saveStore(store);
   } catch (err) { console.error('Ranking acumulado no disponible (se muestra solo el diario):', err); store = { enabled: false, data: { users: {}, last: '' } }; }
+  try { if (store.enabled) await updateRankingPin(store); } catch (err) { console.error('No se pudo actualizar el mensaje fijo del ranking:', err); }
   const top = Object.values(store.data.users).map((x) => ({ username: x.u, aciertos: x.a })).filter((x) => x.aciertos > 0).sort((x, y) => y.aciertos - x.aciertos).slice(0, 5);
+
 
   // Armar el mensaje de revelado
   const lines = [];
@@ -327,12 +359,12 @@ async function revealPreviousAnswer(client, state) {
     lines.push('No hubo votos esta vez. 👀');
   }
   if (aciertosInscritos.length) {
-    lines.push(`🏅 Aciertos de hoy (inscritos): ${aciertosInscritos.map((id) => `@${optins[id]}`).join(', ')}`);
+    lines.push(`🏅 Aciertos de hoy: ${aciertosInscritos.map((id) => optins[id]).join(', ')}`);
   }
   if (top.length) {
-    lines.push('🏆 Ranking general (inscritos): ' + top.map((t, i) => `${i + 1}. @${t.username} (${t.aciertos})`).join(' · '));
+    lines.push('🏆 Ranking general: ' + top.map((t, i) => `${i + 1}. ${t.username} (${t.aciertos})`).join(' · '));
   }
-  lines.push('¿Quieres aparecer en el ranking? Elige el rol Ranking en Canales y roles (si lo quitas, sales del ranking).');
+  lines.push('Todos los que votan suman puntos. Ranking completo en <#1578990584977301615>.');
   if (p.fuenteLinea) lines.push(p.fuenteLinea.replace(/https?:\/\/(www\.)?psulibros\.cl\/?/g, PSU_LIBROS_ENSAYO1_URL));
 
   try { await channel.send(lines.join('\n')); } catch (err) {
@@ -584,7 +616,7 @@ client.once('ready', async () => {
     } else if (mode === 'fixrank') {
       const pin = await getRankingMessage();
       if (!pin || !pin.author || pin.author.id !== client.user.id) throw new Error('el mensaje fijado no es del bot');
-      const txt = '🏆 **Ranking de PAES X**\nEs opcional y por diversión. Para entrar, elige el rol **Ranking** en Canales y roles (si lo quitas, sales). Cada día, al revelar la respuesta del desafío, se muestran los aciertos de quienes están en el ranking y el ranking general.';
+      const txt = '🏆 **Ranking de PAES X**\nCada desafío que aciertas suma 1 punto. Cuenta todo el que vota en <#1531136613885673533>, no hay que inscribirse. Es acumulado, sin reinicio. Aquí se publica la tabla después de cada respuesta.';
       const res = await fetch(`https://discord.com/api/v10/channels/${RANKING_CHANNEL_ID}/messages/${pin.id}`, { method: 'PATCH', headers: { ...botHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ content: txt }) });
       if (!res.ok) throw new Error(`fixrank PATCH ${res.status}`);
       console.log('fixrank: mensaje fijado actualizado');
@@ -600,6 +632,38 @@ client.once('ready', async () => {
       const fin = await loadStore();
       if (fin.data.users['0']) throw new Error('ranktest: no se restauro');
       console.log('ranktest OK: lectura/escritura/restauracion del almacen privado');
+    } else if (mode === 'rankbackfill' || mode === 'rankpreview' || mode === 'rankpublish') {
+      const store = await loadStore();
+      if (!store.enabled) throw new Error('RANKING_STORE_CHANNEL_ID no configurado');
+      if (mode === 'rankbackfill') {
+        const ch = process.env.CHANNEL_ID, mid = '1579080526831288342';
+        if ((store.data.done || []).includes('2026-12-06')) {
+          console.log('rankbackfill: ya aplicado');
+        } else {
+          const guildId = await guildIdDe(ch);
+          const ids = await pollVoterIds(ch, mid, 2);
+          for (const id of ids) {
+            const r = store.data.users[id] || (store.data.users[id] = { u: '', a: 0 });
+            r.u = await nombreVisible(guildId, id);
+            r.a++;
+          }
+          const msg = await discordREST(`/channels/${ch}/messages/${mid}`);
+          const counts = (msg && msg.poll && msg.poll.results && msg.poll.results.answer_counts) || [];
+          const tot = counts.reduce((a, c) => a + c.count, 0);
+          const ok = (counts.find((c) => c.id === 2) || { count: 0 }).count;
+          const ag = store.data.agg || (store.data.agg = { dias: 0, votos: 0, aciertos: 0 });
+          ag.dias++; ag.votos += tot; ag.aciertos += ok;
+          store.data.done = [...(store.data.done || []), '2026-12-06'];
+          await saveStore(store);
+          console.log(`rankbackfill: votantes correctos=${ids.length} votos=${tot}`);
+        }
+      }
+      if (mode === 'rankpublish') {
+        await updateRankingPin(store);
+      } else {
+        const f = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages`, { method: 'POST', headers: { ...botHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ content: 'VISTA PREVIA (privada) del mensaje de ranking:\n\n' + textoRanking(store), allowed_mentions: { parse: [] } }) });
+        console.log('rankpreview POST ' + f.status);
+      }
     } else if (mode === 'auto') {
         await autoRun(client);
       } else if (mode === 'reveal') {
