@@ -20,6 +20,9 @@ const j=async(u,o)=>{const r=await fetch(API+u,Object.assign({headers:H},o||{}))
  const teo=chs.filter(c=>/teoria-/.test(c.name));
  const sh=s=>String(s||'').slice(0,700).replace(/\n/g,'\\n');
  const botMsgs=async ch=>{const l=(await j(`/channels/${ch}/messages?limit=50`)).t;return Array.isArray(l)?l.filter(m=>m.author&&m.author.id===me.id):[]};
+ const quien=async(nm,ch)=>{const l=(await j(`/channels/${ch}/messages?limit=20`)).t;if(!Array.isArray(l)){console.log(nm,'error',JSON.stringify(l).slice(0,100));return}console.log(nm,'msgs',l.length,'me',me.id,'|',l.map(m=>m.id+':'+(m.author.bot?m.author.username+'#'+m.author.id:'humano')+(m.webhook_id?'(wh)':'')+(m.pinned?'(pin)':'')+':'+sh(m.content).slice(0,60)+'|emb'+m.embeds.length).join(' ; '))};
+ await quien('bienvenida',WEL);
+ for(const c of teo)await quien(c.name,c.id);
  const wm=await botMsgs(WEL);
  console.log('bienvenida bot msgs:',wm.length);
  wm.forEach(m=>console.log(' ',m.id,'content:',sh(m.content),'| embeds:',m.embeds.map(e=>sh(e.title)+' / '+sh(e.description)).join(' ## ')));
