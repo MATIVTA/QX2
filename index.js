@@ -421,6 +421,65 @@ async function postNextChallenge(client) {
   console.log(`Desafio publicado. Respuesta guardada: ${answer} (${alternativesCount} alternativas)`);
 }
 
+// ---------- rol base "Miembro" (todos los humanos); sin pings, sin permisos ----------
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+async function restJSON(pathSuffix, method = 'GET', body, reason) {
+  for (let intento = 0; intento < 4; intento++) {
+    const headers = { Authorization: `Bot ${process.env.DISCORD_TOKEN}` };
+    if (body) headers['Content-Type'] = 'application/json';
+    if (reason) headers['X-Audit-Log-Reason'] = encodeURIComponent(reason);
+    const res = await fetch(`https://discord.com/api/v10${pathSuffix}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    if (res.status === 429) { const j = await res.json().catch(() => ({})); await sleepMs(((j.retry_after || 1) + 0.2) * 1000); continue; }
+    if (res.status === 204) return { status: 204 };
+    const text = await res.text();
+    let data = null; try { data = JSON.parse(text); } catch { data = text; }
+    return { status: res.status, data };
+  }
+  return { status: 429, data: null };
+}
+async function guildIdDe(channelId) {
+  const r = await restJSON(`/channels/${channelId}`);
+  if (r.status !== 200) throw new Error(`no se pudo leer el canal ${channelId}: ${r.status}`);
+  return r.data.guild_id;
+}
+// Cuenta y asigna el rol Miembro. Solo imprime numeros (los logs de Actions son publicos).
+async function sweepMiembro({ dryRun = false } = {}) {
+  const guildId = await guildIdDe(process.env.CHANNEL_ID);
+  const roles = await restJSON(`/guilds/${guildId}/roles`);
+  if (roles.status !== 200) throw new Error(`roles: ${roles.status}`);
+  const miembro = roles.data.find((r) => r.name === 'Miembro');
+  if (!miembro) throw new Error('No existe el rol Miembro');
+  const yo = await restJSON(`/guilds/${guildId}/members/@me`);
+  const misRoles = yo.status === 200 ? roles.data.filter((r) => yo.data.roles.includes(r.id)) : [];
+  const perms = misRoles.reduce((a, r) => a | BigInt(r.permissions), 0n);
+  const puedeRoles = Boolean(perms & 0x10000000n) || Boolean(perms & 0x8n);
+  const miPos = Math.max(0, ...misRoles.map((r) => r.position));
+  console.log(`bot: manage_roles=${puedeRoles} posicion=${miPos} posicion_miembro=${miembro.position}`);
+  let after = '0'; const miembros = [];
+  for (;;) {
+    const r = await restJSON(`/guilds/${guildId}/members?limit=1000&after=${after}`);
+    if (r.status !== 200) throw new Error(`listar miembros: ${r.status} (falta el intent de Server Members?)`);
+    if (!r.data.length) break;
+    miembros.push(...r.data);
+    after = r.data[r.data.length - 1].user.id;
+    if (r.data.length < 1000) break;
+  }
+  const humanos = miembros.filter((m) => !m.user.bot);
+  const sinRol = humanos.filter((m) => m.roles.length === 0);
+  const sinMiembro = humanos.filter((m) => !m.roles.includes(miembro.id));
+  console.log(`miembros=${miembros.length} humanos=${humanos.length} sin_ningun_rol=${sinRol.length} sin_rol_Miembro=${sinMiembro.length}`);
+  if (dryRun) return { total: humanos.length, sinRol: sinRol.length, sinMiembro: sinMiembro.length, asignados: 0, fallos: 0 };
+  if (!puedeRoles) throw new Error('El bot no tiene Manage Roles');
+  let asignados = 0, fallos = 0;
+  for (const m of sinMiembro) {
+    const r = await restJSON(`/guilds/${guildId}/members/${m.user.id}/roles/${miembro.id}`, 'PUT', undefined, 'Rol base Miembro');
+    if (r.status === 204) asignados++; else fallos++;
+    await sleepMs(350);
+  }
+  console.log(`rolesweep: asignados=${asignados} fallos=${fallos}`);
+  return { total: humanos.length, sinRol: sinRol.length, sinMiembro: sinMiembro.length, asignados, fallos };
+}
+
 // ---------- arranque ----------
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });
 
@@ -428,7 +487,11 @@ client.once('ready', async () => {
   console.log(`Bot conectado como ${client.user.tag}`);
   const mode = (process.env.MODE || 'publish').toLowerCase();
   try {
-    if (mode === 'fixlink') {
+    if (mode === 'rolecheck') {
+      await sweepMiembro({ dryRun: true });
+    } else if (mode === 'rolesweep') {
+      await sweepMiembro();
+    } else if (mode === 'fixlink') {
       const ch = process.env.CHANNEL_ID;
       const msgs = await discordREST(`/channels/${ch}/messages?limit=30`);
       let n = 0;
