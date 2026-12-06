@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-ciencias-quimica-jeg-q03-dmvc-q54,ciencias-quimica,2024,jeg-q03-dmvc,54,4,A,PDV,https://drive.google.com/uc?export=download&id=1VuAWTf6FQ6vRCu_IQMJtgc17guX480fW,https://pdv.cl,"[[30,329.9,747.0]]"
 ciencias-quimica-2024-regular-q62,ciencias-quimica,2024,regular,62,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-quimica-p2024,"[[43,63.3,374.6]]"
 pdv-ciencias-fisica-jeg-f03-dmvc-q54,ciencias-fisica,2024,jeg-f03-dmvc,54,4,A,PDV,https://drive.google.com/uc?export=download&id=1pGg-280U_cVFRAyOnkDI5DeXdBVDSrMF,https://pdv.cl,"[[30,329.0,747.0]]"
 ciencias-tp-2024-regular-q63,ciencias-tp,2024,regular,63,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-tp-p2024,"[[42,357.0,672.1],[43,52,82]]"
@@ -181,3 +180,4 @@ pdv-ciencias-quimica-jeg-q03-dmvc-q73,ciencias-quimica,2024,jeg-q03-dmvc,73,4,D,
 m2-2025-invierno-q53,m2,2025,invierno,53,5,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-17-paes-invierno-oficial-matematica2-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-17-paes-invierno-competencia-matematica2-p2025,"[[44,66.0,441.8],[45,52,82]]"
 pdv-ciencias-fisica-jeg-f03-dmvc-q73,ciencias-fisica,2024,jeg-f03-dmvc,73,4,B,PDV,https://drive.google.com/uc?export=download&id=1pGg-280U_cVFRAyOnkDI5DeXdBVDSrMF,https://pdv.cl,"[[40,63.0,425.6]]"
 ciencias-quimica-2024-regular-q75,ciencias-quimica,2024,regular,75,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-quimica-p2024,"[[50,262.2,412.5],[51,52,82]]"
+pdv-m1-jeg-ma1-03-dmvc-q39,m1,2024,jeg-ma1-03-dmvc,39,4,C,PDV,https://drive.google.com/uc?export=download&id=1PvQiTv7uU7xvN-Q1CUgozpvvJudB4ECi,https://pdv.cl,"[[17,318.3,512.4]]"

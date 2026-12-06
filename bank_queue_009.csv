@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-m2-jeg-ma2-03-dmvc-q46,m2,2024,jeg-ma2-03-dmvc,46,5,E,PDV,https://drive.google.com/uc?export=download&id=1laV8GEcxVXJ0FpiNW1Joop9DBrLXrbwc,https://pdv.cl,"[[23,537.1,747.0]]"
 ciencias-biologia-2024-regular-q26,ciencias-biologia,2024,regular,26,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-biologia-p2024,"[[18,234.6,527.5],[19,52,82]]"
 pdv-ciencias-quimica-jeg-q02-dmvc-q76,ciencias-quimica,2024,jeg-q02-dmvc,76,4,A,PDV,https://drive.google.com/uc?export=download&id=1wC3ai4HTja103RzITZs42DjlEub1Ss-v,https://pdv.cl,"[[44,63.0,304.0]]"
 historia-2024-regular-q42,historia,2024,regular,42,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-29-paes-regular-oficial-historia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-29-paes-regular-historia-p2024,"[[30,60.1,254.2],[31,52,82]]"
@@ -181,3 +180,4 @@ m1-2024-regular-q55,m1,2024,regular,55,4,C,DEMRE,https://demre.cl/publicaciones/
 pdv-m2-jeg-ma2-04-dmvc-q10,m2,2024,jeg-ma2-04-dmvc,10,4,A,PDV,https://drive.google.com/uc?export=download&id=1cJacIe9UfQGx9937ZCnVlsxZwYcV3ww5,https://pdv.cl,"[[6,63.0,194.7]]"
 pdv-ciencias-quimica-jeg-q03-dmvc-q15,ciencias-quimica,2024,jeg-q03-dmvc,15,4,B,PDV,https://drive.google.com/uc?export=download&id=1VuAWTf6FQ6vRCu_IQMJtgc17guX480fW,https://pdv.cl,"[[9,62.7,398.7]]"
 ciencias-biologia-2024-regular-q38,ciencias-biologia,2024,regular,38,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-biologia-p2024,"[[26,400.1,657.7],[27,52,82]]"
+pdv-ciencias-fisica-jeg-f03-dmvc-q15,ciencias-fisica,2024,jeg-f03-dmvc,15,4,B,PDV,https://drive.google.com/uc?export=download&id=1pGg-280U_cVFRAyOnkDI5DeXdBVDSrMF,https://pdv.cl,"[[9,63.0,399.0]]"
