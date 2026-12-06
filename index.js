@@ -178,9 +178,16 @@ async function revealPreviousAnswer(client, state) {
     }
   } catch (err) { console.error('No se pudieron leer los resultados agregados:', err); }
 
-  // Opt-in: quien comenta "me sumo" en el hilo queda inscrito en el ranking
+  // Opt-in: reaccion 🏅 en la encuesta o comentario "me sumo" en el hilo
   const optins = loadOptins();
   let newOptins = 0;
+  try {
+    const reactivos = await discordREST(`/channels/${p.channelId}/messages/${p.messageId}/reactions/${encodeURIComponent('🏅')}?limit=100`);
+    for (const u of reactivos || []) {
+      if (u.bot) continue;
+      if (!optins[u.id]) { optins[u.id] = u.username; newOptins++; }
+    }
+  } catch (err) { console.error('No se pudieron leer las reacciones:', err); }
   if (p.threadId) {
     try {
       const threadMsgs = await discordREST(`/channels/${p.threadId}/messages?limit=100`);
@@ -240,7 +247,7 @@ async function revealPreviousAnswer(client, state) {
   if (top.length) {
     lines.push('🏆 Ranking general (inscritos): ' + top.map((t, i) => `${i + 1}. @${t.username} (${t.aciertos})`).join(' · '));
   }
-  lines.push('¿Quieres aparecer en el ranking? Comenta **me sumo** en el hilo del desafío (una sola vez basta).');
+  lines.push('¿Quieres aparecer en el ranking? Marca la reacción 🏅 en la encuesta o comenta **me sumo** en el hilo (una sola vez basta).');
   if (p.fuenteLinea) lines.push(p.fuenteLinea);
 
   try { await channel.send(lines.join('\n')); } catch (err) {
@@ -336,7 +343,13 @@ async function postNextChallenge(client) {
     },
   });
 
-  // 3) Hilo de debate enlazado a la encuesta
+  // 3) Reaccion fija de inscripcion al ranking: quien la marca queda inscrito
+  try {
+    await pollMessage.react('🏅');
+    await channel.send('🏅 Marca la reacción 🏅 en la encuesta (o comenta **me sumo** en el hilo) para entrar al ranking de aciertos.');
+  } catch (err) { console.error('No se pudo agregar la reaccion de inscripcion:', err); }
+
+  // 4) Hilo de debate enlazado a la encuesta
   const thread = await pollMessage.startThread({
     name: threadName,
     autoArchiveDuration: 1440,
@@ -350,7 +363,7 @@ async function postNextChallenge(client) {
   }
   if (threadCreatedMessage) await threadCreatedMessage.delete();
 
-  // 4) Guardar estado y avanzar la cola correspondiente
+  // 5) Guardar estado y avanzar la cola correspondiente
   state.pending = {
     messageId: pollMessage.id,
     channelId: channel.id,
