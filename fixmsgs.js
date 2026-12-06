@@ -1,18 +1,14 @@
-// Enlaza la tabla de transformacion especifica en las bibliotecas (edita embeds del bot en su lugar).
-const H={Authorization:`Bot ${process.env.DISCORD_TOKEN}`,'Content-Type':'application/json'};
+// Elimina SOLO los 5 canales teoria-X (autorizado por Matias; respaldo ya guardado).
+const H={Authorization:`Bot ${process.env.DISCORD_TOKEN}`};
 const API='https://discord.com/api/v10';
-const GEN='https://demre.cl/paes/factores-seleccion/tabla-transformacion-puntajes';
-const P={'1579164878415990925':'-paes-regular-p2026-m2','1579164922913234964':'-paes-regular-p2026-ciencias','1579164970141090014':'-paes-regular-p2026-competencia-lectora'};
+const G='1520940076614553650';
+const T={m1:'1520940559806627981',m2:'1520940573291188275',ciencias:'1520940585714716673',lenguaje:'1520940603742097448',historia:'1520940616694108372'};
 (async()=>{
- for(const [ch,suf] of Object.entries(P)){
-  const r=await fetch(`${API}/channels/${ch}/messages?limit=20`,{headers:H});const ms=await r.json();
-  const m=ms.find(x=>x.embeds&&x.embeds.length&&x.author.bot&&!x.webhook_id)||ms.find(x=>x.embeds&&x.embeds.length);
-  if(!m){console.log(ch,'sin mensaje');continue;}
-  const s=JSON.stringify(m.embeds);
-  const re=new RegExp(GEN.replace(/[.\/-]/g,'\\$&')+'(?![-a-z0-9])','g');
-  const n=(s.match(re)||[]).length;
-  const embeds=JSON.parse(s.replace(re,GEN+suf));
-  const p=await fetch(`${API}/channels/${ch}/messages/${m.id}`,{method:'PATCH',headers:H,body:JSON.stringify({embeds})});
-  console.log(ch,m.id,'reemplazos',n,'PATCH',p.status);
+ for(const [k,id] of Object.entries(T)){
+  const g=await fetch(`${API}/channels/${id}`,{headers:H});const c=await g.json();
+  if(!/teoria-/.test(c.name||'')){console.log(k,'nombre inesperado, no se borra',c.name);continue;}
+  const d=await fetch(`${API}/channels/${id}`,{method:'DELETE',headers:H});console.log(k,c.name,'DELETE',d.status);
  }
+ const r=await fetch(`${API}/guilds/${G}/channels`,{headers:H});const cs=await r.json();
+ console.log('quedan teoria:',cs.filter(c=>/teoria/.test(c.name)).length,'canales total',cs.length);
 })();
