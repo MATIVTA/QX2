@@ -212,7 +212,7 @@ async function pollVoterIds(channelId, messageId, answerId) {
   const ids = [];
   let after = '';
   for (let k = 0; k < 20; k++) {
-    const r = await discordREST(`/channels/${channelId}/messages/${messageId}/polls/answers/${answerId}?limit=100${after ? '&after=' + after : ''}`);
+    const r = await discordREST(`/channels/${channelId}/polls/${messageId}/answers/${answerId}?limit=100${after ? '&after=' + after : ''}`);
     const us = (r && r.users) || [];
     for (const u of us) if (!u.bot) ids.push(u.id);
     if (us.length < 100) break;
@@ -646,7 +646,7 @@ client.once('ready', async () => {
         } else {
           const guildId = await guildIdDe(ch);
           for (const aid of [1, 2, 3, 4]) {
-            const rr = await fetch(`https://discord.com/api/v10/channels/${ch}/messages/${mid}/polls/answers/${aid}?limit=100`, { headers: botHeaders() });
+            const rr = await fetch(`https://discord.com/api/v10/channels/${ch}/polls/${mid}/answers/${aid}?limit=100`, { headers: botHeaders() });
             let n = -1; try { n = ((await rr.json()).users || []).length; } catch {}
             console.log(`depuracion respuesta ${aid}: status ${rr.status} votantes ${n}`);
           }
