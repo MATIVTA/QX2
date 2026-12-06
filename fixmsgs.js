@@ -90,4 +90,20 @@ const j=async(u,o)=>{const r=await fetch(API+u,Object.assign({headers:H},o||{}))
    if(pm&&pm.id){const pr=await j(`/channels/${nc.id}/pins/${pm.id}`,{method:'PUT'});console.log('pin',pr.s,'canal',nc.id,'parent',nc.parent_id)}
   }
  }
+
+ if(MODE==='deshacer'){
+  for(const d of duda){
+   const ms=await botMsgs(d.id);
+   for(const m of ms.filter(m=>(m.content||'').includes('dudas rápidas de 1 o 2 líneas'))){const r=await fetch(`${API}/channels/${d.id}/messages/${m.id}`,{method:'DELETE',headers:H});console.log(d.name,'borrar puntero',r.status)}
+   const r=await j('/channels/'+d.id,{method:'PATCH',body:JSON.stringify({topic:''})});console.log(d.name,'topic vacio',r.s);
+  }
+  for(const f of foro){
+   const k=keyOf(f.name);const d=duda.find(x=>keyOf(x.name)===k);
+   const pre='Dudas con ejercicio o foto, y práctica. Para dudas rápidas de 1 o 2 líneas, usa '+(d?d.name.split('・').pop():'dudas')+'.';
+   const old=f.topic||'';
+   if(!old.startsWith(pre)){console.log(f.name,'sin prefijo, no toco');continue}
+   const nt=old.slice(pre.length).replace(/^\n\n/,'');
+   const r=await j('/channels/'+f.id,{method:'PATCH',body:JSON.stringify({topic:nt})});console.log(f.name,'restaurado',r.s,'largo',nt.length);
+  }
+ }
 })();
