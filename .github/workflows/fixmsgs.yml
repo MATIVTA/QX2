@@ -9,6 +9,7 @@ on:
           - ver
           - aplicar
           - dudas
+          - nuevo
 jobs:
   fix:
     runs-on: ubuntu-latest
