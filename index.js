@@ -11,7 +11,6 @@ const {
 } = require('discord.js');
 
 const QUEUE_PATH = path.join(__dirname, 'queue.csv');
-const BANK_QUEUE_PATH = path.join(__dirname, 'bank_queue.csv');
 const STATE_PATH = path.join(__dirname, 'state.json');
 const RANKING_PATH = path.join(__dirname, 'ranking.csv');
 const OPTINS_PATH = path.join(__dirname, 'optins.json');
@@ -80,21 +79,35 @@ function saveQueue(queue) {
   fs.writeFileSync(QUEUE_PATH, 'image,answer\n' + queue.map((i) => `${i.image},${i.answer}`).join('\n') + (queue.length ? '\n' : ''));
 }
 
-// bank_queue.csv: cola generada del banco de preguntas (DEMRE + fuentes con permiso)
+// bank_queue_NNN.csv: cola generada del banco (DEMRE + fuentes con permiso),
+// dividida en trozos para poder editarla desde la web de GitHub.
 const BANK_HEADER = ['id','materia','proceso','examen','numero','alternativas','respuesta','fuente_nombre','doc_url','pagina_url','rects'];
+const BANK_CHUNK_COUNT = 5;
+function bankQueueFiles() {
+  return fs.readdirSync(__dirname).filter((f) => /^bank_queue_\d+\.csv$/.test(f)).sort();
+}
 function loadBankQueue() {
-  if (!fs.existsSync(BANK_QUEUE_PATH)) return [];
-  const rows = parseCSV(fs.readFileSync(BANK_QUEUE_PATH, 'utf8'));
-  if (rows.length < 2) return [];
-  const header = rows[0];
-  return rows.slice(1).filter((r) => r.length === header.length).map((r) => {
-    const obj = {};
-    header.forEach((h, i) => { obj[h] = r[i]; });
-    return obj;
-  });
+  const items = [];
+  for (const f of bankQueueFiles()) {
+    const rows = parseCSV(fs.readFileSync(path.join(__dirname, f), 'utf8'));
+    if (rows.length < 2) continue;
+    const header = rows[0];
+    for (const r of rows.slice(1)) {
+      if (r.length !== header.length) continue;
+      const obj = {};
+      header.forEach((h, i) => { obj[h] = r[i]; });
+      items.push(obj);
+    }
+  }
+  return items;
 }
 function saveBankQueue(items) {
-  fs.writeFileSync(BANK_QUEUE_PATH, toCSV([BANK_HEADER, ...items.map((i) => BANK_HEADER.map((h) => i[h]))]));
+  const perChunk = Math.max(1, Math.ceil(Math.max(items.length, 1) / BANK_CHUNK_COUNT));
+  for (let c = 0; c < BANK_CHUNK_COUNT; c++) {
+    const slice = items.slice(c * perChunk, (c + 1) * perChunk);
+    const fname = path.join(__dirname, `bank_queue_${String(c + 1).padStart(3, '0')}.csv`);
+    fs.writeFileSync(fname, toCSV([BANK_HEADER, ...slice.map((i) => BANK_HEADER.map((h) => i[h]))]));
+  }
 }
 
 function loadState() { return readJSON(STATE_PATH, { pending: null }); }
