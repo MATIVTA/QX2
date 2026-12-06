@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-ciencias-tp-2025-invierno-q08,ciencias-tp,2025,invierno,8,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-tp-p2025,"[[6,343.2,493.5],[7,52,82]]"
 pdv-m2-jeg-ma2-05-dmvc-q33,m2,2024,jeg-ma2-05-dmvc,33,4,D,PDV,https://drive.google.com/uc?export=download&id=1ZZFJthOotg9YkFY4NfTraa3k530SVxD6,https://pdv.cl,"[[15,64.9,324.8]]"
 ciencias-fisica-2025-invierno-q08,ciencias-fisica,2025,invierno,8,5,E,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-fisica-p2025,"[[5,232.8,433.8],[6,52,82]]"
 pdv-ciencias-quimica-jeg-q04-dmvc-q13,ciencias-quimica,2024,jeg-q04-dmvc,13,4,C,PDV,https://drive.google.com/uc?export=download&id=1rkRlydLRXtOELRToSEcnTI48xRqRPCO5,https://pdv.cl,"[[8,62.7,243.1]]"
@@ -181,3 +180,4 @@ ciencias-quimica-2025-invierno-q20,ciencias-quimica,2025,invierno,20,5,D,DEMRE,h
 pdv-m2-jeg-ma2-05-dmvc-q52,m2,2024,jeg-ma2-05-dmvc,52,5,C,PDV,https://drive.google.com/uc?export=download&id=1ZZFJthOotg9YkFY4NfTraa3k530SVxD6,https://pdv.cl,"[[23,63.0,231.2]]"
 ciencias-tp-2025-invierno-q20,ciencias-tp,2025,invierno,20,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-tp-p2025,"[[15,275.4,454.7],[16,52,82]]"
 pdv-ciencias-quimica-jeg-q04-dmvc-q32,ciencias-quimica,2024,jeg-q04-dmvc,32,4,C,PDV,https://drive.google.com/uc?export=download&id=1rkRlydLRXtOELRToSEcnTI48xRqRPCO5,https://pdv.cl,"[[17,62.7,315.9]]"
+ciencias-fisica-2025-invierno-q21,ciencias-fisica,2025,invierno,21,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-fisica-p2025,"[[14,61.5,612.9],[15,52,82]]"

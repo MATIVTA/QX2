@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-m1-jeg-ma1-01-dmvc-q33,m1,2024,jeg-ma1-01-dmvc,33,4,C,PDV,https://drive.google.com/uc?export=download&id=1ihSvU9ZZn9au1Uny3PbzhZCQlP_pivlP,https://pdv.cl,"[[13,69.9,220.6]]"
 ciencias-tp-2024-invierno-q64,ciencias-tp,2024,invierno,64,4,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-tp-p2024,"[[43,289.8,519.7],[44,52,82]]"
 pdv-ciencias-biologia-jeg-b02-dmvc-q18,ciencias-biologia,2024,jeg-b02-dmvc,18,4,A,PDV,https://drive.google.com/uc?export=download&id=1QVarjMsONaExOtliPo2sHQcOka0RXSbN,https://pdv.cl,"[[14,63.0,556.5]]"
 ciencias-fisica-2024-invierno-q64,ciencias-fisica,2024,invierno,64,5,A,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-fisica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-fisica-p2024,"[[43,332.4,508.5],[44,52,82]]"
@@ -181,3 +180,4 @@ pdv-m1-jeg-ma1-01-dmvc-q52,m1,2024,jeg-ma1-01-dmvc,52,4,D,PDV,https://drive.goog
 ciencias-quimica-2024-invierno-q78,ciencias-quimica,2024,invierno,78,4,A,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-quimica-p2024,"[[53,341.6,524.7]]"
 pdv-ciencias-biologia-jeg-b02-dmvc-q37,ciencias-biologia,2024,jeg-b02-dmvc,37,4,A,PDV,https://drive.google.com/uc?export=download&id=1QVarjMsONaExOtliPo2sHQcOka0RXSbN,https://pdv.cl,"[[25,400.1,568.3]]"
 ciencias-tp-2024-invierno-q78,ciencias-tp,2024,invierno,78,5,B,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-tp-p2024,"[[53,248.4,457.6]]"
+pdv-m2-jeg-ma2-03-dmvc-q07,m2,2024,jeg-ma2-03-dmvc,7,4,D,PDV,https://drive.google.com/uc?export=download&id=1laV8GEcxVXJ0FpiNW1Joop9DBrLXrbwc,https://pdv.cl,"[[5,196.7,342.7]]"

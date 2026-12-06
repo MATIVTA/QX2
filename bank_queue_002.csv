@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-m2-jeg-ma2-01-dmvc-q20,m2,2024,jeg-ma2-01-dmvc,20,4,D,PDV,https://drive.google.com/uc?export=download&id=1DLjdxXJ5fPeOJopG7-BJBUpI-ZOUlBw_,https://pdv.cl,"[[10,466.6,747.0]]"
 ciencias-biologia-2024-invierno-q14,ciencias-biologia,2024,invierno,14,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-biologia-p2024,"[[10,304.8,605.0],[11,52,82]]"
 pdv-ciencias-quimica-jeg-q01-dmvc-q20,ciencias-quimica,2024,jeg-q01-dmvc,20,4,C,PDV,https://drive.google.com/uc?export=download&id=1obQh3gm0nTjFBRa2dZMwdZncf4E1Ou1E,https://pdv.cl,"[[13,62.7,747.0]]"
 historia-2024-invierno-q13,historia,2024,invierno,13,4,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-22-paes-invierno-oficial-historia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-22-paes-invierno-historia-p2024,"[[10,63.2,424.3],[11,52,92.3]]"
@@ -181,3 +180,4 @@ m1-2024-invierno-q28,m1,2024,invierno,28,4,D,DEMRE,https://historico.demre.cl/pu
 pdv-m2-jeg-ma2-01-dmvc-q39,m2,2024,jeg-ma2-01-dmvc,39,4,D,PDV,https://drive.google.com/uc?export=download&id=1DLjdxXJ5fPeOJopG7-BJBUpI-ZOUlBw_,https://pdv.cl,"[[19,514.4,747.0]]"
 pdv-ciencias-quimica-jeg-q01-dmvc-q39,ciencias-quimica,2024,jeg-q01-dmvc,39,4,B,PDV,https://drive.google.com/uc?export=download&id=1obQh3gm0nTjFBRa2dZMwdZncf4E1Ou1E,https://pdv.cl,"[[23,62.7,291.6]]"
 ciencias-biologia-2024-invierno-q26,ciencias-biologia,2024,invierno,26,5,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-biologia-p2024,"[[18,63.3,494.1],[19,52,82]]"
+pdv-ciencias-fisica-jeg-f01-dmvc-q39,ciencias-fisica,2024,jeg-f01-dmvc,39,4,B,PDV,https://drive.google.com/uc?export=download&id=1FW8j_wsOeNNu9dCCxY3U3SwJJwVZOh6N,https://pdv.cl,"[[23,63.0,291.9]]"

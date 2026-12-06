@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-ciencias-biologia-2024-regular-q38,ciencias-biologia,2024,regular,38,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-biologia-p2024,"[[26,400.1,657.7],[27,52,82]]"
 pdv-ciencias-fisica-jeg-f03-dmvc-q15,ciencias-fisica,2024,jeg-f03-dmvc,15,4,B,PDV,https://drive.google.com/uc?export=download&id=1pGg-280U_cVFRAyOnkDI5DeXdBVDSrMF,https://pdv.cl,"[[9,63.0,399.0]]"
 historia-2024-regular-q55,historia,2024,regular,55,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-29-paes-regular-oficial-historia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-29-paes-regular-historia-p2024,"[[41,60.1,423.9]]"
 pdv-m1-jeg-ma1-02-dmvc-q46,m1,2024,jeg-ma1-02-dmvc,46,4,B,PDV,https://drive.google.com/uc?export=download&id=1G_DvttnB8AecKPdfpXyo03XWLnG7bpIC,https://pdv.cl,"[[17,62.9,397.3]]"
@@ -181,3 +180,4 @@ pdv-ciencias-quimica-jeg-q03-dmvc-q34,ciencias-quimica,2024,jeg-q03-dmvc,34,4,D,
 pdv-ciencias-fisica-jeg-f03-dmvc-q34,ciencias-fisica,2024,jeg-f03-dmvc,34,4,D,PDV,https://drive.google.com/uc?export=download&id=1pGg-280U_cVFRAyOnkDI5DeXdBVDSrMF,https://pdv.cl,"[[19,354.6,747.0]]"
 ciencias-biologia-2024-regular-q50,ciencias-biologia,2024,regular,50,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-biologia-p2024,"[[33,63.3,443.1],[34,52,82]]"
 pdv-m1-jeg-ma1-02-dmvc-q65,m1,2024,jeg-ma1-02-dmvc,65,4,C,PDV,https://drive.google.com/uc?export=download&id=1G_DvttnB8AecKPdfpXyo03XWLnG7bpIC,https://pdv.cl,"[[25,63.0,747.0]]"
+historia-2025-invierno-q02,historia,2025,invierno,2,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-19-paes-invierno-oficial-historia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-19-paes-invierno-historia-p2025,"[[3,63.2,560.5],[4,52,82]]"
