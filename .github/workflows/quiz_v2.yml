@@ -61,7 +61,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add queue.csv state.json ranking.csv optins.json 'bank_queue_*.csv'
+          git add queue.csv state.json 'bank_queue_*.csv'
+          for f in ranking.csv optins.json; do [ -f "$f" ] && git add "$f"; done || true
 
           if git diff --quiet --cached; then
             echo "Sin cambios que guardar."
