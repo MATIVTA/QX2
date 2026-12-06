@@ -13,7 +13,7 @@ const {
 const QUEUE_PATH = path.join(__dirname, 'queue.csv');
 const STATE_PATH = path.join(__dirname, 'state.json');
 const RANKING_PATH = path.join(__dirname, 'ranking.csv');
-const OPTINS_PATH = path.join(__dirname, 'optins.json');
+const RANKING_CHANNEL_ID = process.env.RANKING_CHANNEL_ID || '1578990584977301615';
 
 const ANSWER_LABELS = ['A', 'B', 'C', 'D', 'E'];
 
@@ -113,9 +113,6 @@ function saveBankQueue(items) {
 function loadState() { return readJSON(STATE_PATH, { pending: null }); }
 function saveState(state) { writeJSON(STATE_PATH, state); }
 
-function loadOptins() { return readJSON(OPTINS_PATH, {}); } // {userId: username}
-function saveOptins(o) { writeJSON(OPTINS_PATH, o); }
-
 function loadRanking() {
   if (!fs.existsSync(RANKING_PATH)) return [];
   const lines = fs.readFileSync(RANKING_PATH, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -132,12 +129,30 @@ function appendRanking(entries) {
 }
 
 // ---------- llamadas REST a Discord (para datos que discord.js no expone comodo) ----------
-async function discordREST(pathSuffix) {
+async function discordREST(pathSuffix, method = 'GET') {
   const res = await fetch(`https://discord.com/api/v10${pathSuffix}`, {
+    method,
     headers: { Authorization: `Bot ${process.env.DISCORD_TOKEN}` },
   });
-  if (!res.ok) throw new Error(`Discord REST ${pathSuffix}: ${res.status}`);
+  if (!res.ok) throw new Error(`Discord REST ${method} ${pathSuffix}: ${res.status}`);
+  if (res.status === 204) return null;
   return res.json();
+}
+
+// Mensaje fijo de inscripcion al ranking: el fijado del canal de ranking (si no hay, el ultimo)
+async function getRankingMessage() {
+  try {
+    const pins = await discordREST(`/channels/${RANKING_CHANNEL_ID}/pins`);
+    if (Array.isArray(pins) && pins.length) return pins[0];
+  } catch (err) { console.error('No se pudieron leer los fijados del canal de ranking:', err); }
+  try {
+    const msgs = await discordREST(`/channels/${RANKING_CHANNEL_ID}/messages?limit=1`);
+    if (Array.isArray(msgs) && msgs.length) {
+      try { await discordREST(`/channels/${RANKING_CHANNEL_ID}/pins/${msgs[0].id}`, 'PUT'); } catch (e) { console.error('No se pudo fijar el mensaje de inscripcion:', e); }
+      return msgs[0];
+    }
+  } catch (err) { console.error('No se pudo leer el canal de ranking:', err); }
+  return null;
 }
 
 // ---------- revelar ----------
@@ -178,29 +193,18 @@ async function revealPreviousAnswer(client, state) {
     }
   } catch (err) { console.error('No se pudieron leer los resultados agregados:', err); }
 
-  // Opt-in: reaccion 🏅 en la encuesta o comentario "me sumo" en el hilo
-  const optins = loadOptins();
-  let newOptins = 0;
+  // Inscripcion al ranking: reaccion 🏅 al mensaje fijo del canal de ranking (se lee fresco cada dia)
+  const optins = {};
   try {
-    const reactivos = await discordREST(`/channels/${p.channelId}/messages/${p.messageId}/reactions/${encodeURIComponent('🏅')}?limit=100`);
-    for (const u of reactivos || []) {
-      if (u.bot) continue;
-      if (!optins[u.id]) { optins[u.id] = u.username; newOptins++; }
-    }
-  } catch (err) { console.error('No se pudieron leer las reacciones:', err); }
-  if (p.threadId) {
-    try {
-      const threadMsgs = await discordREST(`/channels/${p.threadId}/messages?limit=100`);
-      for (const m of threadMsgs) {
-        if (m.author?.bot) continue;
-        if (/\bme sumo\b/i.test(m.content || '') && !optins[m.author.id]) {
-          optins[m.author.id] = m.author.username;
-          newOptins++;
-        }
+    const rankingMsg = await getRankingMessage();
+    if (rankingMsg) {
+      const inscritos = await discordREST(`/channels/${RANKING_CHANNEL_ID}/messages/${rankingMsg.id}/reactions/${encodeURIComponent('🏅')}?limit=100`);
+      for (const u of inscritos || []) {
+        if (u.bot) continue;
+        optins[u.id] = u.username;
       }
-    } catch (err) { console.error('No se pudieron leer los mensajes del hilo:', err); }
-  }
-  if (newOptins) saveOptins(optins);
+    }
+  } catch (err) { console.error('No se pudieron leer las inscripciones del ranking:', err); }
 
   // Votantes de la alternativa correcta (solo se muestran los inscritos)
   let aciertosInscritos = [];
@@ -247,7 +251,7 @@ async function revealPreviousAnswer(client, state) {
   if (top.length) {
     lines.push('🏆 Ranking general (inscritos): ' + top.map((t, i) => `${i + 1}. @${t.username} (${t.aciertos})`).join(' · '));
   }
-  lines.push('¿Quieres aparecer en el ranking? Marca la reacción 🏅 en la encuesta o comenta **me sumo** en el hilo (una sola vez basta).');
+  lines.push('¿Quieres aparecer en el ranking? Reacciona con 🏅 al mensaje fijado del canal 🏆・ranking (una sola vez; si la quitas, sales del ranking).');
   if (p.fuenteLinea) lines.push(p.fuenteLinea);
 
   try { await channel.send(lines.join('\n')); } catch (err) {
@@ -343,11 +347,13 @@ async function postNextChallenge(client) {
     },
   });
 
-  // 3) Reaccion fija de inscripcion al ranking: quien la marca queda inscrito
+  // 3) Asegurar la reaccion 🏅 del bot en el mensaje fijo de inscripcion (canal de ranking)
   try {
-    await pollMessage.react('🏅');
-    await channel.send('🏅 Marca la reacción 🏅 en la encuesta (o comenta **me sumo** en el hilo) para entrar al ranking de aciertos.');
-  } catch (err) { console.error('No se pudo agregar la reaccion de inscripcion:', err); }
+    const rankingMsg = await getRankingMessage();
+    if (rankingMsg) {
+      await discordREST(`/channels/${RANKING_CHANNEL_ID}/messages/${rankingMsg.id}/reactions/${encodeURIComponent('🏅')}/@me`, 'PUT');
+    }
+  } catch (err) { console.error('No se pudo preparar el mensaje de inscripcion del ranking:', err); }
 
   // 4) Hilo de debate enlazado a la encuesta
   const thread = await pollMessage.startThread({
