@@ -64,8 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add queue.csv state.json 'bank_queue_*.csv'
-          for f in ranking.csv optins.json; do [ -f "$f" ] && git add "$f"; done || true
+          git add queue.csv state.json 'bank_queue_*.csv'  # nunca commitear datos de miembros (ranking/opt-ins): repo publico
 
           if git diff --quiet --cached; then
             echo "Sin cambios que guardar."
