@@ -77,4 +77,17 @@ const j=async(u,o)=>{const r=await fetch(API+u,Object.assign({headers:H},o||{}))
    const r=await j('/channels/'+f.id,{method:'PATCH',body:JSON.stringify({topic:nt})});console.log(f.name,'guidelines',r.s,r.s!==200?JSON.stringify(r.t).slice(0,200):'');
   }
  }
+
+ if(MODE==='nuevo'){
+  const gen=chs.find(c=>/general$/.test(c.name)&&c.type===0);
+  let nc=chs.find(c=>/pedidos-de-material/.test(c.name));
+  if(!nc){const r=await j(`/guilds/${G}/channels`,{method:'POST',body:JSON.stringify({name:'🙋・pedidos-de-material',type:0,parent_id:gen.parent_id,topic:'Pide lo que necesites y comparte lo que tengas.'})});console.log('crear canal',r.s,r.s!==201?JSON.stringify(r.t).slice(0,200):'');nc=r.t}
+  else console.log('canal ya existe',nc.id);
+  if(nc&&nc.id){
+   const ms=await botMsgs(nc.id);const marker='Pide lo que necesites';
+   let pm=ms.find(m=>(m.content||'').includes(marker));
+   if(!pm){const p=await j(`/channels/${nc.id}/messages`,{method:'POST',body:JSON.stringify({content:'**Pide lo que necesites, comparte lo que tengas**\n\nAquí puedes pedir material, pruebas, libros o apuntes. Di qué materia o prueba buscas (ayuda a que te encuentren, pero no hace falta ser exacto). Si alguien lo tiene, que lo comparta. Comparte solo lo que se pueda compartir. Cuando te sirva, marca ✅.',allowed_mentions:{parse:[]}})});console.log('mensaje',p.s);pm=p.t}
+   if(pm&&pm.id){const pr=await j(`/channels/${nc.id}/pins/${pm.id}`,{method:'PUT'});console.log('pin',pr.s,'canal',nc.id,'parent',nc.parent_id)}
+  }
+ }
 })();
