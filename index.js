@@ -469,7 +469,6 @@ async function sweepMiembro({ dryRun = false } = {}) {
   const sinMiembro = humanos.filter((m) => !m.roles.includes(miembro.id));
   console.log(`miembros=${miembros.length} humanos=${humanos.length} sin_ningun_rol=${sinRol.length} sin_rol_Miembro=${sinMiembro.length}`);
   if (dryRun) return { total: humanos.length, sinRol: sinRol.length, sinMiembro: sinMiembro.length, asignados: 0, fallos: 0 };
-  if (!puedeRoles) throw new Error('El bot no tiene Manage Roles');
   let asignados = 0, fallos = 0;
   for (const m of sinMiembro) {
     const r = await restJSON(`/guilds/${guildId}/members/${m.user.id}/roles/${miembro.id}`, 'PUT', undefined, 'Rol base Miembro');
