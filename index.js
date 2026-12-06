@@ -284,7 +284,7 @@ async function revealPreviousAnswer(client, state) {
     lines.push('🏆 Ranking general (inscritos): ' + top.map((t, i) => `${i + 1}. @${t.username} (${t.aciertos})`).join(' · '));
   }
   lines.push('¿Quieres aparecer en el ranking? Reacciona con 🏅 al mensaje fijado del canal 🏆・ranking (una sola vez; si la quitas, sales del ranking).');
-  if (p.fuenteLinea) lines.push(p.fuenteLinea);
+  if (p.fuenteLinea) lines.push(p.fuenteLinea.replace(/https?:\/\/(www\.)?psulibros\.cl\/?/g, PSU_LIBROS_ENSAYO1_URL));
 
   try { await channel.send(lines.join('\n')); } catch (err) {
     console.error('No se pudo enviar el mensaje de revelado:', err);
@@ -295,7 +295,11 @@ async function revealPreviousAnswer(client, state) {
 }
 
 // ---------- publicar ----------
+// El dominio correcto de PSU Libros es psulibros.com (psulibros.cl no existe). El ensayo nacional 1 tiene su pagina propia.
+const PSU_LIBROS_ENSAYO1_URL = 'https://psulibros.com/producto/1er-ensayo-nacional-digital/';
+const fixPsuUrl = (u) => (/^https?:\/\/(www\.)?psulibros\.cl\/?$/.test(u || '') ? PSU_LIBROS_ENSAYO1_URL : u);
 function fuenteLineaDesafio(row) {
+  row = { ...row, pagina_url: fixPsuUrl(row.pagina_url) };
   if (row.fuente_nombre === 'DEMRE') {
     const examen = row.examen === 'invierno' ? 'PAES de Invierno' : 'PAES Regular';
     return `Fuente: DEMRE, Universidad de Chile — ${examen} ${row.proceso}, pregunta N°${row.numero} (selección oficial publicada): ${row.pagina_url}`;
@@ -303,6 +307,7 @@ function fuenteLineaDesafio(row) {
   return `Fuente: ${row.fuente_nombre} — ${row.examen}, pregunta N°${row.numero}: ${row.pagina_url}`;
 }
 function fuenteLineaPauta(row) {
+  row = { ...row, pagina_url: fixPsuUrl(row.pagina_url) };
   if (row.fuente_nombre === 'DEMRE') {
     return `Pauta: clavijero oficial DEMRE, Universidad de Chile — ${row.pagina_url}`;
   }
@@ -423,7 +428,20 @@ client.once('ready', async () => {
   console.log(`Bot conectado como ${client.user.tag}`);
   const mode = (process.env.MODE || 'publish').toLowerCase();
   try {
-    if (mode === 'ranktest') {
+    if (mode === 'fixlink') {
+      const ch = process.env.CHANNEL_ID;
+      const msgs = await discordREST(`/channels/${ch}/messages?limit=30`);
+      let n = 0;
+      for (const m of msgs) {
+        if (m.author && m.author.id === client.user.id && /psulibros\.cl/.test(m.content || '')) {
+          const nuevo = m.content.replace(/https?:\/\/(www\.)?psulibros\.cl\/?/g, PSU_LIBROS_ENSAYO1_URL);
+          const res = await fetch(`https://discord.com/api/v10/channels/${ch}/messages/${m.id}`, { method: 'PATCH', headers: { ...botHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ content: nuevo }) });
+          if (!res.ok) throw new Error(`fixlink PATCH ${res.status}`);
+          n++;
+        }
+      }
+      console.log(`fixlink: ${n} mensaje(s) corregidos`);
+    } else if (mode === 'ranktest') {
       const orig = await loadStore();
       if (!orig.enabled) throw new Error('RANKING_STORE_CHANNEL_ID no configurado');
       const t = JSON.parse(JSON.stringify(orig));
