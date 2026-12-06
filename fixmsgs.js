@@ -1,14 +1,18 @@
-// Elimina SOLO los 5 canales teoria-X (autorizado por Matias; respaldo ya guardado).
-const H={Authorization:`Bot ${process.env.DISCORD_TOKEN}`};
+// Actualiza el texto de #bienvenida (webhook) para el ranking abierto.
+const H={Authorization:`Bot ${process.env.DISCORD_TOKEN}`,'Content-Type':'application/json'};
 const API='https://discord.com/api/v10';
-const G='1520940076614553650';
-const T={m1:'1520940559806627981',m2:'1520940573291188275',ciencias:'1520940585714716673',lenguaje:'1520940603742097448',historia:'1520940616694108372'};
+const G='1520940076614553650',CH='1520968403853250600',MID='1521007255540076659';
 (async()=>{
- for(const [k,id] of Object.entries(T)){
-  const g=await fetch(`${API}/channels/${id}`,{headers:H});const c=await g.json();
-  if(!/teoria-/.test(c.name||'')){console.log(k,'nombre inesperado, no se borra',c.name);continue;}
-  const d=await fetch(`${API}/channels/${id}`,{method:'DELETE',headers:H});console.log(k,c.name,'DELETE',d.status);
- }
- const r=await fetch(`${API}/guilds/${G}/channels`,{headers:H});const cs=await r.json();
- console.log('quedan teoria:',cs.filter(c=>/teoria/.test(c.name)).length,'canales total',cs.length);
+ const m=await (await fetch(`${API}/channels/${CH}/messages/${MID}`,{headers:H})).json();
+ const wl=await (await fetch(`${API}/guilds/${G}/webhooks`,{headers:H})).json();
+ const wh=wl.find(w=>w.id===m.webhook_id);
+ console.log('webhook',!!wh,'token',!!(wh&&wh.token));
+ const e=m.embeds[0];
+ let d=e.description;
+ const a=d.replace(/tus pruebas y, si quieres aparecer en el ranking del desaf\u00edo, el rol Ranking\./,'las pruebas que vas a rendir.')
+  .replace(/y mira c\u00f3mo te fue contra la comunidad\./,'y mira c\u00f3mo te fue contra la comunidad. Cada acierto suma puntos en <#1578990584977301615>.');
+ console.log('cambio',a!==d);
+ e.description=a;
+ const r=await fetch(`${API}/webhooks/${wh.id}/${wh.token}/messages/${MID}`,{method:'PATCH',headers:H,body:JSON.stringify({embeds:[e]})});
+ console.log('PATCH',r.status);
 })();
