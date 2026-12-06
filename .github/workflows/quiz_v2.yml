@@ -1,6 +1,9 @@
 name: Quiz diario (v2)
 
 on:
+  schedule:
+    - cron: "7 11 * * *"
+    - cron: "7 23 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -52,7 +55,7 @@ jobs:
       - name: Ejecutar el bot
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-          CHANNEL_ID: '1521319129313841214'  # canal de prueba temporal; el definitivo es ⚔️・desafios 1531136613885673533
+          CHANNEL_ID: "1531136613885673533"
           POLL_DURATION_HOURS: "12"
           MODE: ${{ steps.mode.outputs.mode }}
         run: node index.js
