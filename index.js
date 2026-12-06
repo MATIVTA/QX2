@@ -421,6 +421,41 @@ async function postNextChallenge(client) {
   console.log(`Desafio publicado. Respuesta guardada: ${answer} (${alternativesCount} alternativas)`);
 }
 
+// ---------- modo auto: se auto-repara (publica si falta el de hoy, revela si toca) ----------
+function snowflakeMs(id) { return Number((BigInt(id) >> 22n) + 1420070400000n); }
+function chileParts(ms) {
+  const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const o = {};
+  for (const p of f.formatToParts(new Date(ms))) o[p.type] = p.value;
+  return { day: o.year + '-' + o.month + '-' + o.day, minutes: Number(o.hour) * 60 + Number(o.minute) };
+}
+async function autoRun(client) {
+  const now = Date.now();
+  const state = loadState();
+  if (state.pending) {
+    const edadH = (now - snowflakeMs(state.pending.messageId)) / 3600000;
+    if (edadH >= 11.5) {
+      console.log('auto: revelando la respuesta pendiente (publicada hace ' + edadH.toFixed(1) + ' h)');
+      await revealPreviousAnswer(client, state);
+    } else {
+      console.log('auto: hay un desafio pendiente dentro de su plazo (' + edadH.toFixed(1) + ' h)');
+    }
+  }
+  const hoy = chileParts(now);
+  if (hoy.minutes >= 8 * 60 + 7) {
+    const channel = await client.channels.fetch(process.env.CHANNEL_ID);
+    const msgs = await channel.messages.fetch({ limit: 50 });
+    const ultimo = msgs.filter((m) => m.author.id === client.user.id && m.poll).first();
+    const yaHoy = ultimo && chileParts(ultimo.createdTimestamp).day === hoy.day;
+    if (yaHoy) console.log('auto: ya se publico el desafio de hoy');
+    else if (loadState().pending) console.log('auto: aun hay un desafio pendiente; no se publica otro');
+    else { console.log('auto: falta el desafio de hoy; publicando'); await postNextChallenge(client); }
+  } else {
+    console.log('auto: aun no es hora de publicar (antes de las 08:07 de Chile)');
+  }
+  try { await sweepMiembro(); } catch (e) { console.error('auto: rolesweep fallo (no critico):', e); }
+}
+
 // ---------- rol base "Miembro" (todos los humanos); sin pings, sin permisos ----------
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 async function restJSON(pathSuffix, method = 'GET', body, reason) {
@@ -522,7 +557,9 @@ client.once('ready', async () => {
       const fin = await loadStore();
       if (fin.data.users['0']) throw new Error('ranktest: no se restauro');
       console.log('ranktest OK: lectura/escritura/restauracion del almacen privado');
-    } else if (mode === 'reveal') {
+    } else if (mode === 'auto') {
+        await autoRun(client);
+      } else if (mode === 'reveal') {
       const state = loadState();
       await revealPreviousAnswer(client, state);
     } else {
