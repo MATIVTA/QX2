@@ -82,7 +82,7 @@ function saveQueue(queue) {
 // bank_queue_NNN.csv: cola generada del banco (DEMRE + fuentes con permiso),
 // dividida en trozos para poder editarla desde la web de GitHub.
 const BANK_HEADER = ['id','materia','proceso','examen','numero','alternativas','respuesta','fuente_nombre','doc_url','pagina_url','rects'];
-const BANK_CHUNK_COUNT = 7;
+const BANK_CHUNK_COUNT = 28;
 function bankQueueFiles() {
   return fs.readdirSync(__dirname).filter((f) => /^bank_queue_\d+\.csv$/.test(f)).sort();
 }
