@@ -16,6 +16,8 @@ on:
           - reveal
           - ranktest
           - fixlink
+          - rolecheck
+          - rolesweep
 
 permissions:
   contents: write # guardar bank_queue.csv / queue.csv / state.json / ranking.csv / optins.json
