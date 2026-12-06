@@ -21,6 +21,9 @@ on:
           - rolecheck
           - rolesweep
           - fixrank
+          - rankbackfill
+          - rankpreview
+          - rankpublish
 
 concurrency:
   group: quiz-diario
