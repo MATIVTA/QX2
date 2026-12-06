@@ -15,6 +15,7 @@ on:
           - publish
           - reveal
           - ranktest
+          - fixlink
 
 permissions:
   contents: write # guardar bank_queue.csv / queue.csv / state.json / ranking.csv / optins.json
