@@ -245,8 +245,12 @@ function textoRanking(store) {
 async function updateRankingPin(store) {
   const body = JSON.stringify({ content: textoRanking(store), allowed_mentions: { parse: [] } });
   const h = { ...botHeaders(), 'Content-Type': 'application/json' };
-  const pin = await getRankingMessage();
-  if (pin && pin.author && pin.author.bot) {
+  let pin = null;
+  try {
+    const pins = await discordREST(`/channels/${RANKING_CHANNEL_ID}/pins`);
+    pin = (Array.isArray(pins) ? pins : []).map((x) => x.message || x).find((x) => x.author && x.author.bot && !x.webhook_id) || null;
+  } catch (err) { console.error('pins:', err.message); }
+  if (pin) {
     const res = await fetch(`https://discord.com/api/v10/channels/${RANKING_CHANNEL_ID}/messages/${pin.id}`, { method: 'PATCH', headers: h, body });
     if (!res.ok) throw new Error(`ranking pin PATCH ${res.status}`);
   } else {
