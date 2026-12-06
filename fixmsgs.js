@@ -20,35 +20,34 @@ const j=async(u,o)=>{const r=await fetch(API+u,Object.assign({headers:H},o||{}))
  const teo=chs.filter(c=>/teoria-/.test(c.name));
  const sh=s=>String(s||'').slice(0,700).replace(/\n/g,'\\n');
  const botMsgs=async ch=>{const l=(await j(`/channels/${ch}/messages?limit=50`)).t;return Array.isArray(l)?l.filter(m=>m.author&&m.author.id===me.id):[]};
- const quien=async(nm,ch)=>{const l=(await j(`/channels/${ch}/messages?limit=20`)).t;if(!Array.isArray(l)){console.log(nm,'error',JSON.stringify(l).slice(0,100));return}console.log(nm,'msgs',l.length,'me',me.id,'|',l.map(m=>m.id+':'+(m.author.bot?m.author.username+'#'+m.author.id:'humano')+(m.webhook_id?'(wh)':'')+(m.pinned?'(pin)':'')+':'+sh(m.content).slice(0,60)+'|emb'+m.embeds.length).join(' ; '))};
- await quien('bienvenida',WEL);
- for(const c of teo)await quien(c.name,c.id);
- const wm=await botMsgs(WEL);
- console.log('bienvenida bot msgs:',wm.length);
- wm.forEach(m=>console.log(' ',m.id,'content:',sh(m.content),'| embeds:',m.embeds.map(e=>sh(e.title)+' / '+sh(e.description)).join(' ## ')));
- for(const c of teo){
-  const k=Object.keys(BIB).find(x=>c.name.endsWith('teoria-'+x));
-  const ms=await botMsgs(c.id);
-  console.log('teoria',c.name,c.id,'key',k,'bot msgs',ms.length);
-  for(const m of ms){
-   console.log(' ',m.id,'content:',sh(m.content),'| embeds:',m.embeds.map(e=>sh(e.title)+' / '+sh(e.description)).join(' ## '));
-   if(MODE!=='aplicar'||!k)continue;
-   const fix=s=>s&&s.replace(/<#(\d+)>/g,(a,id)=>ids.has(id)?a:`<#${BIB[k]}>`);
-   const body={allowed_mentions:{parse:[]}};
-   let ch=false;
-   if(m.content&&fix(m.content)!==m.content){body.content=fix(m.content);ch=true}
-   if(m.embeds&&m.embeds.length){const es=m.embeds.map(e=>{const o={...e};if(o.description&&fix(o.description)!==o.description){o.description=fix(o.description);ch=true}return o});body.embeds=es}
-   if(!ch){console.log('  sin cambios');continue}
-   const r=await j(`/channels/${c.id}/messages/${m.id}`,{method:'PATCH',body:JSON.stringify(body)});
-   console.log('  PATCH',r.s);
+ const whc={};
+ const wmsgs=async ch=>{const l=(await j(`/channels/${ch}/messages?limit=50`)).t;const out=[];if(!Array.isArray(l))return out;
+  for(const m of l){if(!m.webhook_id)continue;
+   if(!whc[m.webhook_id]){const w=(await j('/webhooks/'+m.webhook_id)).t;whc[m.webhook_id]=w&&w.token?w.token:null;console.log(' webhook',m.webhook_id,'token',whc[m.webhook_id]?'si':'no',w&&w.code?w.code:'')}
+   const tok=whc[m.webhook_id];let full=m;
+   if(tok){const g=await j(`/webhooks/${m.webhook_id}/${tok}/messages/${m.id}`);if(g.s===200)full=g.t;else console.log(' get',g.s)}
+   out.push({id:m.id,wid:m.webhook_id,tok,m:full})}
+  return out};
+ const show=(nm,ws)=>{console.log(nm,'webhook msgs',ws.length);ws.forEach(w=>console.log(' ',w.id,'content:',sh(w.m.content),'| embeds:',(w.m.embeds||[]).map(e=>sh(e.title)+' / '+sh(e.description)).join(' ## ')))};
+ const wel=await wmsgs(WEL);show('bienvenida',wel);
+ const teom={};
+ for(const c of teo){teom[c.id]=await wmsgs(c.id);show(c.name,teom[c.id])}
+ if(MODE==='aplicar'){
+  for(const c of teo){
+   const k=Object.keys(BIB).find(x=>c.name.endsWith('teoria-'+x));if(!k)continue;
+   for(const w of teom[c.id]){
+    if(!w.tok){console.log(c.name,'sin token');continue}
+    const fix=t=>t&&t.replace(/<#(\d+)>/g,(a,id)=>ids.has(id)?a:`<#${BIB[k]}>`);
+    const body={allowed_mentions:{parse:[]}};let ch=false;
+    if(w.m.content&&fix(w.m.content)!==w.m.content){body.content=fix(w.m.content);ch=true}
+    if(w.m.embeds&&w.m.embeds.length){body.embeds=w.m.embeds.map(e=>{const o={...e};if(o.description&&fix(o.description)!==o.description){o.description=fix(o.description);ch=true}return o})}
+    if(!ch){console.log(c.name,'sin cambios (no hay mencion rota <#id>)');continue}
+    const r=await j(`/webhooks/${w.wid}/${w.tok}/messages/${w.id}`,{method:'PATCH',body:JSON.stringify(body)});console.log(c.name,'PATCH',r.s);
+   }
   }
+  if(wel.length===1&&wel[0].tok){const w=wel[0];const r=await j(`/webhooks/${w.wid}/${w.tok}/messages/${w.id}`,{method:'PATCH',body:JSON.stringify({content:'',embeds:[emb],allowed_mentions:{parse:[]}})});console.log('bienvenida PATCH',r.s)}
+  else console.log('bienvenida: no edito (mensajes',wel.length,')');
  }
- if(MODE==="aplicar"){
-  if(wm.length!==1){console.log('bienvenida: se esperaba 1 mensaje del bot, hay',wm.length,'; no edito');process.exit(1)}
-  const r=await j(`/channels/${WEL}/messages/${wm[0].id}`,{method:'PATCH',body:JSON.stringify({content:'',embeds:[emb],allowed_mentions:{parse:[]}})});
-  console.log('bienvenida PATCH',r.s);
- }
-
  const keyOf=n=>Object.keys(BIB).find(x=>n.endsWith('-'+x));
  const duda=chs.filter(c=>c.type===0&&/dudas-/.test(c.name)&&keyOf(c.name));
  const foro=chs.filter(c=>c.type===15&&/ejercicios-/.test(c.name)&&keyOf(c.name));
