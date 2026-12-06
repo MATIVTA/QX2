@@ -285,6 +285,10 @@ async function revealPreviousAnswer(client, state) {
     console.warn('No se encontro el mensaje de la encuesta; se envia igual la respuesta.');
   }
 
+  // Votantes de la alternativa correcta: se leen ANTES de cerrar la encuesta (despues Discord ya no los entrega)
+  let preVoters = null;
+  try { preVoters = await pollVoterIds(p.channelId, p.messageId, ANSWER_LABELS.indexOf(p.answer) + 1); } catch (err) { console.error('No se pudieron leer los votantes (antes de cerrar):', err.message); }
+
   if (pollMessage) {
     try {
       if (pollMessage.poll && !pollMessage.poll.resultsFinalized) await pollMessage.poll.end();
@@ -319,7 +323,7 @@ async function revealPreviousAnswer(client, state) {
   try {
     const correctId = ANSWER_LABELS.indexOf(p.answer) + 1;
     const guildId = await guildIdDe(p.channelId);
-    const ids = await pollVoterIds(p.channelId, p.messageId, correctId);
+    const ids = preVoters || await pollVoterIds(p.channelId, p.messageId, correctId);
     for (const id of ids) optins[id] = await nombreVisible(guildId, id);
     aciertosInscritos = ids;
     votantesOk = true;
@@ -641,6 +645,11 @@ client.once('ready', async () => {
           console.log('rankbackfill: ya aplicado');
         } else {
           const guildId = await guildIdDe(ch);
+          for (const aid of [1, 2, 3, 4]) {
+            const rr = await fetch(`https://discord.com/api/v10/channels/${ch}/messages/${mid}/polls/answers/${aid}?limit=100`, { headers: botHeaders() });
+            let n = -1; try { n = ((await rr.json()).users || []).length; } catch {}
+            console.log(`depuracion respuesta ${aid}: status ${rr.status} votantes ${n}`);
+          }
           const ids = await pollVoterIds(ch, mid, 2);
           for (const id of ids) {
             const r = store.data.users[id] || (store.data.users[id] = { u: '', a: 0 });
