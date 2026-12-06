@@ -1,6 +1,7 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const {
   Client,
   GatewayIntentBits,
@@ -10,211 +11,353 @@ const {
 } = require('discord.js');
 
 const QUEUE_PATH = path.join(__dirname, 'queue.csv');
+const BANK_QUEUE_PATH = path.join(__dirname, 'bank_queue.csv');
 const STATE_PATH = path.join(__dirname, 'state.json');
+const RANKING_PATH = path.join(__dirname, 'ranking.csv');
+const OPTINS_PATH = path.join(__dirname, 'optins.json');
 
-const ANSWER_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']; // soporta hasta 6 alternativas si algún día las necesitas
+const ANSWER_LABELS = ['A', 'B', 'C', 'D', 'E'];
+
+const MATERIA_LABELS = {
+  m1: 'Matemática M1',
+  m2: 'Matemática M2',
+  lectora: 'Competencia Lectora',
+  historia: 'Historia y Ciencias Sociales',
+  'ciencias-biologia': 'Ciencias — Biología',
+  'ciencias-fisica': 'Ciencias — Física',
+  'ciencias-quimica': 'Ciencias — Química',
+  'ciencias-tp': 'Ciencias (técnico-profesional)',
+};
 
 // ---------- utilidades de almacenamiento ----------
 
 function readJSON(filePath, fallback) {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return fallback;
+  try { return JSON.parse(fs.readFileSync(filePath, 'utf8')); } catch { return fallback; }
+}
+function writeJSON(filePath, data) { fs.writeFileSync(filePath, JSON.stringify(data, null, 2)); }
+
+// Mini-parser CSV con soporte de comillas (el campo rects lleva JSON con comas)
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false;
+      } else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      if (row.length > 1 || row[0] !== '') rows.push(row);
+      row = [];
+    } else field += c;
   }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
 }
 
-function writeJSON(filePath, data) {
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+function toCSV(rows) {
+  return rows.map((r) => r.map((f) => {
+    f = String(f ?? '');
+    return /[",\n]/.test(f) ? '"' + f.replace(/"/g, '""') + '"' : f;
+  }).join(',')).join('\n') + '\n';
 }
 
-// queue.csv tiene dos columnas: image,answer
-// Ejemplo:
-// image,answer
-// challenges/2026-08-01.png,B
-// challenges/2026-08-02.png,A
+// queue.csv (flujo manual del Sheet): image,answer
 function loadQueue() {
   if (!fs.existsSync(QUEUE_PATH)) return [];
-
-  const lines = fs
-    .readFileSync(QUEUE_PATH, 'utf8')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-
+  const lines = fs.readFileSync(QUEUE_PATH, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
   if (lines.length === 0) return [];
-
-  // la primera línea es el encabezado (image,answer) y se descarta
-  const rows = lines.slice(1);
-
-  return rows.map((line) => {
-    const [image, answer] = line.split(',').map((cell) => cell.trim());
+  return lines.slice(1).map((line) => {
+    const [image, answer] = line.split(',').map((c) => c.trim());
     return { image, answer: (answer || '').toUpperCase() };
   });
 }
-
 function saveQueue(queue) {
-  const header = 'image,answer';
-  const rows = queue.map((item) => `${item.image},${item.answer}`);
-  fs.writeFileSync(QUEUE_PATH, [header, ...rows].join('\n') + '\n');
+  fs.writeFileSync(QUEUE_PATH, 'image,answer\n' + queue.map((i) => `${i.image},${i.answer}`).join('\n') + (queue.length ? '\n' : ''));
 }
 
-function loadState() {
-  // state = { pending: { messageId, channelId, answer, alternativesCount } | null }
-  return readJSON(STATE_PATH, { pending: null });
+// bank_queue.csv: cola generada del banco de preguntas (DEMRE + fuentes con permiso)
+const BANK_HEADER = ['id','materia','proceso','examen','numero','alternativas','respuesta','fuente_nombre','doc_url','pagina_url','rects'];
+function loadBankQueue() {
+  if (!fs.existsSync(BANK_QUEUE_PATH)) return [];
+  const rows = parseCSV(fs.readFileSync(BANK_QUEUE_PATH, 'utf8'));
+  if (rows.length < 2) return [];
+  const header = rows[0];
+  return rows.slice(1).filter((r) => r.length === header.length).map((r) => {
+    const obj = {};
+    header.forEach((h, i) => { obj[h] = r[i]; });
+    return obj;
+  });
+}
+function saveBankQueue(items) {
+  fs.writeFileSync(BANK_QUEUE_PATH, toCSV([BANK_HEADER, ...items.map((i) => BANK_HEADER.map((h) => i[h]))]));
 }
 
-function saveState(state) {
-  writeJSON(STATE_PATH, state);
+function loadState() { return readJSON(STATE_PATH, { pending: null }); }
+function saveState(state) { writeJSON(STATE_PATH, state); }
+
+function loadOptins() { return readJSON(OPTINS_PATH, {}); } // {userId: username}
+function saveOptins(o) { writeJSON(OPTINS_PATH, o); }
+
+function loadRanking() {
+  if (!fs.existsSync(RANKING_PATH)) return [];
+  const lines = fs.readFileSync(RANKING_PATH, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
+  if (lines.length < 2) return [];
+  return lines.slice(1).map((l) => {
+    const [fecha, userId, username, correcta] = l.split(',');
+    return { fecha, userId, username, correcta: correcta === '1' };
+  });
+}
+function appendRanking(entries) {
+  const headerNeeded = !fs.existsSync(RANKING_PATH) || fs.readFileSync(RANKING_PATH, 'utf8').trim() === '';
+  const lines = entries.map((e) => `${e.fecha},${e.userId},${e.username},${e.correcta ? 1 : 0}`);
+  fs.appendFileSync(RANKING_PATH, (headerNeeded ? 'fecha,user_id,username,correcta\n' : '') + lines.join('\n') + '\n');
 }
 
-// ---------- lógica principal ----------
+// ---------- llamadas REST a Discord (para datos que discord.js no expone comodo) ----------
+async function discordREST(pathSuffix) {
+  const res = await fetch(`https://discord.com/api/v10${pathSuffix}`, {
+    headers: { Authorization: `Bot ${process.env.DISCORD_TOKEN}` },
+  });
+  if (!res.ok) throw new Error(`Discord REST ${pathSuffix}: ${res.status}`);
+  return res.json();
+}
 
+// ---------- revelar ----------
 async function revealPreviousAnswer(client, state) {
   if (!state.pending) return;
-
-  const { channelId, messageId, answer } = state.pending;
-  const channel = await client.channels.fetch(channelId);
+  const p = state.pending;
+  const channel = await client.channels.fetch(p.channelId);
 
   let pollMessage = null;
-  try {
-    pollMessage = await channel.messages.fetch(messageId);
-  } catch (err) {
-    console.warn(`No se encontró el mensaje de la encuesta (${messageId}), probablemente fue borrado. Se envía igual la respuesta.`);
+  try { pollMessage = await channel.messages.fetch(p.messageId); } catch {
+    console.warn('No se encontro el mensaje de la encuesta; se envia igual la respuesta.');
   }
 
   if (pollMessage) {
     try {
-      // Cerramos la encuesta nosotros mismos (si no se había cerrado ya sola)
-      if (pollMessage.poll && !pollMessage.poll.resultsFinalized) {
-        await pollMessage.poll.end();
-      }
-
-      // Discord genera un mensaje automático de tipo "PollResult" cuando la encuesta
-      // termina. No se puede desactivar, pero sí borrarlo. Puede tardar bastante en
-      // aparecer (no es instantáneo), así que reintentamos varias veces antes de
-      // rendirnos, en vez de esperar una sola vez.
+      if (pollMessage.poll && !pollMessage.poll.resultsFinalized) await pollMessage.poll.end();
+      // Borrar el mensaje automatico "PollResult" (reintentos porque tarda en aparecer)
       let resultMessage = null;
       for (let intento = 0; intento < 10 && !resultMessage; intento++) {
-        await new Promise((resolve) => setTimeout(resolve, 3000));
-        const recentMessages = await channel.messages.fetch({ limit: 15 });
-        resultMessage = recentMessages.find(
-          (m) => m.type === MessageType.PollResult && m.reference?.messageId === messageId
-        );
+        await new Promise((r) => setTimeout(r, 3000));
+        const recent = await channel.messages.fetch({ limit: 15 });
+        resultMessage = recent.find((m) => m.type === MessageType.PollResult && m.reference?.messageId === p.messageId);
       }
-      if (resultMessage) {
-        await resultMessage.delete();
-      } else {
-        console.warn('No apareció el mensaje automático de resultado tras esperar; se continúa igual.');
-      }
-    } catch (err) {
-      console.error('Error cerrando/limpiando la encuesta anterior (se envía la respuesta igual):', err);
-    }
+      if (resultMessage) await resultMessage.delete();
+    } catch (err) { console.error('Error cerrando/limpiando la encuesta (se revela igual):', err); }
   }
 
+  // Resultados agregados (sin identidades) via REST
+  let aggregate = null;
   try {
-    await channel.send(`📊 ¡La encuesta terminó! La alternativa correcta era **${answer}**.`);
-  } catch (err) {
-    console.error('No se pudo enviar el mensaje con la respuesta correcta:', err);
+    const msg = await discordREST(`/channels/${p.channelId}/messages/${p.messageId}`);
+    const counts = msg?.poll?.results?.answer_counts;
+    if (counts) {
+      const byLetter = {};
+      counts.forEach((c) => { byLetter[ANSWER_LABELS[c.id - 1]] = c.count; });
+      const total = counts.reduce((s, c) => s + c.count, 0);
+      aggregate = { byLetter, total, correctCount: byLetter[p.answer] || 0 };
+    }
+  } catch (err) { console.error('No se pudieron leer los resultados agregados:', err); }
+
+  // Opt-in: quien comenta "me sumo" en el hilo queda inscrito en el ranking
+  const optins = loadOptins();
+  let newOptins = 0;
+  if (p.threadId) {
+    try {
+      const threadMsgs = await discordREST(`/channels/${p.threadId}/messages?limit=100`);
+      for (const m of threadMsgs) {
+        if (m.author?.bot) continue;
+        if (/\bme sumo\b/i.test(m.content || '') && !optins[m.author.id]) {
+          optins[m.author.id] = m.author.username;
+          newOptins++;
+        }
+      }
+    } catch (err) { console.error('No se pudieron leer los mensajes del hilo:', err); }
+  }
+  if (newOptins) saveOptins(optins);
+
+  // Votantes de la alternativa correcta (solo se muestran los inscritos)
+  let aciertosInscritos = [];
+  try {
+    const correctId = ANSWER_LABELS.indexOf(p.answer) + 1;
+    const voters = await discordREST(`/channels/${p.channelId}/messages/${p.messageId}/polls/answers/${correctId}?limit=100`);
+    const voterIds = new Set((voters?.users || []).map((u) => u.id));
+    aciertosInscritos = Object.keys(optins).filter((id) => voterIds.has(id));
+  } catch (err) { console.error('No se pudieron leer los votantes:', err); }
+
+  // Guardar ranking del dia (solo inscritos que votaron)
+  const fecha = new Date().toLocaleDateString('es-CL');
+  const entries = [];
+  for (const [userId, username] of Object.entries(optins)) {
+    entries.push({ fecha, userId, username, correcta: aciertosInscritos.includes(userId) });
+  }
+  const optedVoters = entries.filter((e) => e.correcta || aciertosInscritos.includes(e.userId));
+  if (optedVoters.length) appendRanking(optedVoters);
+
+  // Top general (solo inscritos)
+  const ranking = loadRanking();
+  const totals = {};
+  for (const r of ranking) {
+    if (!totals[r.userId]) totals[r.userId] = { username: r.username, aciertos: 0, dias: 0 };
+    totals[r.userId].dias++;
+    if (r.correcta) totals[r.userId].aciertos++;
+  }
+  const top = Object.values(totals).sort((a, b) => b.aciertos - a.aciertos || b.dias - a.dias).slice(0, 5);
+
+  // Armar el mensaje de revelado
+  const lines = [];
+  lines.push(`📊 **¡Respuesta del desafío!** La alternativa correcta era **${p.answer}**.`);
+  if (aggregate && aggregate.total > 0) {
+    const pct = Math.round((aggregate.correctCount / aggregate.total) * 100);
+    lines.push(`Acertó el **${pct}%** (${aggregate.correctCount} de ${aggregate.total} votos).`);
+    const detalle = Object.entries(aggregate.byLetter).map(([l, c]) => `${l}: ${c}`).join(' · ');
+    lines.push(`Votos por alternativa: ${detalle}`);
+  } else if (aggregate) {
+    lines.push('No hubo votos esta vez. 👀');
+  }
+  if (aciertosInscritos.length) {
+    lines.push(`🏅 Aciertos de hoy (inscritos): ${aciertosInscritos.map((id) => `@${optins[id]}`).join(', ')}`);
+  }
+  if (top.length) {
+    lines.push('🏆 Ranking general (inscritos): ' + top.map((t, i) => `${i + 1}. @${t.username} (${t.aciertos})`).join(' · '));
+  }
+  lines.push('¿Quieres aparecer en el ranking? Comenta **me sumo** en el hilo del desafío (una sola vez basta).');
+  if (p.fuenteLinea) lines.push(p.fuenteLinea);
+
+  try { await channel.send(lines.join('\n')); } catch (err) {
+    console.error('No se pudo enviar el mensaje de revelado:', err);
   }
 
   state.pending = null;
   saveState(state);
 }
 
+// ---------- publicar ----------
+function fuenteLineaDesafio(row) {
+  if (row.fuente_nombre === 'DEMRE') {
+    const examen = row.examen === 'invierno' ? 'PAES de Invierno' : 'PAES Regular';
+    return `Fuente: DEMRE, Universidad de Chile — ${examen} ${row.proceso}, pregunta N°${row.numero} (selección oficial publicada): ${row.pagina_url}`;
+  }
+  return `Fuente: ${row.fuente_nombre} — ${row.examen}, pregunta N°${row.numero}: ${row.pagina_url}`;
+}
+function fuenteLineaPauta(row) {
+  if (row.fuente_nombre === 'DEMRE') {
+    return `Pauta: clavijero oficial DEMRE, Universidad de Chile — ${row.pagina_url}`;
+  }
+  return `Pauta: solucionario oficial de ${row.fuente_nombre} — ${row.pagina_url}`;
+}
+
 async function postNextChallenge(client) {
-  const queue = loadQueue();
+  const manualQueue = loadQueue();
+  const bankQueue = loadBankQueue();
   const state = loadState();
 
-  if (queue.length === 0) {
-    console.log('La cola de desafíos (queue.csv) está vacía. No hay nada que publicar hoy.');
+  if (manualQueue.length === 0 && bankQueue.length === 0) {
+    console.log('No hay desafios en cola (queue.csv ni bank_queue.csv).');
     return;
   }
 
-  const next = queue.shift();
   const channel = await client.channels.fetch(process.env.CHANNEL_ID);
+  const useBank = manualQueue.length === 0;
+  let answer, alternativesCount, attachment = null, captionLines = [], fuentePauta = null, threadName = null;
 
-  // Descargar la imagen desde su URL (ej: Imgur) para adjuntarla como archivo real,
-  // no como embed — así se ve igual que si hubieras subido el archivo a mano.
-  let attachment;
-  try {
-    const imageResponse = await fetch(next.image);
-    if (!imageResponse.ok) throw new Error(`status ${imageResponse.status}`);
-    const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
-    const extension = (next.image.split('.').pop() || 'png').split('?')[0];
-    attachment = new AttachmentBuilder(imageBuffer, { name: `desafio.${extension}` });
-  } catch (err) {
-    console.error(`No se pudo descargar la imagen ${next.image}: ${err.message}. Se descarta este ítem.`);
-    saveQueue(queue);
-    return;
+  if (useBank) {
+    const row = bankQueue[0];
+    answer = row.respuesta.toUpperCase();
+    alternativesCount = Math.min(Math.max(parseInt(row.alternativas, 10) || 4, 2), 5);
+    const materia = MATERIA_LABELS[row.materia] || row.materia;
+    captionLines.push(`📚 **Desafío del día — ${materia}**`);
+    captionLines.push(fuenteLineaDesafio(row));
+    fuentePauta = fuenteLineaPauta(row);
+    threadName = `Debate - Desafío del ${new Date().toLocaleDateString('es-CL')}`;
+
+    // Recortar la imagen de la pregunta desde el PDF fuente
+    try {
+      const outPath = `/tmp/desafio-${Date.now()}.png`;
+      execFileSync('python3', ['bank_crop.py', JSON.stringify(row), outPath], { stdio: 'inherit', timeout: 180000 });
+      attachment = new AttachmentBuilder(fs.readFileSync(outPath), { name: 'desafio.png' });
+      fs.unlinkSync(outPath);
+    } catch (err) {
+      console.error(`Fallo el recorte de ${row.id}; se publica en modo enlace:`, err.message);
+      captionLines.push(`⚠️ No se pudo adjuntar la imagen hoy. La pregunta N°${row.numero} está en el documento original: ${row.doc_url}`);
+    }
+  } else {
+    const next = manualQueue[0];
+    answer = next.answer;
+    alternativesCount = 4;
+    try {
+      const imageResponse = await fetch(next.image);
+      if (!imageResponse.ok) throw new Error(`status ${imageResponse.status}`);
+      const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
+      const extension = (next.image.split('.').pop() || 'png').split('?')[0];
+      attachment = new AttachmentBuilder(imageBuffer, { name: `desafio.${extension}` });
+    } catch (err) {
+      console.error(`No se pudo descargar la imagen ${next.image}: ${err.message}. Se descarta.`);
+      saveQueue(manualQueue.slice(1));
+      return;
+    }
+    threadName = `Debate - Desafío del ${new Date().toLocaleDateString('es-CL')}`;
   }
 
-  // 1) Publicar la imagen del problema
-  await channel.send({ files: [attachment] });
+  // 1) Mensaje con la imagen (y la cita de la fuente si es del banco)
+  const sendPayload = {};
+  if (captionLines.length) sendPayload.content = captionLines.join('\n');
+  if (attachment) sendPayload.files = [attachment];
+  await channel.send(sendPayload);
 
-  // 2) Publicar la encuesta nativa con alternativas genéricas A/B/C/D
-  const durationHours = Number(process.env.POLL_DURATION_HOURS || 24);
+  // 2) Encuesta nativa
+  const durationHours = Number(process.env.POLL_DURATION_HOURS || 12);
   const pollMessage = await channel.send({
     poll: {
       question: { text: '¿Cuál es la alternativa correcta?' },
-      answers: ANSWER_LABELS.slice(0, 4).map((label) => ({ text: label })),
+      answers: ANSWER_LABELS.slice(0, alternativesCount).map((label) => ({ text: label })),
       duration: durationHours,
       allowMultiselect: false,
       layoutType: PollLayoutType.Default,
     },
   });
 
-  // 3) Crear un hilo enlazado a la encuesta para que la gente debata ahí
+  // 3) Hilo de debate enlazado a la encuesta
   const thread = await pollMessage.startThread({
-    name: `Debate - Desafío del ${new Date().toLocaleDateString('es-CL')}`,
-    autoArchiveDuration: 1440, // se archiva solo tras 24h sin actividad
+    name: threadName,
+    autoArchiveDuration: 1440,
     reason: 'Hilo de discusión del desafío diario',
   });
-
-  // Al crear un hilo desde un mensaje, Discord manda un mensaje automático de tipo
-  // "ThreadCreated" ("X ha creado un hilo...") en el canal. No se puede desactivar,
-  // así que lo buscamos entre los mensajes recientes y lo borramos, igual que con
-  // el mensaje de resultado de la encuesta.
   let threadCreatedMessage = null;
   for (let intento = 0; intento < 10 && !threadCreatedMessage; intento++) {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    const recentMessages = await channel.messages.fetch({ limit: 15 });
-    threadCreatedMessage = recentMessages.find(
-      (m) => m.type === MessageType.ThreadCreated && m.id !== pollMessage.id
-    );
+    await new Promise((r) => setTimeout(r, 2000));
+    const recent = await channel.messages.fetch({ limit: 15 });
+    threadCreatedMessage = recent.find((m) => m.type === MessageType.ThreadCreated && m.id !== pollMessage.id);
   }
-  if (threadCreatedMessage) {
-    await threadCreatedMessage.delete();
-  } else {
-    console.warn('No apareció el mensaje automático de "hilo creado" tras esperar; se continúa igual.');
-  }
+  if (threadCreatedMessage) await threadCreatedMessage.delete();
 
-  // 4) Guardar en el estado que esta encuesta queda pendiente de revelar
+  // 4) Guardar estado y avanzar la cola correspondiente
   state.pending = {
     messageId: pollMessage.id,
     channelId: channel.id,
     threadId: thread.id,
-    answer: next.answer,
+    answer,
+    fuenteLinea: fuentePauta,
   };
   saveState(state);
-  saveQueue(queue);
+  if (useBank) saveBankQueue(bankQueue.slice(1));
+  else saveQueue(manualQueue.slice(1));
 
-  console.log(`Desafío publicado (${next.image}). Respuesta correcta guardada: ${next.answer}`);
+  console.log(`Desafio publicado. Respuesta guardada: ${answer} (${alternativesCount} alternativas)`);
 }
 
-// ---------- arranque del bot: corre una sola vez y se cierra ----------
-// El horario ya no lo controla este script, lo controla el "schedule" del
-// workflow de GitHub Actions (ver .github/workflows/daily.yml).
-// MODE=publish  -> publica el desafío del día + abre la encuesta
-// MODE=reveal   -> solo anuncia la respuesta correcta de la encuesta pendiente
-
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+// ---------- arranque ----------
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });
 
 client.once('ready', async () => {
   console.log(`Bot conectado como ${client.user.tag}`);
-
   const mode = (process.env.MODE || 'publish').toLowerCase();
-
   try {
     if (mode === 'reveal') {
       const state = loadState();
@@ -222,7 +365,7 @@ client.once('ready', async () => {
     } else {
       await postNextChallenge(client);
     }
-    console.log(`Modo "${mode}" completado con éxito.`);
+    console.log(`Modo "${mode}" completado con exito.`);
   } catch (err) {
     console.error(`Error en modo "${mode}":`, err);
     process.exitCode = 1;
