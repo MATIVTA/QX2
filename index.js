@@ -109,8 +109,51 @@ function saveBankQueue(items) {
   }
 }
 
-function loadState() { return readJSON(STATE_PATH, { pending: null }); }
-function saveState(state) { writeJSON(STATE_PATH, state); }
+// ---------- estado del desafio pendiente: PRIVADO ----------
+// La respuesta correcta y la fuente del desafio activo NUNCA van al repo (publico): viven como adjunto JSON del bot
+// en el canal privado (RANKING_STORE_CHANNEL_ID). state.json en el repo queda siempre como {"pending":null}.
+const PENDING_FILE = 'pending-state.json';
+async function loadState() {
+  if (!STORE_CHANNEL_ID) throw new Error('RANKING_STORE_CHANNEL_ID no configurado: el estado pendiente debe ser privado');
+  const res = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages?limit=50`, { headers: botHeaders() });
+  if (!res.ok) throw new Error(`estado privado: lectura ${res.status}`);
+  const msgs = await res.json();
+  const mine = msgs.find((m) => m.author && m.author.bot && (m.attachments || []).some((a) => a.filename === PENDING_FILE));
+  if (mine) {
+    const att = mine.attachments.find((a) => a.filename === PENDING_FILE);
+    const f = await fetch(att.url);
+    if (!f.ok) throw new Error(`estado privado: adjunto ${f.status}`);
+    const data = await f.json();
+    return { pending: data.pending || null };
+  }
+  // migracion unica: si el repo aun trae un pendiente (version anterior), pasarlo al almacen privado y limpiar el repo
+  const legacy = readJSON(STATE_PATH, { pending: null });
+  if (legacy.pending && legacy.pending.messageId) {
+    const st = { pending: legacy.pending };
+    await saveState(st);
+    console.log('estado: pendiente migrado al almacen privado');
+    return st;
+  }
+  return { pending: null };
+}
+async function saveState(state) {
+  if (!STORE_CHANNEL_ID) throw new Error('RANKING_STORE_CHANNEL_ID no configurado: el estado pendiente debe ser privado');
+  const form = new FormData();
+  form.append('payload_json', JSON.stringify({ content: 'Estado del desafio (privado, no borrar)', attachments: [{ id: 0, filename: PENDING_FILE }] }));
+  form.append('files[0]', new Blob([JSON.stringify({ pending: state.pending || null })], { type: 'application/json' }), PENDING_FILE);
+  const res = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages`, { method: 'POST', headers: botHeaders(), body: form });
+  if (!res.ok) throw new Error(`estado privado: escritura ${res.status}`);
+  const created = await res.json();
+  const list = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages?limit=50`, { headers: botHeaders() });
+  if (list.ok) {
+    for (const m of await list.json()) {
+      if (m.id !== created.id && m.author && m.author.bot && (m.attachments || []).some((a) => a.filename === PENDING_FILE)) {
+        await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages/${m.id}`, { method: 'DELETE', headers: botHeaders() });
+      }
+    }
+  }
+  writeJSON(STATE_PATH, { pending: null }); // el repo nunca guarda el desafio activo
+}
 
 // ---------- almacen PRIVADO del ranking acumulado ----------
 // Datos de miembros (id, nombre, aciertos) SOLO en un canal privado de Discord (RANKING_STORE_CHANNEL_ID),
@@ -297,7 +340,7 @@ async function revealPreviousAnswer(client, state) {
   }
 
   state.pending = null;
-  saveState(state);
+  await saveState(state);
 }
 
 // ---------- publicar ----------
@@ -323,7 +366,7 @@ function fuenteLineaPauta(row) {
 async function postNextChallenge(client) {
   const manualQueue = loadQueue();
   const bankQueue = loadBankQueue();
-  const state = loadState();
+  const state = await loadState();
 
   if (manualQueue.length === 0 && bankQueue.length === 0) {
     console.log('No hay desafios en cola (queue.csv ni bank_queue.csv).');
@@ -414,11 +457,11 @@ async function postNextChallenge(client) {
     answer,
     fuenteLinea: fuentePauta,
   };
-  saveState(state);
+  await saveState(state);
   if (useBank) saveBankQueue(bankQueue.slice(1));
   else saveQueue(manualQueue.slice(1));
 
-  console.log(`Desafio publicado. Respuesta guardada: ${answer} (${alternativesCount} alternativas)`);
+  console.log(`Desafio publicado. Estado guardado en el almacen privado (${alternativesCount} alternativas)`);
 }
 
 // ---------- modo auto: se auto-repara (publica si falta el de hoy, revela si toca) ----------
@@ -431,7 +474,7 @@ function chileParts(ms) {
 }
 async function autoRun(client) {
   const now = Date.now();
-  const state = loadState();
+  const state = await loadState();
   if (state.pending) {
     const edadH = (now - snowflakeMs(state.pending.messageId)) / 3600000;
     if (edadH >= 11.5) {
@@ -448,7 +491,7 @@ async function autoRun(client) {
     const ultimo = msgs.filter((m) => m.author.id === client.user.id && m.poll).first();
     const yaHoy = ultimo && chileParts(ultimo.createdTimestamp).day === hoy.day;
     if (yaHoy) console.log('auto: ya se publico el desafio de hoy');
-    else if (loadState().pending) console.log('auto: aun hay un desafio pendiente; no se publica otro');
+    else if ((await loadState()).pending) console.log('auto: aun hay un desafio pendiente; no se publica otro');
     else { console.log('auto: falta el desafio de hoy; publicando'); await postNextChallenge(client); }
   } else {
     console.log('auto: aun no es hora de publicar (antes de las 08:07 de Chile)');
@@ -560,7 +603,7 @@ client.once('ready', async () => {
     } else if (mode === 'auto') {
         await autoRun(client);
       } else if (mode === 'reveal') {
-      const state = loadState();
+      const state = await loadState();
       await revealPreviousAnswer(client, state);
     } else {
       await postNextChallenge(client);
