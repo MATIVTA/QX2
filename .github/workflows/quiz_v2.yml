@@ -10,9 +10,10 @@ on:
       mode:
         description: 'Modo a ejecutar manualmente'
         required: true
-        default: 'publish'
+        default: 'auto'
         type: choice
         options:
+          - auto
           - publish
           - reveal
           - ranktest
@@ -20,6 +21,10 @@ on:
           - rolecheck
           - rolesweep
           - fixrank
+
+concurrency:
+  group: quiz-diario
+  cancel-in-progress: false
 
 permissions:
   contents: write # guardar bank_queue.csv / queue.csv / state.json / ranking.csv / optins.json
@@ -53,11 +58,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "7 11 * * *" ]; then
-            echo "mode=publish" >> "$GITHUB_OUTPUT"
+            echo "mode=auto" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "17 * * * *" ]; then
-            echo "mode=rolesweep" >> "$GITHUB_OUTPUT"
+            echo "mode=auto" >> "$GITHUB_OUTPUT"
           else
-            echo "mode=reveal" >> "$GITHUB_OUTPUT"
+            echo "mode=auto" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Ejecutar el bot
