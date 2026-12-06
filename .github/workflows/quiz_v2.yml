@@ -14,6 +14,7 @@ on:
         options:
           - publish
           - reveal
+          - ranktest
 
 permissions:
   contents: write # guardar bank_queue.csv / queue.csv / state.json / ranking.csv / optins.json
@@ -56,6 +57,7 @@ jobs:
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           CHANNEL_ID: "1531136613885673533"
+          RANKING_STORE_CHANNEL_ID: "1579093155679051976"  # canal privado ranking-datos (datos de miembros solo ahi)
           POLL_DURATION_HOURS: "12"
           MODE: ${{ steps.mode.outputs.mode }}
         run: node index.js
