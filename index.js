@@ -12,7 +12,6 @@ const {
 
 const QUEUE_PATH = path.join(__dirname, 'queue.csv');
 const STATE_PATH = path.join(__dirname, 'state.json');
-const RANKING_PATH = path.join(__dirname, 'ranking.csv');
 const RANKING_CHANNEL_ID = process.env.RANKING_CHANNEL_ID || '1578990584977301615';
 
 const ANSWER_LABELS = ['A', 'B', 'C', 'D', 'E'];
@@ -113,19 +112,45 @@ function saveBankQueue(items) {
 function loadState() { return readJSON(STATE_PATH, { pending: null }); }
 function saveState(state) { writeJSON(STATE_PATH, state); }
 
-function loadRanking() {
-  if (!fs.existsSync(RANKING_PATH)) return [];
-  const lines = fs.readFileSync(RANKING_PATH, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
-  if (lines.length < 2) return [];
-  return lines.slice(1).map((l) => {
-    const [fecha, userId, username, correcta] = l.split(',');
-    return { fecha, userId, username, correcta: correcta === '1' };
-  });
+// ---------- almacen PRIVADO del ranking acumulado ----------
+// Datos de miembros (id, nombre, aciertos) SOLO en un canal privado de Discord (RANKING_STORE_CHANNEL_ID),
+// como adjunto JSON del bot. Nunca se escriben en el repo (es publico). Sin la variable: ranking solo diario.
+const STORE_CHANNEL_ID = process.env.RANKING_STORE_CHANNEL_ID || '';
+const STORE_FILE = 'ranking-data.json';
+const botHeaders = () => ({ Authorization: `Bot ${process.env.DISCORD_TOKEN}` });
+
+async function loadStore() {
+  const empty = { enabled: false, data: { users: {}, last: '' } };
+  if (!STORE_CHANNEL_ID) return empty;
+  const res = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages?limit=20`, { headers: botHeaders() });
+  if (!res.ok) throw new Error(`almacen privado: lectura ${res.status}`);
+  const msgs = await res.json();
+  const mine = msgs.find((m) => m.author && m.author.bot && (m.attachments || []).some((a) => a.filename === STORE_FILE));
+  if (!mine) return { enabled: true, data: { users: {}, last: '' } };
+  const att = mine.attachments.find((a) => a.filename === STORE_FILE);
+  const f = await fetch(att.url);
+  if (!f.ok) throw new Error(`almacen privado: adjunto ${f.status}`);
+  const data = await f.json();
+  return { enabled: true, data: { users: data.users || {}, last: data.last || '' } };
 }
-function appendRanking(entries) {
-  const headerNeeded = !fs.existsSync(RANKING_PATH) || fs.readFileSync(RANKING_PATH, 'utf8').trim() === '';
-  const lines = entries.map((e) => `${e.fecha},${e.userId},${e.username},${e.correcta ? 1 : 0}`);
-  fs.appendFileSync(RANKING_PATH, (headerNeeded ? 'fecha,user_id,username,correcta\n' : '') + lines.join('\n') + '\n');
+
+async function saveStore(store) {
+  if (!STORE_CHANNEL_ID || !store.enabled) return;
+  const form = new FormData();
+  form.append('payload_json', JSON.stringify({ content: 'Datos del ranking (privado, no borrar)', attachments: [{ id: 0, filename: STORE_FILE }] }));
+  form.append('files[0]', new Blob([JSON.stringify(store.data)], { type: 'application/json' }), STORE_FILE);
+  const res = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages`, { method: 'POST', headers: botHeaders(), body: form });
+  if (!res.ok) throw new Error(`almacen privado: escritura ${res.status}`);
+  const created = await res.json();
+  // borrar versiones anteriores del almacen
+  const list = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages?limit=50`, { headers: botHeaders() });
+  if (list.ok) {
+    for (const m of await list.json()) {
+      if (m.id !== created.id && m.author && m.author.bot && (m.attachments || []).some((a) => a.filename === STORE_FILE)) {
+        await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages/${m.id}`, { method: 'DELETE', headers: botHeaders() });
+      }
+    }
+  }
 }
 
 // ---------- llamadas REST a Discord (para datos que discord.js no expone comodo) ----------
@@ -195,6 +220,7 @@ async function revealPreviousAnswer(client, state) {
 
   // Inscripcion al ranking: reaccion 🏅 al mensaje fijo del canal de ranking (se lee fresco cada dia)
   const optins = {};
+  let optinsOk = false;
   try {
     const rankingMsg = await getRankingMessage();
     if (rankingMsg) {
@@ -203,6 +229,7 @@ async function revealPreviousAnswer(client, state) {
         if (u.bot) continue;
         optins[u.id] = u.username;
       }
+      optinsOk = true;
     }
   } catch (err) { console.error('No se pudieron leer las inscripciones del ranking:', err); }
 
@@ -215,24 +242,29 @@ async function revealPreviousAnswer(client, state) {
     aciertosInscritos = Object.keys(optins).filter((id) => voterIds.has(id));
   } catch (err) { console.error('No se pudieron leer los votantes:', err); }
 
-  // Guardar ranking del dia (solo inscritos que votaron)
+  // Ranking acumulado (solo inscritos), guardado en el almacen privado
   const fecha = new Date().toLocaleDateString('es-CL');
-  const entries = [];
-  for (const [userId, username] of Object.entries(optins)) {
-    entries.push({ fecha, userId, username, correcta: aciertosInscritos.includes(userId) });
-  }
-  const optedVoters = entries.filter((e) => e.correcta || aciertosInscritos.includes(e.userId));
-  if (optedVoters.length) appendRanking(optedVoters);
-
-  // Top general (solo inscritos)
-  const ranking = loadRanking();
-  const totals = {};
-  for (const r of ranking) {
-    if (!totals[r.userId]) totals[r.userId] = { username: r.username, aciertos: 0, dias: 0 };
-    totals[r.userId].dias++;
-    if (r.correcta) totals[r.userId].aciertos++;
-  }
-  const top = Object.values(totals).sort((a, b) => b.aciertos - a.aciertos || b.dias - a.dias).slice(0, 5);
+  let store = { enabled: false, data: { users: {}, last: '' } };
+  try {
+    store = await loadStore();
+    let changed = false;
+    if (store.enabled && optinsOk) {
+      for (const id of Object.keys(store.data.users)) {
+        if (!optins[id]) { delete store.data.users[id]; changed = true; } // quito la reaccion: sale del ranking
+      }
+    }
+    if (store.enabled && store.data.last !== fecha) {
+      for (const id of aciertosInscritos) {
+        const r = store.data.users[id] || (store.data.users[id] = { u: optins[id], a: 0 });
+        r.u = optins[id];
+        r.a++;
+      }
+      store.data.last = fecha;
+      changed = true;
+    }
+    if (changed) await saveStore(store);
+  } catch (err) { console.error('Ranking acumulado no disponible (se muestra solo el diario):', err); store = { enabled: false, data: { users: {}, last: '' } }; }
+  const top = Object.values(store.data.users).map((x) => ({ username: x.u, aciertos: x.a })).filter((x) => x.aciertos > 0).sort((x, y) => y.aciertos - x.aciertos).slice(0, 5);
 
   // Armar el mensaje de revelado
   const lines = [];
@@ -391,7 +423,19 @@ client.once('ready', async () => {
   console.log(`Bot conectado como ${client.user.tag}`);
   const mode = (process.env.MODE || 'publish').toLowerCase();
   try {
-    if (mode === 'reveal') {
+    if (mode === 'ranktest') {
+      const orig = await loadStore();
+      if (!orig.enabled) throw new Error('RANKING_STORE_CHANNEL_ID no configurado');
+      const t = JSON.parse(JSON.stringify(orig));
+      t.data.users['0'] = { u: 'prueba', a: 1 };
+      await saveStore(t);
+      const back = await loadStore();
+      if (!back.data.users['0']) throw new Error('ranktest: no se leyo lo escrito');
+      await saveStore(orig);
+      const fin = await loadStore();
+      if (fin.data.users['0']) throw new Error('ranktest: no se restauro');
+      console.log('ranktest OK: lectura/escritura/restauracion del almacen privado');
+    } else if (mode === 'reveal') {
       const state = loadState();
       await revealPreviousAnswer(client, state);
     } else {
