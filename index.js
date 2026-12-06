@@ -218,16 +218,22 @@ async function revealPreviousAnswer(client, state) {
     }
   } catch (err) { console.error('No se pudieron leer los resultados agregados:', err); }
 
-  // Inscripcion al ranking: reaccion 🏅 al mensaje fijo del canal de ranking (se lee fresco cada dia)
+  // Inscripcion al ranking: rol "Ranking" (lo elige cada persona en Canales y roles)
   const optins = {};
   let optinsOk = false;
   try {
-    const rankingMsg = await getRankingMessage();
-    if (rankingMsg) {
-      const inscritos = await discordREST(`/channels/${RANKING_CHANNEL_ID}/messages/${rankingMsg.id}/reactions/${encodeURIComponent('🏅')}?limit=100`);
-      for (const u of inscritos || []) {
-        if (u.bot) continue;
-        optins[u.id] = u.username;
+    const guildId = await guildIdDe(p.channelId);
+    const roles = await restJSON(`/guilds/${guildId}/roles`);
+    const rolRanking = roles.status === 200 ? roles.data.find((r) => r.name === 'Ranking') : null;
+    if (rolRanking) {
+      let after = '0';
+      for (;;) {
+        const r = await restJSON(`/guilds/${guildId}/members?limit=1000&after=${after}`);
+        if (r.status !== 200) throw new Error(`miembros: ${r.status}`);
+        if (!r.data.length) break;
+        for (const m of r.data) { if (!m.user.bot && m.roles.includes(rolRanking.id)) optins[m.user.id] = m.user.username; }
+        after = r.data[r.data.length - 1].user.id;
+        if (r.data.length < 1000) break;
       }
       optinsOk = true;
     }
@@ -283,7 +289,7 @@ async function revealPreviousAnswer(client, state) {
   if (top.length) {
     lines.push('🏆 Ranking general (inscritos): ' + top.map((t, i) => `${i + 1}. @${t.username} (${t.aciertos})`).join(' · '));
   }
-  lines.push('¿Quieres aparecer en el ranking? Reacciona con 🏅 al mensaje fijado del canal 🏆・ranking (una sola vez; si la quitas, sales del ranking).');
+  lines.push('¿Quieres aparecer en el ranking? Elige el rol Ranking en Canales y roles (si lo quitas, sales del ranking).');
   if (p.fuenteLinea) lines.push(p.fuenteLinea.replace(/https?:\/\/(www\.)?psulibros\.cl\/?/g, PSU_LIBROS_ENSAYO1_URL));
 
   try { await channel.send(lines.join('\n')); } catch (err) {
@@ -384,13 +390,7 @@ async function postNextChallenge(client) {
     },
   });
 
-  // 3) Asegurar la reaccion 🏅 del bot en el mensaje fijo de inscripcion (canal de ranking)
-  try {
-    const rankingMsg = await getRankingMessage();
-    if (rankingMsg) {
-      await discordREST(`/channels/${RANKING_CHANNEL_ID}/messages/${rankingMsg.id}/reactions/${encodeURIComponent('🏅')}/@me`, 'PUT');
-    }
-  } catch (err) { console.error('No se pudo preparar el mensaje de inscripcion del ranking:', err); }
+  // 3) (el ranking ahora se activa con el rol Ranking; ya no hace falta la reaccion)
 
   // 4) Hilo de debate enlazado a la encuesta
   const thread = await pollMessage.startThread({
@@ -503,6 +503,13 @@ client.once('ready', async () => {
         }
       }
       console.log(`fixlink: ${n} mensaje(s) corregidos`);
+    } else if (mode === 'fixrank') {
+      const pin = await getRankingMessage();
+      if (!pin || !pin.author || pin.author.id !== client.user.id) throw new Error('el mensaje fijado no es del bot');
+      const txt = '🏆 **Ranking de PAES X**\nEs opcional y por diversión. Para entrar, elige el rol **Ranking** en Canales y roles (si lo quitas, sales). Cada día, al revelar la respuesta del desafío, se muestran los aciertos de quienes están en el ranking y el ranking general.';
+      const res = await fetch(`https://discord.com/api/v10/channels/${RANKING_CHANNEL_ID}/messages/${pin.id}`, { method: 'PATCH', headers: { ...botHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ content: txt }) });
+      if (!res.ok) throw new Error(`fixrank PATCH ${res.status}`);
+      console.log('fixrank: mensaje fijado actualizado');
     } else if (mode === 'ranktest') {
       const orig = await loadStore();
       if (!orig.enabled) throw new Error('RANKING_STORE_CHANNEL_ID no configurado');
