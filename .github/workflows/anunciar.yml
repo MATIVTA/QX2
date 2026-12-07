@@ -1,0 +1,24 @@
+name: Anunciar en #anuncios
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'anuncios/*.json'
+      - 'anunciar.js'
+concurrency:
+  group: anunciar
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  anunciar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Publicar anuncios nuevos
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+        run: node anunciar.js
