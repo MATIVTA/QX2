@@ -196,10 +196,10 @@ if (CANJ) COMMANDS.push(CANJ.canjearCommand);
 
 // Herramientas web de PAES X (links publicos, solo ver)
 const HERR = {
-  ensayo: ['📝 Simulador de ensayos', 'Ensayo con diagnóstico: responde, mide tu nivel y ve qué reforzar.', 'https://files.instinct.com/dh56dh8fuygj-ensayo-paes-x-simulador-con-diagnostico'],
-  arcade: ['🎮 Arcade PAES X', 'Juegos rápidos para practicar en pausas cortas.', 'https://files.instinct.com/9pv3ns2vfv6d-paes-x-arcade-prueba-jugable'],
-  repaso: ['🧠 Repaso espaciado', 'Repasa justo cuando estás por olvidar. Menos horas, más retención.', 'https://files.instinct.com/53llbll840eu-repaso-espaciado-paes-x'],
-  puntaje: ['🧮 Calculadora de puntaje ponderado', 'Calcula tu puntaje ponderado por carrera con tus resultados.', 'https://files.instinct.com/3nmex05vsujn-calculadora-de-puntaje-ponderado-paes'],
+  ensayo: ['📝 Simulador de ensayos', 'Ensayo con diagnóstico: responde, mide tu nivel y ve qué reforzar.', 'https://mativta.github.io/QX2/herramientas/sim.html'],
+  arcade: ['🎮 Arcade PAES X', 'Juegos rápidos para practicar en pausas cortas.', 'https://mativta.github.io/QX2/herramientas/arcade.html'],
+  repaso: ['🧠 Repaso espaciado', 'Repasa justo cuando estás por olvidar. Menos horas, más retención.', 'https://mativta.github.io/QX2/herramientas/repaso.html'],
+  puntaje: ['🧮 Calculadora de puntaje ponderado', 'Calcula tu puntaje ponderado por carrera con tus resultados.', 'https://mativta.github.io/QX2/herramientas/puntaje.html'],
 };
 const herrEmbed = (keys, title) => new EmbedBuilder().setColor(COLOR.duelo).setTitle(title)
   .setDescription(keys.map((k) => `**${HERR[k][0]}**\n${HERR[k][1]}\n[Abrir](${HERR[k][2]})`).join('\n\n')).setFooter({ text: FOOT });
