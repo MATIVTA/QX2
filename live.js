@@ -66,9 +66,119 @@ function crop(row) {
   });
 }
 
+// ===== /puntaje y /ensayo-rapido =====
+const PESO_KEYS = ['nem', 'ranking', 'm1', 'm2', 'lenguaje', 'electiva'];
+const PESO_LABEL = { nem: 'NEM', ranking: 'Ranking', m1: 'M1', m2: 'M2', lenguaje: 'Lenguaje', electiva: 'Electiva (Ciencias o Historia)' };
+function handlePuntaje(it) {
+ const g = (n) => it.options.getInteger(n);
+ const sc = { nem: g('nem'), ranking: g('ranking'), m1: g('m1'), m2: g('m2'), lenguaje: g('lenguaje') };
+ const ci = g('ciencias'), hi = g('historia');
+ sc.electiva = (ci != null || hi != null) ? Math.max(ci || 0, hi || 0) : null;
+ const w = {}; const txt = String(it.options.getString('pesos') || '');
+ const re = /(nem|ranking|m1|m2|lenguaje|lectora|electiva|ciencias|historia)\s*[=:]?\s*(\d+(?:[.,]\d+)?)/gi; let m;
+ while ((m = re.exec(txt))) {
+ let k = m[1].toLowerCase(); if (k === 'lectora') k = 'lenguaje'; if (k === 'ciencias' || k === 'historia') k = 'electiva';
+ w[k] = parseFloat(m[2].replace(',', '.'));
+ }
+ const used = PESO_KEYS.filter((k) => w[k] > 0);
+ const bad = (s) => it.reply({ content: s, flags: MessageFlags.Ephemeral });
+ if (!used.length) return bad('No pude leer las ponderaciones. Escríbelas así: `nem=10 ranking=20 m1=30 lenguaje=20 electiva=20` (los porcentajes de tu carrera, los ves en demre.cl o en la web de la universidad).');
+ const falta = used.filter((k) => sc[k] == null);
+ if (falta.length) return bad(`Tu carrera pondera ${falta.map((k) => PESO_LABEL[k]).join(', ')} pero no pusiste ese puntaje. Agrégalo y vuelve a correr el comando.`);
+ const tot = used.reduce((a, k) => a + w[k], 0);
+ const pts = used.reduce((a, k) => a + sc[k] * w[k], 0) / tot;
+ const emb = new EmbedBuilder().setColor(COLOR.duelo).setTitle('🧮 Tu puntaje ponderado')
+ .setDescription(`**${pts.toFixed(1)} puntos**\n\n` + used.map((k) => `${PESO_LABEL[k]}: ${sc[k]} × ${w[k]}%`).join('\n')
+ + (Math.abs(tot - 100) > 0.01 ? `\n\nOjo: tus porcentajes suman ${tot}, no 100. Normalicé el resultado.` : '')
+ + '\n\nUsa los porcentajes de tu carrera en <https://demre.cl> (oficial). Si el puntaje es de mínimos o cortes, revisa la oferta del proceso. Es una estimación, no un resultado oficial.')
+ .setFooter({ text: FOOT });
+ return void it.reply({ embeds: [emb], flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+}
+
+const ER = new Map(); // id sesion -> estado (solo memoria, sin guardar datos)
+const ER_N = 10;
+function erCrop(s, q) { return crop(q).then((b) => ({ q, b })).catch(() => null); }
+async function erLoad(s, idx) {
+ // devuelve {q,b} para la posicion idx; si falla el recorte, reemplaza por otra pregunta del pool
+ for (let t = 0; t < 4; t++) {
+ const r = await erCrop(s, s.qs[idx]);
+ if (r) return r;
+ const spare = s.pool.filter((x) => !s.qs.includes(x));
+ if (!spare.length) break;
+ s.qs[idx] = spare[Math.floor(Math.random() * spare.length)];
+ }
+ return null;
+}
+async function erShow(it, s) {
+ let cur = s.pre && s.pre.idx === s.i ? await s.pre.p : await erLoad(s, s.i);
+ s.pre = null;
+ if (!cur) return void it.editReply({ content: 'No pude cargar la pregunta (falla de descarga). Intenta de nuevo con /ensayo-rapido.', files: [], attachments: [], components: [] });
+ if (s.i + 1 < s.qs.length) s.pre = { idx: s.i + 1, p: erLoad(s, s.i + 1) };
+ const q = cur.q;
+ const row = new ActionRowBuilder().addComponents(LETTERS.map((l) => new ButtonBuilder().setCustomId(`er:${s.id}:${l}`).setLabel(l).setStyle(ButtonStyle.Secondary)));
+ await it.editReply({ content: `**Pregunta ${s.i + 1} de ${s.qs.length}** · ${LABEL[q.materia] || q.materia}`, embeds: [], files: [new AttachmentBuilder(cur.b, { name: `p${s.i + 1}.png` })], attachments: [], components: [row] });
+}
+async function handleEnsayoRapido(it) {
+ const mat = it.options.getString('materia');
+ const pool = BANK.filter((q) => !mat || q.materia === mat);
+ if (pool.length < ER_N) return void it.reply({ content: 'No hay suficientes preguntas verificadas de esa materia todavía.', flags: MessageFlags.Ephemeral });
+ await it.deferReply({ flags: MessageFlags.Ephemeral });
+ const id = Math.random().toString(36).slice(2, 8);
+ const s = { id, user: it.user.id, pool, qs: pick(pool, ER_N), i: 0, ans: [], busy: false, pre: null };
+ ER.set(id, s); setTimeout(() => ER.delete(id), 45 * 60000);
+ await erShow(it, s);
+}
+async function handleErButton(it) {
+ const [, id, L] = it.customId.split(':');
+ const s = ER.get(id);
+ if (!s || s.user !== it.user.id) return void it.reply({ content: 'Este ensayo ya terminó o no es tuyo. Usa /ensayo-rapido para uno nuevo.', flags: MessageFlags.Ephemeral });
+ if (s.busy) return void it.deferUpdate();
+ s.busy = true;
+ try {
+ await it.deferUpdate();
+ s.ans.push(L); s.i++;
+ if (s.i < s.qs.length) { await erShow(it, s); return; }
+ let ok = 0; const por = {}; const fallos = [];
+ s.qs.forEach((q, i) => {
+ const bien = s.ans[i] === q.respuesta; if (bien) ok++;
+ const k = LABEL[q.materia] || q.materia; por[k] = por[k] || [0, 0]; por[k][1]++; if (bien) por[k][0]++;
+ if (!bien) fallos.push(`P${i + 1}: marcaste ${s.ans[i]}, la clave es ${q.respuesta}`);
+ });
+ const fuentes = [...new Set(s.qs.map((q) => q.doc_url).filter(Boolean))].slice(0, 8).map((u) => `<${u}>`).join('\n');
+ const emb = new EmbedBuilder().setColor(COLOR.duelo).setTitle('📝 Ensayo rápido terminado')
+ .setDescription(`**${ok} de ${s.qs.length} correctas**\n\n**Por materia**\n` + Object.entries(por).map(([k, v]) => `${k}: ${v[0]}/${v[1]}`).join('\n')
+ + (fallos.length ? `\n\n**Para repasar**\n${fallos.join('\n')}` : '\n\nSin errores. Crack.')
+ + `\n\n**Fuente de las preguntas y claves**\n${fuentes || 'banco verificado de PAES X'}`)
+ .setFooter({ text: FOOT });
+ await it.editReply({ content: '', embeds: [emb], files: [], attachments: [], components: [] });
+ ER.delete(id);
+ } finally { s.busy = false; }
+}
+
 const duels = new Map(); // id mensaje desafio -> estado (solo memoria)
 
 const COMMANDS = [
+ {
+ name: 'puntaje', description: 'Calcula tu puntaje ponderado con las ponderaciones de tu carrera',
+ options: [
+ { type: ApplicationCommandOptionType.Integer, name: 'nem', description: 'Puntaje NEM', required: true, min_value: 100, max_value: 1000 },
+ { type: ApplicationCommandOptionType.Integer, name: 'ranking', description: 'Puntaje Ranking', required: true, min_value: 100, max_value: 1000 },
+ { type: ApplicationCommandOptionType.Integer, name: 'lenguaje', description: 'Puntaje Competencia Lectora', required: true, min_value: 100, max_value: 1000 },
+ { type: ApplicationCommandOptionType.Integer, name: 'm1', description: 'Puntaje Matemática M1', required: true, min_value: 100, max_value: 1000 },
+ { type: ApplicationCommandOptionType.String, name: 'pesos', description: 'Porcentajes de tu carrera. Ej: nem=10 ranking=20 m1=30 lenguaje=20 electiva=20', required: true },
+ { type: ApplicationCommandOptionType.Integer, name: 'm2', description: 'Puntaje Matemática M2 (si tu carrera la pide)', required: false, min_value: 100, max_value: 1000 },
+ { type: ApplicationCommandOptionType.Integer, name: 'ciencias', description: 'Puntaje Ciencias (opcional)', required: false, min_value: 100, max_value: 1000 },
+ { type: ApplicationCommandOptionType.Integer, name: 'historia', description: 'Puntaje Historia (opcional)', required: false, min_value: 100, max_value: 1000 },
+ ],
+ },
+ {
+ name: 'ensayo-rapido', description: 'Ensayo rápido de 10 preguntas PAES con botones y resultado por materia',
+ options: [{
+ type: ApplicationCommandOptionType.String, name: 'materia', description: 'Materia (opcional)', required: false,
+ choices: [['Matemática M1', 'm1'], ['Matemática M2', 'm2'], ['Biología', 'ciencias-biologia'], ['Física', 'ciencias-fisica'], ['Química', 'ciencias-quimica']].map(([name, value]) => ({ name, value })),
+ }],
+ },
+
   {
     name: 'duelo', description: 'Desafía a alguien a un duelo de 3 preguntas PAES',
     default_member_permissions: '0',
@@ -165,6 +275,10 @@ client.once('ready', async () => {
 client.on('interactionCreate', async (it) => {
   try {
     if (it.guildId !== GUILD_ID) return;
+ if (it.isChatInputCommand() && it.commandName === 'puntaje') return void handlePuntaje(it);
+ if (it.isChatInputCommand() && it.commandName === 'ensayo-rapido') return void handleEnsayoRapido(it);
+ if (it.isButton() && it.customId.startsWith('er:')) return void handleErButton(it);
+
     if (it.isChatInputCommand() && it.commandName === 'estudio') return void handleEstudio(it);
     if (it.isChatInputCommand() && it.commandName === 'ensayo') return void it.reply({ embeds: [herrEmbed(['ensayo'], '📝 Ensayo PAES X')], allowedMentions: { parse: [] } });
     if (it.isChatInputCommand() && it.commandName === 'herramientas') return void it.reply({ embeds: [herrEmbed(['ensayo', 'arcade', 'repaso', 'puntaje'], '🛠️ Herramientas PAES X')], allowedMentions: { parse: [] } });
