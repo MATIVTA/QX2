@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-ciencias-biologia-jeg-b01-dmvc-q01,ciencias-biologia,2024,jeg-b01-dmvc,1,4,C,PDV,https://drive.google.com/uc?export=download&id=1FUeifiBcnOX-VKUm91w-ocRxEZN6QB5H,https://pdv.cl,"[[2,184.7,747.0]]"
 ciencias-biologia-2024-invierno-q01,ciencias-biologia,2024,invierno,1,4,A,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-biologia-p2024,"[[2,63.3,319.1]]"
 pdv-m2-jeg-ma2-01-dmvc-q01,m2,2024,jeg-ma2-01-dmvc,1,4,B,PDV,https://drive.google.com/uc?export=download&id=1DLjdxXJ5fPeOJopG7-BJBUpI-ZOUlBw_,https://pdv.cl,"[[3,63.0,194.7]]"
 historia-2024-invierno-q01,historia,2024,invierno,1,4,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-22-paes-invierno-oficial-historia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-22-paes-invierno-historia-p2024,"[[2,109.3,494.7]]"
@@ -181,3 +180,4 @@ m1-2024-invierno-q14,m1,2024,invierno,14,4,C,DEMRE,https://historico.demre.cl/pu
 pdv-ciencias-biologia-jeg-b01-dmvc-q20,ciencias-biologia,2024,jeg-b01-dmvc,20,4,C,PDV,https://drive.google.com/uc?export=download&id=1FUeifiBcnOX-VKUm91w-ocRxEZN6QB5H,https://pdv.cl,"[[13,63.0,747.0]]"
 pdv-m2-jeg-ma2-01-dmvc-q20,m2,2024,jeg-ma2-01-dmvc,20,4,D,PDV,https://drive.google.com/uc?export=download&id=1DLjdxXJ5fPeOJopG7-BJBUpI-ZOUlBw_,https://pdv.cl,"[[10,466.6,747.0]]"
 ciencias-biologia-2024-invierno-q14,ciencias-biologia,2024,invierno,14,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-biologia-p2024,"[[10,304.8,605.0],[11,52,82]]"
+pdv-ciencias-quimica-jeg-q01-dmvc-q20,ciencias-quimica,2024,jeg-q01-dmvc,20,4,C,PDV,https://drive.google.com/uc?export=download&id=1obQh3gm0nTjFBRa2dZMwdZncf4E1Ou1E,https://pdv.cl,"[[13,62.7,747.0]]"

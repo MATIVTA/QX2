@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-historia-2026-regular-q42,historia,2026,regular,42,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-12-03-paes-regular-historia-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-12-03-paes-regular-historia-p2026,"[[20,371.8,690.5],[21,52,82]]"
 pdv-m1-m1-jeg7-q12,m1,2024,m1-jeg7,12,4,B,PDV,https://drive.google.com/uc?export=download&id=1Z8aJpuKZhTwz2O3NFaMigaz6iljLe7sl,https://pdv.cl,"[[8,452.0,747.0]]"
 ciencias-quimica-2026-invierno-q33,ciencias-quimica,2026,invierno,33,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-17-paes-invierno-oficial-ciencias-quimica-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-17-paes-invierno-ciencias-quimica-p2026,"[[25,61.5,327.4]]"
 pdv-m1-m1-jeg7-q13,m1,2024,m1-jeg7,13,4,A,PDV,https://drive.google.com/uc?export=download&id=1Z8aJpuKZhTwz2O3NFaMigaz6iljLe7sl,https://pdv.cl,"[[9,63.0,304.0]]"
@@ -181,3 +180,4 @@ ciencias-tp-2026-invierno-q51,ciencias-tp,2026,invierno,51,4,B,DEMRE,https://dem
 pdv-m1-m1-jeg8-q45,m1,2024,m1-jeg8,45,4,C,PDV,https://drive.google.com/uc?export=download&id=1BBhLqi-8vLUgtWwkA6SwvpfYZwcWUsDm,https://pdv.cl,"[[19,64.5,381.1]]"
 ciencias-fisica-2026-invierno-q47,ciencias-fisica,2026,invierno,47,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-17-paes-invierno-oficial-ciencias-fisica-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-17-paes-invierno-ciencias-fisica-p2026,"[[32,61.5,272.2]]"
 pdv-m1-m1-jeg8-q46,m1,2024,m1-jeg8,46,4,D,PDV,https://drive.google.com/uc?export=download&id=1BBhLqi-8vLUgtWwkA6SwvpfYZwcWUsDm,https://pdv.cl,"[[19,383.1,527.0]]"
+pdv-m1-m1-jeg8-q47,m1,2024,m1-jeg8,47,4,D,PDV,https://drive.google.com/uc?export=download&id=1BBhLqi-8vLUgtWwkA6SwvpfYZwcWUsDm,https://pdv.cl,"[[19,529.0,747.0]]"
