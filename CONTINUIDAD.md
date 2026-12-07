@@ -96,3 +96,5 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - **Arcade v6.1**: se suma el Lab de óptica, un sandbox horizontal con fuentes de luz, lentes, espejos y bloque de vidrio que se arrastran con el dedo. Las escenas guiadas de v6 siguen. Verificado en la URL pública (archivo idéntico al subido).
 
 - **Arcade v6.2**: circuitos rehechos (serie, paralelo y mixto, con amperímetro y voltímetro), caída libre, MRU y MRUA con gráficos, y funciones con arrastre directo. Se suma al Lab de óptica de v6.1. Verificado en la URL pública (archivo idéntico al subido).
+
+- **Arcade v6.3**: óptica con íconos SVG, deshacer y rehacer, objetos con imagen e información en el Lab, un solo botón de volver al menú, lecturas y sliders reordenados, cinemática arrastrable siempre con animaciones de 2,5 a 4 s, y circuitos en desafío con lecturas ocultas. Verificado en la URL pública (archivo idéntico al subido).
