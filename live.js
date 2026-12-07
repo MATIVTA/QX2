@@ -46,7 +46,7 @@ function loadBank() {
       if (r.length !== h.length) continue;
       const o = {}; h.forEach((k, i) => { o[k] = r[i]; });
       // solo claves verificadas del banco, nunca lectora
-      if (!/^[A-E]$/.test(o.respuesta) || o.materia === 'lectora' || !o.rects) continue;
+      if (!/^[A-E]$/.test(o.respuesta) || o.materia === 'lectora' || o.materia === 'historia' || !o.rects) continue;
       items.push(o);
     }
   }
@@ -102,7 +102,7 @@ async function startDuel(msg, d) {
       const line = (u) => { const x = d.cur.answers[u]; return x == null ? 'sin respuesta ⏱️' : (x === q.respuesta ? `${x} ✅` : `${x} ❌`); };
       for (const u of d.players) if (d.cur.answers[u] === q.respuesta) d.score[u]++;
       await msg.channel.send({ embeds: [new EmbedBuilder().setColor(COLOR.rev).setTitle(`Respuesta correcta: ${q.respuesta}`)
-        .setDescription(`<@${a}>: ${line(a)}\n<@${b}>: ${line(b)}\n\nFuente: ${q.fuente_nombre}, [documento oficial](${q.pagina_url || q.doc_url}) (${q.examen} ${q.proceso}, pregunta ${q.numero}).`)
+        .setDescription(`<@${a}>: ${line(a)}\n${b === 'prueba' ? 'Rival de prueba' : '<@' + b + '>'}: ${line(b)}\n\nFuente: ${q.fuente_nombre}, [documento oficial](${q.pagina_url || q.doc_url}) (${q.examen} ${q.proceso}, pregunta ${q.numero}).`)
         .setFooter({ text: FOOT })], allowedMentions: { parse: [] } });
     }
     const [a, b] = d.players;
