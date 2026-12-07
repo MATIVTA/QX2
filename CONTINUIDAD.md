@@ -68,10 +68,19 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 ## Arcade v5 (7 dic, noche)
 
 - `herramientas/arcade.html` ahora es la v5: óptica interactiva (lente convergente y divergente, espejo cóncavo, convexo y plano, y refracción) con modo libre y modo desafío, puntos, niveles, sonido opcional, pantalla completa y fuentes embebidas para que se vea igual en Android, iOS y PC. Son 11 laboratorios, 231 desafíos y 14 tipos de juego. El anuncio 005 dice 11 laboratorios.
-- Verificado en vivo en escritorio y en ancho de 390 px. Pendiente de revisar en un celular real: el ícono de pantalla completa (⛶) se ve como un cuadrado vacío en el navegador de pruebas, por falta de esa fuente. Si pasa en tu celular, se cambia por un ícono SVG.
+- Verificado en vivo en escritorio y en ancho de 390 px. Desde v5.1 los íconos del encabezado (sonido y pantalla completa) son SVG, así que se ven igual en cualquier celular. v5.2 agrega preguntas cualitativas por zona en lentes y espejos y aclaraciones de óptica.
 
 ## #paginas-de-practica
 
 - El mensaje original de PAES X lo armó Matías con Discohook y JSON de Gemini (lo publicó la app llamada PAES X). El segundo embed (anuncio 009) es de nuestro bot QUIZ X.
 - Las universidades USS, Autónoma, UDLA y UTEM usan la plataforma de Puntaje Nacional con otro nombre (se ve en la configuración de sus páginas). UNAB y UOH no se pudieron confirmar.
 - Los links de ese canal se revisan cada cierto tiempo (vivos, gratis y al día).
+
+
+## Orden de repositorios (7 dic)
+
+- Se usan solo dos: QX2 (desafío diario, anuncios, herramientas web en Pages) y PAES-X (avisos de #eventos-paes, scrapers y tablero; es público).
+- `ssss` (vacío), `VMATIV` (vacío, de 2021) y `QUIZ-X` (prototipo viejo de bot de encuestas, sin datos ni workflows, nadie lo referencia) quedaron archivados el 7 dic. Matías aprobó borrarlos; el borrado necesita su confirmación en GitHub Mobile.
+- Se quitó el `ping.yml` duplicado que estaba anidado en `.github/workflows/.github/workflows/`.
+- `challenges/` se deja como está: contiene imágenes de pruebas de julio con varios duplicados, pero `apps-script.gs` escribe en esa carpeta y mensajes antiguos de Discord podrían usar esas URLs.
+- Hay dos bots distintos en el servidor con nombre parecido: QUIZ X (nuestro, publica desafíos y anuncios) y PAES X (app de carl.gg con la que Matías hizo el embed de #paginas-de-practica).
