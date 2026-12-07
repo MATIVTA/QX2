@@ -1,0 +1,24 @@
+name: Publicar paginas de practica
+on:
+  push:
+    paths:
+      - 'paginas-envio/*.json'
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Publicar
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+        run: node paginas.js
