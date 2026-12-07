@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repaso espaciado PAES X</title>
+<meta name="description" content="Tu memoria entrena como un músculo: este sistema te muestra cada tarjeta justo antes de que la olvides, con preguntas y conceptos originales estilo PAES de las cinco pruebas.">
+<meta property="og:title" content="Repaso espaciado PAES X">
+<meta property="og:description" content="150 tarjetas originales estilo PAES con repetición espaciada: el sistema te muestra cada tarjeta justo antes de que la olvides.">
+<meta property="og:type" content="website">
+<style>
+:root {
+    --ink: #23201b;
+    --ink-2: #6f695e;
+    --hairline: #e6e0d4;
+    --teal: #2f6f5f;
+    --red: #b0442c;
+    --paper: #f5f1e8;
+    --card: #fffdf8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+.page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 14px 48px;
+}
+.card {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0;
+}
+.fact { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
+.intro { font-size: 15px; line-height: 1.55; margin: 10px 0 0; }
+.illu { width: 100%; border-radius: 12px; display: block; }
+.caption { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+.group { display: flex; flex-direction: column; gap: 12px; }
+.group > .glabel {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+}
+.group > h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+}
+.keysentence {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.4;
+    border-left: 3px solid var(--teal);
+    padding-left: 12px;
+    margin: 0;
+}
+.p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.facts { display: flex; flex-direction: column; }
+.factrow {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 14px;
+}
+.factrow:last-child { border-bottom: none; }
+.factrow .fl { color: var(--ink-2); }
+.factrow .fv { font-weight: 600; text-align: right; }
+.rows { display: flex; flex-direction: column; }
+.row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+.row:last-child { border-bottom: none; }
+.row .rn { color: var(--ink-2); font-size: 13px; min-width: 18px; }
+.row .rbody { flex: 1; min-width: 0; }
+.row .rname { font-weight: 600; font-size: 14.5px; }
+.row .rdetail { color: var(--ink-2); font-size: 13px; margin-top: 1px; }
+.row .rvalue { font-weight: 600; font-size: 14px; white-space: nowrap; }
+.row .rvalue.known { color: var(--teal); }
+.btn {
+    appearance: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 11px 18px;
+    cursor: pointer;
+    min-height: 44px;
+    border: 1px solid transparent;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:not(:disabled):hover { background: #3a352d; }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--hairline); }
+.btn-secondary:not(:disabled):hover { border-color: var(--ink-2); }
+.btn-ghost { background: transparent; color: var(--ink-2); }
+.btn-compact { padding: 7px 12px; min-height: 36px; font-size: 13px; }
+.btn-pill { border-radius: 999px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+.choice:last-child { border-bottom: none; }
+.choice .cl { font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; }
+.seg button {
+    appearance: none; border: none; background: transparent; font: inherit; font-size: 13px;
+    padding: 8px 14px; cursor: pointer; color: var(--ink); min-height: 36px; white-space: nowrap;
+}
+.seg button + button { border-left: 1px solid var(--hairline); }
+.seg button.on { background: var(--teal); color: #fff; font-weight: 600; }
+.callout {
+    border: 1px solid #e8c9a0;
+    background: #fdf6ea;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+.callout .ct { font-weight: 700; display: block; margin-bottom: 2px; }
+.callout.note { border-color: var(--hairline); background: #faf7ef; }
+textarea {
+    width: 100%;
+    min-height: 88px;
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 10px 12px;
+    resize: vertical;
+    background: #fff;
+    color: var(--ink);
+}
+textarea:focus { outline: 2px solid var(--teal); outline-offset: -1px; }
+.tf-label { font-size: 13px; color: var(--ink-2); display: block; margin-bottom: 6px; }
+.closing { font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--hairline); padding-top: 16px; }
+.progress-track { height: 6px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
+.progress-bar { height: 100%; border-radius: 3px; background: var(--teal); transition: width 0.25s ease; }
+.qcard {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.qcard .qq { font-size: 17px; line-height: 1.45; font-weight: 600; margin: 0; }
+.qcard .qa { font-size: 15px; line-height: 1.5; margin: 0; border-top: 1px solid var(--hairline); padding-top: 14px; }
+.qcard .qwhy { font-size: 13px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.options { display: grid; gap: 8px; }
+@media (min-width: 768px) { .options { grid-template-columns: 1fr 1fr; } }
+.opt {
+    appearance: none;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+    padding: 12px 14px;
+    cursor: pointer;
+    min-height: 44px;
+}
+.opt:not(:disabled):hover { border-color: var(--teal); }
+.opt.is-correct { border-color: var(--teal); background: rgba(47,111,95,0.12); font-weight: 600; }
+.opt.is-wrong { border-color: var(--red); background: rgba(176,68,44,0.10); }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 480px) { .grades { grid-template-columns: 1fr 1fr; } }
+.grade {
+    appearance: none;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    padding: 10px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+}
+.grade:hover { border-color: var(--teal); }
+.grade .gl { font-weight: 600; font-size: 14px; }
+.grade .gi { font-size: 12px; color: var(--ink-2); }
+.grade.g0 .gl { color: var(--red); }
+.grade.g4 .gl, .grade.g5 .gl { color: var(--teal); }
+.keyhint {
+    display: none;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-2);
+}
+@media (hover: hover) and (pointer: fine) { .keyhint { display: block; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card" id="app"></div>
+</div>
+<script id="repaso-data" type="application/json">{"subjects":[{"key":"m1","name":"Matemática M1","short":"M1"},{"key":"m2","name":"Matemática M2","short":"M2"},{"key":"len","name":"Lenguaje","short":"LEN"},{"key":"cie","name":"Ciencias","short":"CIE"},{"key":"his","name":"Historia","short":"HIS"}],"cards":[{"id":"m1-01","subject":"m1","topic":"Números","type":"flash","q":"¿Qué es un número racional?","a":"Todo número que se puede escribir como fracción a/b con a y b enteros y b distinto de 0. Incluye enteros, decimales finitos y decimales periódicos.","why":"Los decimales infinitos no periódicos, como pi o raíz de 2, son irracionales."},{"id":"m1-02","subject":"m1","topic":"Porcentajes","type":"quiz","q":"Un polerón cuesta $20.000 y sube 15%. ¿Cuál es el nuevo precio?","a":"$23.000","wrong":["$20.300","$23.500","$22.000"],"why":"15% de 20.000 es 3.000; se suma al precio original."},{"id":"m1-03","subject":"m1","topic":"Potencias","type":"flash","q":"¿Cuánto es 2^10 y para qué se usa tanto?","a":"1024. Aparece en crecimiento exponencial, interés compuesto y computación (kilobyte binario).","why":"2^10 = 2·2·2·... diez veces."},{"id":"m1-04","subject":"m1","topic":"Álgebra","type":"quiz","q":"Si 3x − 7 = 11, ¿cuánto vale x?","a":"6","wrong":["4","5","8"],"why":"3x = 18, luego x = 6."},{"id":"m1-05","subject":"m1","topic":"Álgebra","type":"flash","q":"Producto notable: (a + b)^2","a":"a^2 + 2ab + b^2. Cuadrado del primero, más el doble producto, más el cuadrado del segundo.","why":"Error clásico: olvidar el término 2ab."},{"id":"m1-06","subject":"m1","topic":"Funciones","type":"flash","q":"¿Qué indica la pendiente m en y = mx + n?","a":"Cuánto sube o baja y por cada unidad que avanza x. m positiva: crece; m negativa: decrece; n es el corte con el eje y.","why":"En contexto: m es la tasa de cambio (precio por unidad, velocidad)."},{"id":"m1-07","subject":"m1","topic":"Geometría","type":"quiz","q":"El área de un círculo de radio 3 cm es:","a":"9π cm²","wrong":["6π cm²","3π cm²","12π cm²"],"why":"A = π·r^2 = π·9."},{"id":"m1-08","subject":"m1","topic":"Probabilidad","type":"flash","q":"¿Cuál es la probabilidad de sacar un 6 en un dado justo?","a":"1/6 ≈ 16,7%. Casos favorables sobre casos posibles.","why":"Regla de Laplace: solo vale cuando todos los resultados son igual de probables."},{"id":"m1-09","subject":"m1","topic":"Estadística","type":"quiz","q":"Las notas de Ana son 5, 6, 6, 7. ¿Cuál es la mediana?","a":"6","wrong":["5,5","6,5","7"],"why":"Ordenadas: 5, 6, 6, 7. La mediana es el promedio de los dos centrales: (6+6)/2 = 6."},{"id":"m1-10","subject":"m1","topic":"Razones","type":"flash","q":"La razón entre 12 y 18 simplificada es:","a":"2:3. Se divide ambos números por su máximo común divisor, 6.","why":"Una razón se lee \"12 es a 18\" y equivale a la fracción 12/18."},{"id":"m1-11","subject":"m1","topic":"Números","type":"quiz","q":"¿Cuál de estos números es irracional?","a":"√7","wrong":["0,75","5/3","2,333…"],"why":"Un decimal finito o periódico es racional; la raíz cuadrada de un no cuadrado perfecto no."},{"id":"m1-12","subject":"m1","topic":"Porcentajes","type":"quiz","q":"Una mochila con 25% de descuento cuesta $30.000. ¿Cuál era el precio original?","a":"$40.000","wrong":["$37.500","$36.000","$42.500"],"why":"30.000 es el 75% del original: 30.000 / 0,75 = 40.000."},{"id":"m1-13","subject":"m1","topic":"Porcentajes","type":"flash","q":"¿Cómo se calcula un porcentaje de un porcentaje?","a":"Se multiplican como decimales: 20% de 50% es 0,20 × 0,50 = 0,10, es decir 10%.","why":"Error clásico: sumarlos (70%) en vez de multiplicarlos."},{"id":"m1-14","subject":"m1","topic":"Potencias","type":"quiz","q":"2³ × 2⁴ es igual a:","a":"2⁷ = 128","wrong":["2¹²","4⁷","2¹"],"why":"Multiplicar potencias de igual base: se suman los exponentes (3+4)."},{"id":"m1-15","subject":"m1","topic":"Álgebra","type":"quiz","q":"Al factorizar x² − 9 se obtiene:","a":"(x + 3)(x − 3)","wrong":["(x − 3)²","(x + 3)²","x(x − 9)"],"why":"Diferencia de cuadrados: a² − b² = (a+b)(a−b)."},{"id":"m1-16","subject":"m1","topic":"Álgebra","type":"flash","q":"¿Qué es factorizar?","a":"Escribir una expresión como producto de factores. Ejemplo: 6x + 9 = 3(2x + 3), sacando el factor común 3.","why":"Sirve para simplificar y resolver ecuaciones."},{"id":"m1-17","subject":"m1","topic":"Funciones","type":"quiz","q":"Si f(x) = 2x + 1, ¿cuánto vale f(4)?","a":"9","wrong":["7","8","10"],"why":"f(4) = 2·4 + 1 = 9. Evaluar es reemplazar x por el valor."},{"id":"m1-18","subject":"m1","topic":"Funciones","type":"flash","q":"¿Qué es el dominio de una función?","a":"El conjunto de valores que puede tomar x. Ejemplo: en f(x) = 1/x el dominio excluye el 0, porque no se puede dividir por cero.","why":"En raíces cuadradas, lo de adentro debe ser mayor o igual a cero."},{"id":"m1-19","subject":"m1","topic":"Geometría","type":"quiz","q":"El perímetro de un rectángulo de 8 cm por 5 cm es:","a":"26 cm","wrong":["40 cm","13 cm","21 cm"],"why":"P = 2(8 + 5) = 26. El área sería 40 cm²: no confundir."},{"id":"m1-20","subject":"m1","topic":"Geometría","type":"flash","q":"Teorema de Pitágoras:","a":"En todo triángulo rectángulo, a² + b² = c², donde c es la hipotenusa (el lado opuesto al ángulo recto).","why":"Sirve para distancias, diagonales y verificar ángulos rectos."},{"id":"m1-21","subject":"m1","topic":"Probabilidad","type":"quiz","q":"En un curso de 40 estudiantes, 12 son de interés. La probabilidad de elegir uno al azar de ese grupo es:","a":"3/10","wrong":["1/12","1/3","1/4"],"why":"12/40 = 3/10 = 30%."},{"id":"m1-22","subject":"m1","topic":"Estadística","type":"flash","q":"¿Qué es la moda de un conjunto de datos?","a":"El dato que más se repite. En 3, 5, 5, 5, 7 la moda es 5. Un conjunto puede no tener moda o tener más de una.","why":"No confundir con la media (promedio) ni la mediana (el central)."},{"id":"m1-23","subject":"m1","topic":"Estadística","type":"quiz","q":"Si al promedio de 4, 6 y 8 le agregas un 10, el nuevo promedio:","a":"Sube de 6 a 7","wrong":["Se mantiene en 6","Sube a 8","Baja a 5"],"why":"(4+6+8)/3 = 6; (4+6+8+10)/4 = 7."},{"id":"m1-24","subject":"m1","topic":"Razones","type":"quiz","q":"Se reparten $120.000 en razón 2:3 entre Ana y Bruno. ¿Cuánto recibe Bruno?","a":"$72.000","wrong":["$48.000","$60.000","$80.000"],"why":"Son 5 partes de $24.000; Bruno recibe 3: 3 × 24.000."},{"id":"m1-25","subject":"m1","topic":"Números","type":"quiz","q":"El mínimo común múltiplo de 4 y 6 es:","a":"12","wrong":["24","2","10"],"why":"Múltiplos de 4: 4, 8, 12…; de 6: 6, 12… El primero en común es 12."},{"id":"m1-26","subject":"m1","topic":"Números","type":"flash","q":"¿Qué es el máximo común divisor (MCD)?","a":"El mayor número que divide exactamente a dos o más números. MCD de 12 y 18 es 6.","why":"Se usa para simplificar fracciones y repartir en grupos iguales."},{"id":"m1-27","subject":"m1","topic":"Potencias","type":"flash","q":"Propiedades clave de potencias:","a":"aᵐ·aⁿ = aᵐ⁺ⁿ; aᵐ/aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1; a⁻ⁿ = 1/aⁿ.","why":"Casi todo error de potencias viene de mezclar estas reglas."},{"id":"m1-28","subject":"m1","topic":"Geometría","type":"quiz","q":"La suma de los ángulos interiores de un triángulo es:","a":"180°","wrong":["360°","90°","270°"],"why":"En un cuadrilátero es 360°; en un triángulo, 180°."},{"id":"m1-29","subject":"m1","topic":"Álgebra","type":"quiz","q":"Si 5(x − 2) = 20, entonces x vale:","a":"6","wrong":["4","2","8"],"why":"x − 2 = 4, luego x = 6."},{"id":"m1-30","subject":"m1","topic":"Funciones","type":"quiz","q":"¿Cuál gráfico corresponde a una función lineal?","a":"Una línea recta","wrong":["Una parábola","Una hipérbola","Una curva exponencial"],"why":"f(x) = mx + n siempre grafica una recta; la parábola es la cuadrática."},{"id":"m2-01","subject":"m2","topic":"Función cuadrática","type":"flash","q":"¿Qué determina el signo de a en f(x) = ax^2 + bx + c?","a":"La concavidad: a > 0 abre hacia arriba (mínimo); a < 0 abre hacia abajo (máximo).","why":"El vértice está en x = −b/2a."},{"id":"m2-02","subject":"m2","topic":"Logaritmos","type":"flash","q":"¿Qué significa log base 10 de 1000?","a":"Es 3, porque 10^3 = 1000. El logaritmo pregunta: ¿a qué exponente hay que elevar la base?","why":"log_a(b) = c equivale a a^c = b."},{"id":"m2-03","subject":"m2","topic":"Trigonometría","type":"quiz","q":"En un triángulo rectángulo, sen(α) se define como:","a":"Cateto opuesto / hipotenusa","wrong":["Cateto adyacente / hipotenusa","Cateto opuesto / cateto adyacente","Hipotenusa / cateto opuesto"],"why":"SOH-CAH-TOA: seno = opuesto/hipotenusa."},{"id":"m2-04","subject":"m2","topic":"Probabilidad","type":"quiz","q":"Al lanzar dos monedas, la probabilidad de obtener dos caras es:","a":"1/4","wrong":["1/2","1/3","2/3"],"why":"Hay 4 resultados igual de probables (CC, CS, SC, SS) y solo uno favorable."},{"id":"m2-05","subject":"m2","topic":"Geometría analítica","type":"flash","q":"Distancia entre (0,0) y (3,4):","a":"5. Por Pitágoras: raíz de (3^2 + 4^2) = raíz de 25.","why":"La fórmula de distancia es el teorema de Pitágoras aplicado al plano cartesiano."},{"id":"m2-06","subject":"m2","topic":"Sucesiones","type":"flash","q":"¿Qué es una progresión aritmética?","a":"Una sucesión donde cada término se obtiene sumando una diferencia constante d. Término general: a_n = a_1 + (n−1)d.","why":"Ejemplo: 4, 7, 10, 13... con d = 3."},{"id":"m2-07","subject":"m2","topic":"Función exponencial","type":"quiz","q":"Una bacteria se duplica cada hora. Si parten 100, ¿cuántas hay en 5 horas?","a":"3.200","wrong":["500","1.600","10.000"],"why":"100·2^5 = 100·32 = 3.200. Modelo exponencial f(t) = 100·2^t."},{"id":"m2-08","subject":"m2","topic":"Vectores","type":"flash","q":"¿Cómo se suman los vectores (2,3) y (1,−1)?","a":"Componente a componente: (2+1, 3+(−1)) = (3, 2).","why":"Gráficamente es la regla del paralelogramo o poner uno tras otro."},{"id":"m2-09","subject":"m2","topic":"Estadística","type":"flash","q":"¿Qué mide la desviación estándar?","a":"Qué tan dispersos están los datos respecto del promedio. Desviación baja: datos concentrados; alta: datos muy variados.","why":"Se mide en las mismas unidades que los datos."},{"id":"m2-10","subject":"m2","topic":"Inecuaciones","type":"quiz","q":"La solución de 2x − 4 > 6 es:","a":"x > 5","wrong":["x > 1","x < 5","x > 2"],"why":"2x > 10, luego x > 5. Si se divide por un negativo, el signo se invierte."},{"id":"m2-11","subject":"m2","topic":"Función cuadrática","type":"quiz","q":"Las soluciones de x² − 5x + 6 = 0 son:","a":"x = 2 y x = 3","wrong":["x = 1 y x = 6","x = −2 y x = −3","x = 5 y x = 6"],"why":"Se factoriza como (x−2)(x−3): dos números que suman 5 y multiplican 6."},{"id":"m2-12","subject":"m2","topic":"Función cuadrática","type":"flash","q":"¿Qué dice el discriminante Δ = b² − 4ac?","a":"Cuántas soluciones reales tiene la cuadrática: Δ > 0 dos, Δ = 0 una, Δ < 0 ninguna (las raíces son complejas).","why":"Es la parte bajo la raíz en la fórmula general."},{"id":"m2-13","subject":"m2","topic":"Logaritmos","type":"quiz","q":"log₂(8) es igual a:","a":"3","wrong":["4","2","6"],"why":"Porque 2³ = 8."},{"id":"m2-14","subject":"m2","topic":"Logaritmos","type":"flash","q":"Propiedades de logaritmos:","a":"log(a·b) = log a + log b; log(a/b) = log a − log b; log(aⁿ) = n·log a.","why":"Convierten multiplicación en suma: así se resuelven ecuaciones exponenciales."},{"id":"m2-15","subject":"m2","topic":"Trigonometría","type":"quiz","q":"En un triángulo rectángulo con catetos 3 y 4, el seno del ángulo opuesto al cateto 3 es:","a":"3/5","wrong":["3/4","4/5","5/3"],"why":"La hipotenusa es 5 (Pitágoras); seno = opuesto/hipotenusa = 3/5."},{"id":"m2-16","subject":"m2","topic":"Trigonometría","type":"flash","q":"Valores que hay que saber de memoria:","a":"sen 30° = 1/2, cos 30° = √3/2, sen 45° = cos 45° = √2/2, sen 60° = √3/2, cos 60° = 1/2. Además tan = sen/cos.","why":"Aparecen siempre en problemas de alturas y distancias."},{"id":"m2-17","subject":"m2","topic":"Probabilidad","type":"quiz","q":"La probabilidad de que al lanzar dos dados la suma sea 2 es:","a":"1/36","wrong":["1/12","2/36 = 1/18","1/6"],"why":"Solo sirve (1,1) de los 36 resultados posibles."},{"id":"m2-18","subject":"m2","topic":"Probabilidad","type":"flash","q":"¿Qué es probabilidad condicional?","a":"La probabilidad de A dado que ya ocurrió B: P(A|B) = P(A y B) / P(B). Ejemplo: sacar otra carta alta sabiendo que la primera fue alta, sin reposición.","why":"Sin reposición, los resultados dejan de ser independientes."},{"id":"m2-19","subject":"m2","topic":"Geometría analítica","type":"quiz","q":"La pendiente de la recta que pasa por (1, 2) y (3, 6) es:","a":"2","wrong":["4","1/2","3"],"why":"m = (6−2)/(3−1) = 4/2 = 2."},{"id":"m2-20","subject":"m2","topic":"Sucesiones","type":"quiz","q":"El término 10 de la progresión aritmética 3, 7, 11, … es:","a":"39","wrong":["36","40","43"],"why":"a₁₀ = 3 + 9·4 = 39, con d = 4."},{"id":"m2-21","subject":"m2","topic":"Sucesiones","type":"flash","q":"¿Qué es una progresión geométrica?","a":"Una sucesión donde cada término se obtiene multiplicando por una razón constante r. Término general: a_n = a₁·rⁿ⁻¹.","why":"Ejemplo: 2, 6, 18, 54… con r = 3. Modela crecimiento por porcentaje."},{"id":"m2-22","subject":"m2","topic":"Función exponencial","type":"quiz","q":"Una inversión crece 10% anual. En 2 años, $100.000 se transforman en:","a":"$121.000","wrong":["$120.000","$110.000","$122.000"],"why":"Interés compuesto: 100.000 × 1,1² = 121.000. No es lineal."},{"id":"m2-23","subject":"m2","topic":"Vectores","type":"quiz","q":"El módulo del vector (6, 8) es:","a":"10","wrong":["14","7","100"],"why":"|v| = √(6² + 8²) = √100 = 10."},{"id":"m2-24","subject":"m2","topic":"Estadística","type":"quiz","q":"Si todos los datos de un grupo son iguales, su desviación estándar es:","a":"0","wrong":["1","Igual al promedio","No se puede calcular"],"why":"No hay dispersión: todos están a distancia 0 del promedio."},{"id":"m2-25","subject":"m2","topic":"Inecuaciones","type":"quiz","q":"La solución de −3x ≥ 12 es:","a":"x ≤ −4","wrong":["x ≥ −4","x ≤ 4","x ≥ 4"],"why":"Al dividir por −3 la desigualdad se invierte: error clásico de la PAES."},{"id":"m2-26","subject":"m2","topic":"Geometría del espacio","type":"flash","q":"Volumen de un cilindro de radio r y altura h:","a":"V = π·r²·h: el área del círculo de la base multiplicada por la altura.","why":"Misma idea en el prisma: área basal × altura."},{"id":"m2-27","subject":"m2","topic":"Geometría del espacio","type":"quiz","q":"El volumen de una esfera de radio 3 es:","a":"36π","wrong":["12π","27π","108π"],"why":"V = (4/3)πr³ = (4/3)π·27 = 36π."},{"id":"m2-28","subject":"m2","topic":"Circunferencia","type":"flash","q":"Ecuación de la circunferencia de centro (h, k) y radio r:","a":"(x − h)² + (y − k)² = r². Si el centro es el origen: x² + y² = r².","why":"Viene directo de la fórmula de distancia al centro."},{"id":"m2-29","subject":"m2","topic":"Sistemas de ecuaciones","type":"quiz","q":"Si x + y = 10 y x − y = 4, entonces x e y son:","a":"x = 7, y = 3","wrong":["x = 6, y = 4","x = 8, y = 2","x = 5, y = 5"],"why":"Sumando las ecuaciones: 2x = 14, x = 7; entonces y = 3."},{"id":"m2-30","subject":"m2","topic":"Función raíz","type":"flash","q":"¿Cuál es el dominio de f(x) = √(x − 2)?","a":"x ≥ 2, porque lo de adentro de la raíz no puede ser negativo en los reales.","why":"La gráfica parte en (2, 0) y crece cada vez más lento."},{"id":"len-01","subject":"len","topic":"Comprensión lectora","type":"flash","q":"¿Qué es la idea principal de un párrafo?","a":"La afirmación central que el autor desarrolla; las demás oraciones la explican, ejemplifican o justifican.","why":"Suele estar al inicio o al final, pero puede estar implícita."},{"id":"len-02","subject":"len","topic":"Conectores","type":"quiz","q":"\"Estudió toda la noche; ___, aprobó.\" El conector correcto es:","a":"por lo tanto","wrong":["sin embargo","aunque","mientras"],"why":"La relación es de consecuencia: aprobar es resultado de estudiar."},{"id":"len-03","subject":"len","topic":"Figuras literarias","type":"flash","q":"¿Qué es una metáfora?","a":"Identificar una cosa con otra por semejanza, sin usar \"como\". Ejemplo: \"sus palabras eran puñales\".","why":"Con \"como\" sería símil: \"sus palabras eran como puñales\"."},{"id":"len-04","subject":"len","topic":"Cohesión","type":"flash","q":"¿Qué es la referencia pronominal?","a":"Cuando un pronombre retoma un elemento ya mencionado. Para entender el texto hay que saber a qué se refiere cada \"él\", \"esto\", \"lo cual\".","why":"La PAES pregunta seguido \"¿a qué se refiere la expresión subrayada?\"."},{"id":"len-05","subject":"len","topic":"Propósito comunicativo","type":"quiz","q":"Un editorial de diario busca principalmente:","a":"Convencer al lector de una postura","wrong":["Narrar un hecho ficticio","Describir un paisaje","Informar un dato científico"],"why":"El editorial es un texto argumentativo: defiende una tesis."},{"id":"len-06","subject":"len","topic":"Vocabulario","type":"flash","q":"Estrategia para palabras desconocidas en la PAES:","a":"Inferir el significado por el contexto: qué se dice antes y después, y qué opción mantiene el sentido de la oración.","why":"Casi nunca hace falta conocer la palabra de antemano."},{"id":"len-07","subject":"len","topic":"Tipos de texto","type":"quiz","q":"Un texto que presenta tesis, argumentos y contraargumentos es:","a":"Argumentativo","wrong":["Narrativo","Descriptivo","Expositivo"],"why":"Aunque use partes expositivas, su propósito global es convencer."},{"id":"len-08","subject":"len","topic":"Narrativa","type":"flash","q":"¿Qué es un narrador omnisciente?","a":"Un narrador que lo sabe todo: pensamientos, pasado y futuro de los personajes. Narra en tercera persona.","why":"Distinto del narrador protagonista (primera persona) y del testigo (solo ve lo externo)."},{"id":"len-09","subject":"len","topic":"Inferencias","type":"flash","q":"¿Qué es inferir en lectura?","a":"Concluir algo que el texto no dice explícitamente pero que se desprende de sus pistas. Una inferencia válida siempre se apoya en el texto.","why":"Cuidado con las alternativas que exageran o contradicen el texto."},{"id":"len-10","subject":"len","topic":"Ortografía","type":"quiz","q":"¿Cuál oración usa bien \"por qué / porque / porqué\"?","a":"No fui porque estaba enfermo.","wrong":["No fui por que estaba enfermo.","No fui porqué estaba enfermo.","No fui por qué estaba enfermo."],"why":"\"Porque\" (una palabra, sin tilde) introduce la causa. \"Por qué\" pregunta; \"el porqué\" es sustantivo."},{"id":"len-11","subject":"len","topic":"Conectores","type":"quiz","q":"\"Quería llegar temprano; ___, el bus se atrasó.\" El conector correcto es:","a":"sin embargo","wrong":["por lo tanto","además","porque"],"why":"La relación es de contraste: la segunda idea contradice la expectativa de la primera."},{"id":"len-12","subject":"len","topic":"Conectores","type":"flash","q":"Tipos de conectores según su relación:","a":"Adición: además, también. Contraste: sin embargo, pero. Causa: porque, ya que. Consecuencia: por lo tanto, así que. Ejemplo: por ejemplo, es decir.","why":"La PAES pregunta qué conector falta: primero identifica la relación entre las ideas."},{"id":"len-13","subject":"len","topic":"Figuras literarias","type":"quiz","q":"\"La noche lloraba sobre la ciudad\" es un ejemplo de:","a":"Prosopopeya (personificación)","wrong":["Metonimia","Hipérbole","Símil"],"why":"Atribuye una acción humana (llorar) a algo no humano (la noche)."},{"id":"len-14","subject":"len","topic":"Figuras literarias","type":"flash","q":"¿Qué es la hipérbole?","a":"Una exageración intencional para enfatizar: \"te lo dije mil veces\", \"muero de hambre\".","why":"Distingue el énfasis expresivo de la afirmación literal."},{"id":"len-15","subject":"len","topic":"Comprensión lectora","type":"quiz","q":"Una idea secundaria en un párrafo se reconoce porque:","a":"Desarrolla, ejemplifica o apoya la idea principal","wrong":["Siempre está al final del texto","Es la más extensa","Contradice al autor"],"why":"Si la borras, el párrafo pierde un detalle; si borras la principal, pierde su sentido."},{"id":"len-16","subject":"len","topic":"Cohesión","type":"quiz","q":"\"Los alumnos llegaron tarde. ___ venían de lejos.\" La forma correcta es:","a":"Ellos","wrong":["Ellas","Lo","Les"],"why":"El pronombre debe concordar en número y género con su referente (los alumnos)."},{"id":"len-17","subject":"len","topic":"Propósito comunicativo","type":"quiz","q":"El propósito principal de una noticia es:","a":"Informar objetivamente sobre un hecho reciente","wrong":["Convencer de una opinión","Entretener con ficción","Dar instrucciones"],"why":"Aunque tenga citas con opiniones, su eje es el hecho; si busca convencer, es opinión o editorial."},{"id":"len-18","subject":"len","topic":"Vocabulario","type":"quiz","q":"En \"el texto es prolijo, lleno de detalles innecesarios\", prolijo significa:","a":"Extensamente detallado o minucioso","wrong":["Ordenado y limpio","Breve y claro","Confuso y contradictorio"],"why":"El contexto (\"detalles innecesarios\") entrega la clave del sentido."},{"id":"len-19","subject":"len","topic":"Tipos de texto","type":"flash","q":"Diferencia entre texto expositivo y argumentativo:","a":"El expositivo explica e informa sin tomar partido; el argumentativo defiende una tesis y busca convencer.","why":"El propósito del autor define el tipo, no el tema."},{"id":"len-20","subject":"len","topic":"Narrativa","type":"quiz","q":"Si un cuento lo narra un personaje usando \"yo\", el narrador es:","a":"Protagonista","wrong":["Omnisciente","Testigo","Editor"],"why":"El testigo también usa \"yo\", pero cuenta lo que ve sin ser el centro de la historia."},{"id":"len-21","subject":"len","topic":"Inferencias","type":"quiz","q":"Si el texto dice \"María cerró el paraguas mojado y sacudió la cabeza\", se infiere que:","a":"Está lloviendo o llovió recién","wrong":["María está enferma","Es de noche","María vende paraguas"],"why":"La inferencia válida se apoya en pistas del texto (paraguas mojado), no en suposiciones externas."},{"id":"len-22","subject":"len","topic":"Ortografía","type":"flash","q":"Palabras tildadas por ser agudas, graves o esdrújulas:","a":"Agudas terminadas en vocal, n o s: canción. Graves NO terminadas en vocal, n o s: árbol. Esdrújulas siempre: médico.","why":"La tilde diacrítica es aparte: él/el, tú/tu, más/mas."},{"id":"len-23","subject":"len","topic":"Argumentación","type":"flash","q":"¿Qué diferencia a un argumento de una opinión?","a":"El argumento da una razón o evidencia que respalda la tesis; la opinión solo afirma lo que alguien cree.","why":"En la PAES piden identificar el argumento más sólido: busca datos, ejemplos o consecuencias."},{"id":"len-24","subject":"len","topic":"Argumentación","type":"quiz","q":"\"Las multas deberían subir: donde subieron, los accidentes bajaron 30%\". El argumento usa:","a":"Evidencia empírica (un dato de efecto real)","wrong":["Un ataque personal","Una apelación a la tradición","Una analogía sin relación"],"why":"Reconocer el tipo de argumento ayuda a evaluar su solidez."},{"id":"len-25","subject":"len","topic":"Comprensión lectora","type":"flash","q":"¿Qué es el tema de un texto?","a":"De qué trata en una frase corta (ej. \"la contaminación del aire\"). La idea principal es lo que el texto afirma sobre ese tema.","why":"Tema e idea principal no son lo mismo: el tema nombra, la idea afirma."},{"id":"len-26","subject":"len","topic":"Cohesión","type":"quiz","q":"La cohesión de un texto se logra principalmente con:","a":"Referentes, conectores y repeticiones controladas que enlazan las ideas","wrong":["Oraciones muy largas","Palabras difíciles","Muchos signos de exclamación"],"why":"Un texto cohesionado se puede seguir sin volver atrás a adivinar de qué habla."},{"id":"len-27","subject":"len","topic":"Tipos de texto","type":"quiz","q":"Una receta de cocina es un texto:","a":"Instructivo","wrong":["Narrativo","Argumentativo","Descriptivo"],"why":"Ordena pasos para lograr algo: verbos en imperativo o infinitivo."},{"id":"len-28","subject":"len","topic":"Figuras literarias","type":"quiz","q":"\"La piel del tambor\" (un libro que habla de un tambor) sería ejemplo de:","a":"Metonimia o sinécdoque, según la relación parte-todo","wrong":["Onomatopeya","Hipérbaton","Polisíndeton"],"why":"La metonimia nombra algo por lo contiguo; la sinécdoque, la parte por el todo (\"cabezas\" por personas)."},{"id":"len-29","subject":"len","topic":"Vocabulario","type":"flash","q":"Estrategia ante sinónimos contextuales en la PAES:","a":"Reemplaza mentalmente cada opción en la oración: el sinónimo correcto mantiene el sentido exacto en ESE contexto, no en cualquiera.","why":"Muchas palabras tienen varios sentidos; solo uno calza."},{"id":"len-30","subject":"len","topic":"Propósito comunicativo","type":"quiz","q":"Una caricatura de un político en un diario busca principalmente:","a":"Criticar con humor (sátira)","wrong":["Informar de un hecho","Dar una instrucción","Describir objetivamente"],"why":"Exagera rasgos para comentar la actualidad: es opinión gráfica."},{"id":"cie-01","subject":"cie","topic":"Biología celular","type":"flash","q":"¿Cuál es la función de la mitocondria?","a":"Producir energía (ATP) mediante la respiración celular, a partir de glucosa y oxígeno.","why":"Las células con alta demanda energética, como las musculares, tienen muchas mitocondrias."},{"id":"cie-02","subject":"cie","topic":"Genética","type":"quiz","q":"Si ambos padres son heterocigotos (Aa), ¿qué proporción de hijos será aa?","a":"1/4 (25%)","wrong":["1/2 (50%)","3/4 (75%)","100%"],"why":"Cruzamiento Aa × Aa da 1 AA : 2 Aa : 1 aa."},{"id":"cie-03","subject":"cie","topic":"Química","type":"flash","q":"¿Qué indica el pH de una solución?","a":"Su acidez o basicidad: pH < 7 ácido, pH = 7 neutro, pH > 7 básico. Cada unidad es 10 veces más ácido o básico.","why":"El pH mide la concentración de iones H+."},{"id":"cie-04","subject":"cie","topic":"Física","type":"quiz","q":"Un auto va a 20 m/s y frena hasta detenerse en 4 s. Su aceleración es:","a":"−5 m/s²","wrong":["5 m/s²","−80 m/s²","−4 m/s²"],"why":"a = Δv/Δt = (0 − 20)/4 = −5. El signo negativo indica desaceleración."},{"id":"cie-05","subject":"cie","topic":"Energía","type":"flash","q":"Energía cinética: ¿de qué depende?","a":"De la masa y del cuadrado de la velocidad: Ec = (1/2)mv². Duplicar la velocidad cuadruplica la energía.","why":"Por eso la distancia de frenado crece tan rápido con la velocidad."},{"id":"cie-06","subject":"cie","topic":"Método científico","type":"flash","q":"¿Qué es una variable de control?","a":"Un factor que se mantiene constante en un experimento para que solo la variable independiente afecte el resultado.","why":"Sin controles no se puede atribuir el efecto a una causa."},{"id":"cie-07","subject":"cie","topic":"Ecología","type":"quiz","q":"En una cadena trófica, los productores son:","a":"Organismos que fabrican su propio alimento, como las plantas","wrong":["Los que comen plantas","Los descomponedores","Los depredadores tope"],"why":"Convierten energía solar en materia orgánica por fotosíntesis."},{"id":"cie-08","subject":"cie","topic":"Química","type":"quiz","q":"El número atómico de un elemento indica:","a":"La cantidad de protones del núcleo","wrong":["La cantidad de neutrones","La masa total del átomo","La cantidad de electrones en la última capa"],"why":"Define al elemento: si cambia el número de protones, cambia el elemento."},{"id":"cie-09","subject":"cie","topic":"Física ondulatoria","type":"flash","q":"Diferencia entre sonido y luz al propagarse:","a":"El sonido es una onda mecánica: necesita un medio (no viaja en el vacío). La luz es electromagnética: sí viaja en el vacío.","why":"Por eso en el espacio se ven explosiones pero no se escucharían."},{"id":"cie-10","subject":"cie","topic":"Sistema solar","type":"flash","q":"¿Por qué ocurren las estaciones del año?","a":"Por la inclinación del eje terrestre (23,5°), que hace que cada hemisferio reciba luz más directa en distintas épocas.","why":"No es por la distancia al Sol: de hecho la Tierra está más cerca en enero."},{"id":"cie-11","subject":"cie","topic":"Biología celular","type":"quiz","q":"¿Qué organelo tiene una célula vegetal que la animal no tiene?","a":"La pared celular (y cloroplastos)","wrong":["La mitocondria","El núcleo","La membrana celular"],"why":"La pared celular da rigidez y los cloroplastos hacen la fotosíntesis; ambas células tienen núcleo, membrana y mitocondrias."},{"id":"cie-12","subject":"cie","topic":"Genética","type":"flash","q":"¿Qué es un genotipo y un fenotipo?","a":"Genotipo: la combinación de genes (ej. Aa). Fenotipo: la característica observable que resulta (ej. color de ojos).","why":"Dos personas con genotipos Aa y AA pueden tener el mismo fenotipo si A domina."},{"id":"cie-13","subject":"cie","topic":"Física","type":"quiz","q":"Si duplicas la fuerza neta sobre un objeto sin cambiar su masa, su aceleración:","a":"Se duplica","wrong":["Se mantiene","Se cuadruplica","Se reduce a la mitad"],"why":"Segunda ley de Newton: F = m·a, así que a = F/m."},{"id":"cie-14","subject":"cie","topic":"Química","type":"flash","q":"¿Qué es un enlace iónico?","a":"La unión por atracción eléctrica entre iones de carga opuesta, formada cuando un átomo cede electrones a otro (típico metal + no metal, como el NaCl).","why":"Distinto del enlace covalente, donde los átomos comparten electrones."},{"id":"cie-15","subject":"cie","topic":"Ecología","type":"quiz","q":"Si desaparecen los depredadores tope de un ecosistema, lo más probable es que:","a":"Aumenten las presas y se degraden los recursos de los que dependen","wrong":["Nada cambie en el ecosistema","Disminuyan las presas","Aumenten los productores"],"why":"Es la cascada trófica: cada nivel regula al anterior."},{"id":"cie-16","subject":"cie","topic":"Biología celular","type":"quiz","q":"¿Dónde ocurre la fotosíntesis?","a":"En los cloroplastos","wrong":["En las mitocondrias","En el núcleo","En los ribosomas"],"why":"Los cloroplastos capturan luz con clorofila y producen glucosa y oxígeno."},{"id":"cie-17","subject":"cie","topic":"Biología celular","type":"flash","q":"Diferencia entre mitosis y meiosis:","a":"Mitosis: una célula produce dos células idénticas (2n), para crecer y reparar. Meiosis: produce cuatro células con la mitad de cromosomas (n), para gametos.","why":"La meiosis además mezcla el material genético (entrecruzamiento), fuente de variabilidad."},{"id":"cie-18","subject":"cie","topic":"Física","type":"flash","q":"¿Qué dice la primera ley de Newton?","a":"Si la fuerza neta es cero, el cuerpo mantiene su estado: reposo o movimiento rectilíneo uniforme. Es la ley de inercia.","why":"Por eso te vas hacia adelante cuando el auto frena de golpe."},{"id":"cie-19","subject":"cie","topic":"Química","type":"quiz","q":"¿Cuántos electrones de valencia tiene el oxígeno (Z=8)?","a":"6","wrong":["2","8","4"],"why":"Su configuración termina en 2s² 2p⁴: 2+4 = 6 electrones en la última capa."},{"id":"cie-20","subject":"cie","topic":"Química","type":"flash","q":"¿Qué es una reacción exotérmica?","a":"Una reacción que libera energía al ambiente, generalmente como calor (ΔH negativo). Ejemplo: la combustión.","why":"Endotérmica es lo contrario: absorbe calor, como derretir hielo."},{"id":"cie-21","subject":"cie","topic":"Física","type":"quiz","q":"La energía potencial gravitatoria de un objeto depende de:","a":"Su masa, la gravedad y su altura (m·g·h)","wrong":["Solo de su velocidad","Solo de su masa","Del cuadrado de su altura"],"why":"Ep = mgh: a mayor altura o masa, más energía almacenada."},{"id":"cie-22","subject":"cie","topic":"Método científico","type":"quiz","q":"En un experimento, la variable dependiente es:","a":"La que se mide como resultado","wrong":["La que el experimentador cambia","La que se mantiene constante","La hipótesis del estudio"],"why":"La independiente se manipula, la dependiente se mide, las de control se mantienen fijas."},{"id":"cie-23","subject":"cie","topic":"Genética","type":"quiz","q":"¿Qué molécula guarda la información genética?","a":"El ADN","wrong":["Las proteínas","Los lípidos","El ATP"],"why":"El ADN tiene las instrucciones; las proteínas las ejecutan."},{"id":"cie-24","subject":"cie","topic":"Física ondulatoria","type":"quiz","q":"La frecuencia de una onda se mide en:","a":"Hertz (ciclos por segundo)","wrong":["Metros","Decibeles","Joules"],"why":"Los decibeles miden intensidad del sonido, no frecuencia."},{"id":"cie-25","subject":"cie","topic":"Química","type":"quiz","q":"El agua hierve a menor temperatura en la montaña porque:","a":"La presión atmosférica es menor","wrong":["Hay menos oxígeno","El agua es más pura","Hace más frío"],"why":"A menor presión, las moléculas escapan más fácil al estado gaseoso."},{"id":"cie-26","subject":"cie","topic":"Ecología","type":"flash","q":"¿Qué es la huella de carbono?","a":"La cantidad total de gases de efecto invernadero que emite directa o indirectamente una persona, producto o actividad, medida en CO₂ equivalente.","why":"Transporte, dieta y consumo eléctrico son sus grandes fuentes."},{"id":"cie-27","subject":"cie","topic":"Biología celular","type":"quiz","q":"¿Qué hacen los ribosomas?","a":"Fabrican proteínas","wrong":["Producen energía","Digieren desechos","Guardan ADN"],"why":"Leen el ARN mensajero y unen aminoácidos: son las fábricas de proteínas de la célula."},{"id":"cie-28","subject":"cie","topic":"Física","type":"flash","q":"¿Qué es la corriente eléctrica?","a":"El flujo de cargas eléctricas (electrones) por un conductor, medido en amperes. Se genera por una diferencia de voltaje.","why":"Ley de Ohm: V = I·R relaciona voltaje, corriente y resistencia."},{"id":"cie-29","subject":"cie","topic":"Sistema solar","type":"quiz","q":"Un eclipse lunar ocurre cuando:","a":"La Tierra se interpone entre el Sol y la Luna","wrong":["La Luna se interpone entre el Sol y la Tierra","La Luna desaparece del cielo","Marte bloquea la luz solar"],"why":"Lo otro es el eclipse solar: la Luna tapa al Sol."},{"id":"cie-30","subject":"cie","topic":"Método científico","type":"flash","q":"¿Qué hace confiable a un resultado científico?","a":"Que sea reproducible: otros equipos, repitiendo el método, obtienen resultados similares. Además revisión por pares y datos publicados.","why":"Un solo estudio no prueba nada: la ciencia avanza por réplica y consenso."},{"id":"his-01","subject":"his","topic":"Chile republicano","type":"flash","q":"¿Qué estableció la Constitución de 1833 en Chile?","a":"Un Estado unitario y presidencialista fuerte, que ordenó la República tras la anarquía de los años 1820. Rigió, con reformas, hasta 1925.","why":"Fue clave del \"orden portaliano\"."},{"id":"his-02","subject":"his","topic":"Independencia","type":"quiz","q":"La batalla de Maipú (1818) fue importante porque:","a":"Aseguró la independencia de Chile al derrotar al ejército realista","wrong":["Inició la guerra de independencia","Firmó la emancipación de Perú","Terminó la Guerra del Pacífico"],"why":"Tras Maipú, la causa independentista ya no tuvo una amenaza militar seria en Chile."},{"id":"his-03","subject":"his","topic":"Guerra del Pacífico","type":"flash","q":"Causas económicas de la Guerra del Pacífico (1879):","a":"La disputa por los yacimientos de salitre del desierto de Atacama y el impuesto de 10 centavos a la explotación boliviana, que Chile consideró violatorio del tratado de 1874.","why":"El tratado de 1866 y el de 1874 fijaban límites e impuestos en la zona."},{"id":"his-04","subject":"his","topic":"Siglo XX Chile","type":"quiz","q":"El golpe de Estado en Chile ocurrió el:","a":"11 de septiembre de 1973","wrong":["11 de marzo de 1973","4 de septiembre de 1970","5 de octubre de 1988"],"why":"Terminó el gobierno de Salvador Allende y comenzó la dictadura militar (1973-1990)."},{"id":"his-05","subject":"his","topic":"Revolución Industrial","type":"flash","q":"¿Qué cambió la Revolución Industrial?","a":"La producción pasó del taller manual a la fábrica con máquinas a vapor; crecieron las ciudades, la clase obrera y la producción masiva.","why":"Comenzó en Inglaterra a fines del siglo XVIII."},{"id":"his-06","subject":"his","topic":"Segunda Guerra Mundial","type":"quiz","q":"La Segunda Guerra Mundial comenzó en Europa con:","a":"La invasión alemana a Polonia en 1939","wrong":["El ataque a Pearl Harbor","La caída de Francia","La batalla de Stalingrado"],"why":"Pearl Harbor (1941) incorporó a EE.UU.; la invasión a Polonia gatilló las declaraciones de guerra."},{"id":"his-07","subject":"his","topic":"Guerra Fría","type":"flash","q":"¿Qué fue la Guerra Fría?","a":"El enfrentamiento político, económico e ideológico entre EE.UU. (capitalismo) y la URSS (comunismo) sin guerra directa entre ambos, entre 1945 y 1991.","why":"Se expresó en carrera armamentista, espacial y guerras indirectas como Corea y Vietnam."},{"id":"his-08","subject":"his","topic":"Pueblos originarios","type":"quiz","q":"La resistencia mapuche durante la Colonia se conoció como:","a":"Guerra de Arauco","wrong":["Conquista del Desierto","Pacificación de la Araucanía","Guerra a Muerte"],"why":"La Pacificación de la Araucanía fue la ocupación chilena posterior, en el siglo XIX."},{"id":"his-09","subject":"his","topic":"Fuentes históricas","type":"flash","q":"¿Qué es una fuente primaria?","a":"Un testimonio producido en la época que se estudia: cartas, fotografías, leyes, diarios, objetos. Las fuentes secundarias son análisis posteriores.","why":"Toda fuente debe leerse críticamente: quién la hizo, cuándo y con qué propósito."},{"id":"his-10","subject":"his","topic":"Democracia en Chile","type":"flash","q":"El plebiscito de 1988:","a":"Los chilenos votaron entre continuar el régimen (\"Sí\") o llamar a elecciones (\"No\"). Ganó el \"No\" y comenzó la transición a la democracia en 1990.","why":"Fue un hito de la salida pacífica de la dictadura."},{"id":"his-11","subject":"his","topic":"Antigüedad","type":"quiz","q":"La democracia ateniense se caracterizaba por:","a":"La participación directa de los ciudadanos en la asamblea","wrong":["El gobierno de un emperador","El voto de todas las personas, incluidos esclavos","La separación de la Iglesia y el Estado"],"why":"Participaban solo los ciudadanos (hombres libres atenienses); mujeres, esclavos y extranjeros quedaban fuera."},{"id":"his-12","subject":"his","topic":"Edad Media","type":"flash","q":"¿Qué fue el feudalismo?","a":"El sistema de la Edad Media europea: el rey entregaba tierras (feudos) a nobles a cambio de lealtad y apoyo militar; los campesinos trabajaban la tierra a cambio de protección.","why":"Descentralizó el poder tras la caída del Imperio romano de Occidente."},{"id":"his-13","subject":"his","topic":"Chile republicano","type":"quiz","q":"La Constitución de 1925, vigente hasta 1973, destacó por:","a":"Separar la Iglesia del Estado y consagrar derechos sociales","wrong":["Establecer la monarquía parlamentaria","Prohibir los partidos políticos","Eliminar el Congreso"],"why":"También fortaleció al presidente y acortó el período presidencial."},{"id":"his-14","subject":"his","topic":"Siglo XX mundial","type":"flash","q":"¿Qué fue la Revolución Rusa de 1917?","a":"El proceso que derrocó al zar y llevó a los bolcheviques de Lenin al poder, creando el primer Estado socialista; derivó en la URSS (1922).","why":"Inspiró movimientos comunistas en todo el siglo XX."},{"id":"his-15","subject":"his","topic":"Globalización","type":"quiz","q":"La globalización de fines del siglo XX se aceleró gracias a:","a":"Internet, el transporte barato y la apertura de mercados","wrong":["La caída del comercio internacional","El fin de las comunicaciones","El aislacionismo de las potencias"],"why":"Integró economías y culturas, con ganadores y perdedores en cada país."},{"id":"his-16","subject":"his","topic":"Independencia","type":"quiz","q":"Bernardo O'Higgins y José de San Martín se unen en:","a":"El Cruce de los Andes y el Ejército Libertador","wrong":["La Guerra del Pacífico","La Confederación Perú-Boliviana","La guerra contra la Araucanía"],"why":"San Martín cruzó la cordillera en 1817 y junto a O'Higgins ganó Chacabuco."},{"id":"his-17","subject":"his","topic":"Antigüedad","type":"flash","q":"¿Qué aportó el Imperio romano que perdura hoy?","a":"El derecho romano (base de nuestras leyes), el latín (base del español), calzadas, acueductos y la idea de ciudadanía.","why":"Occidente heredó su derecho, ingeniería y lengua."},{"id":"his-18","subject":"his","topic":"Revolución Industrial","type":"quiz","q":"Una consecuencia social directa de la Revolución Industrial fue:","a":"El surgimiento de la clase obrera urbana con malas condiciones de trabajo","wrong":["El fin de las ciudades","La desaparición de las fábricas","La vuelta al feudalismo"],"why":"Jornadas largas, trabajo infantil y hacinamiento gatillaron luego los sindicatos y leyes laborales."},{"id":"his-19","subject":"his","topic":"Guerra Fría","type":"quiz","q":"La caída del Muro de Berlín (1989) simbolizó:","a":"El fin del bloque comunista en Europa y el inicio de la reunificación alemana","wrong":["El inicio de la Segunda Guerra Mundial","La creación de la URSS","La crisis de los misiles de Cuba"],"why":"Dos años después, en 1991, se disolvió la URSS y terminó la Guerra Fría."},{"id":"his-20","subject":"his","topic":"Pueblos originarios","type":"flash","q":"¿Qué fueron las reducciones o misiones en la Colonia?","a":"Asentamientos donde los españoles concentraban a los pueblos originarios para evangelizarlos y usar su trabajo.","why":"Cambiaron para siempre la vida de los pueblos andinos y del sur."},{"id":"his-21","subject":"his","topic":"Siglo XX Chile","type":"quiz","q":"El gobierno de la Unidad Popular (1970-1973) fue encabezado por:","a":"Salvador Allende","wrong":["Eduardo Frei Montalva","Jorge Alessandri","Patricio Aylwin"],"why":"Aylwin fue el primer presidente de la transición (1990), Frei Montalva gobernó 1964-1970."},{"id":"his-22","subject":"his","topic":"Fuentes históricas","type":"quiz","q":"Una entrevista actual a un sobreviviente de la Segunda Guerra Mundial es:","a":"Una fuente primaria oral","wrong":["Una fuente secundaria","Una fuente terciaria","No es una fuente histórica"],"why":"Es testimonio directo de quien vivió la época, aunque se registre hoy."},{"id":"his-23","subject":"his","topic":"Chile republicano","type":"quiz","q":"Diego Portales influyó en Chile principalmente como:","a":"Organizador del Estado detrás de la Constitución de 1833","wrong":["Primer presidente de Chile","General de la Independencia","Líder de la Guerra del Pacífico"],"why":"Nunca fue presidente: ordenó la república desde ministerios y comercio."},{"id":"his-24","subject":"his","topic":"Guerra del Pacífico","type":"quiz","q":"Tras la Guerra del Pacífico, Chile incorporó:","a":"Tarapacá y Antofagasta","wrong":["Patagonia y Tierra del Fuego","Cuyo y Mendoza","Tacna hasta hoy"],"why":"Tacna volvió a Perú en 1929; Chile retuvo Arica."},{"id":"his-25","subject":"his","topic":"Siglo XX mundial","type":"flash","q":"¿Qué fue la Gran Depresión de 1929?","a":"La crisis económica mundial que partió con el crack de la bolsa de Nueva York: desempleo masivo, caída del comercio y quiebras en todo el mundo.","why":"En Chile golpeó fuerte por la dependencia del salitre."},{"id":"his-26","subject":"his","topic":"Antigüedad","type":"quiz","q":"¿Qué civilización surgió entre los ríos Tigris y Éufrates?","a":"Mesopotamia","wrong":["El Imperio romano","El Antiguo Egipto","Los incas"],"why":"Egipto surgió en el Nilo; Mesopotamia vio nacer la escritura cuneiforme."},{"id":"his-27","subject":"his","topic":"Democracia en Chile","type":"flash","q":"¿Qué fue la Concertación?","a":"La coalición de partidos de centro e izquierda que gobernó Chile entre 1990 y 2010, durante la transición democrática.","why":"Aylwin, Frei Ruiz-Tagle, Lagos y Bachelet fueron sus presidentes."},{"id":"his-28","subject":"his","topic":"Edad Moderna","type":"quiz","q":"Los viajes de Colón y Magallanes-Elcano forman parte de:","a":"La expansión europea y la primera vuelta al mundo","wrong":["Las Cruzadas","La Revolución Industrial","La Guerra de los Cien Años"],"why":"La expedición de Magallanes-Elcano (1519-1522) demostró que la Tierra se podía circunnavegar."},{"id":"his-29","subject":"his","topic":"Pueblos originarios","type":"quiz","q":"El imperio inca se organizaba alrededor de:","a":"El Tahuantinsuyo, con capital en el Cuzco y caminos que unían los Andes","wrong":["Una monarquía europea","Ciudades estado griegas","Tribus nómades sin Estado"],"why":"Era el imperio más grande de América precolombina, con el quipu como registro."},{"id":"his-30","subject":"his","topic":"Siglo XX Chile","type":"flash","q":"¿Qué medidas económicas tomó la UP que marcaron su gobierno?","a":"La reforma agraria profundizada, la nacionalización del cobre (1971) y la estatización de empresas y banca.","why":"La nacionalización del cobre fue aprobada por unanimidad en el Congreso."}]}</script>
+<script>
+'use strict';
+/* Repaso espaciado PAES X - versión autocontenida.
+   Sin dependencias externas, sin fetch, sin servicios de terceros.
+   Datos embebidos; progreso en localStorage de este navegador. */
+
+const DATA = JSON.parse(document.getElementById('repaso-data').textContent);
+const SUBJECTS = DATA.subjects;
+const CARDS = DATA.cards;
+const ILLU = 'data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMwD/2wBDAAgICAkICQsLCwsLCw0MDQ0NDQ0NDQ0NDQ0ODg4REREODg4NDQ4OEBARERITEhERERETExQUFBgYFxccHB0iIin/xAC0AAEAAgMBAQAAAAAAAAAAAAAABQEEBgMCBwEBAQEBAQEAAAAAAAAAAAAAAAECAwQFEAACAgECAgUHBwgIBQMEAgMBAgADBBEFEiExE0FRYQZxIoEyFJFSoSNykkJiohVTwbEzgoM0Q2NzVKMkRLKT0RbCJbPSZPDhNZTxxISkEQEBAAIABAQEBQMDBQEBAQAAAQIRMQMhEkFRcWGRBIETsaEyItFSwULwYiMU4YIz8XJDov/AABEIAfsC+AMBEgACEgADEgD/2gAMAwEAAhEDEQA/APt8TmNhEAEQARABEAEQARAC5UAEQARABEAEQARABEAEQARABEAEQARABEAEQARAC5UAEQAuVABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARAC5UALlQAuVABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAOV9oopstIJFaM+g6TwgnSeclePHuX5VVg+KGBMrqW+Rl1l9GpP5TZLezTSnn43/Ws1gdA8wm+1p4/wDqcvKfnXmTj7/uLf1iL9Wtf/LikJM9sad/v8zznwjg2rZdyzMnNFdtrWIUckELyK6aEcIGkwvJ0gZ+vPlTZ0DXtXumLOi5cHq5PMzyz1bvox8v+v6N9nDrh8iz/lt/0mB72e6eWXwrvOPXoOkOP5dn/wAYGme6e/wv8O04e80/LA8+q/8AEBA0z34+bs7CtGc9CqWPmUamRm6Wce35PVspL1mpdCD6VxFY6PFoGkll8YY43K+mq73ihDai2dU2MWVOMcQQML0c8IOhJ6Tz0E75mZTtlIssZRXWQjKObn0fRVAD7XLoPLTU6ybSS1rTPMzmE3/9eddzr6a8O76tl1J+DV2j8qcts3XH3JGNJsdg541cBTWrElfvHVdOQ4decuy46XTny+bM+G+PwdUzbOurqvxnoNpZa26yu2t2VSxTiQ8QPCCRxIAdDzni89ZueHX+hqyMg+c8NKfM9nwjaR00tSUTQgRABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQAS4AVEAEQARABEAEQARABEAEQARABEAEQARABLgBUQAS4BFRAoRABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAIFc7JTcHxSy8LP6LMupVSNQBpp5uc87pTZVkVZSKWC8PGR2cJ6T4ads1qa2R5fuZzm3Dfjx1wOdjZlM5PVOdUCOliSCOZ7/AaD5p014gCO3n8ZkejXvasfLvcsxTwHHv1X0TpU56PELofPPqM6bjm+b9vPh234PpvmY2zPPRi3/Y0/4tJ9MnTcc3zftcz+mvpNU2HbMnGyHuurNY6soASupJZT0KTyGnbNrmsrKy8nI5eWGVtmuj1kQARABEAIzcPSbDrCj6TMp7B0VcVx/9ud8ui2xqLaWrFlDsyiwE1uHrZGUlfSU6HVWGuh7DJVNTYjt+2m7dcfgr4FdGWwMSB1h0K8B0GvIHUMe3lMz37JqP0+Fbp8vHZchfs/R3fCsyY3XFNVy52FzmpOH5u20L5O7PbtjXG9+C1wmioQwCBj0sQVOp6QOgdvObAm44NvL3itD2raepcedLQjfNNZZRnTzcnlXHe7q9OHk9O2JUyPuWdaWCitcbGUnkNVVrn59HTcoPmnvaNGxmu/xV9+R50ewiv1dUqaeEshEuWuJUkDr0c5xOPXrquqHvQ8PxA5H1iUGe2enp0d5j/T191w9SP/8ABvyYGmP3T/d+V/hkTmlq2a6HmOlSNGHnB5+vogbZmUv8eLpILec2zG6pKnKMdWJGh5DkBzHRrDUm2nn5+dx1JdeKdkVt26JmfRvolwGug9lwOlk/WvSJlbNPQ48rmzPpelSsSDsEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABLgBUQARABEAEQAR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0RXfrR3GcJdoiu/WL4zhp4S7RFZHWLOPC3cZdoiu/GvfOPVtNJpFd54ROHtlRB0iUAiAFS4AcDW3frO8mlBjcDd0yZloGLwnuMyplpUYuh7jMqZaVGJMuZaVGJMuZaVGLMqZaVGLoZlTLSoxeE9xmVMtKjG4G7pkzLSox+raZEmlBxFfeZ2k0oEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEonQawAucTb3CE2DtMfrGlTYMiY3G3fKyKyZi8Td5mmUVlTF1PeZplFZUxdT3maZRWVMXU95mmUVlTF1PeZplFZUxeI95mmUVlTG4275plFZMxusaaZRWTOHWnwmk2iu85CzvEqbQdZQOsoC4gAiACIAIgAiACIAIgAiACIANBEAK0HcJcAK4R3CXACuEdwlwArhHcJcAK0HcJcAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAEQARABEAPJVT2T1ADn1a+M6SaUHLqh3mdZNKDj1XjO0mlBx6o987SaUHDqz3id5NKqOHVnwneTSg49WfCdpNKqOHVnwneTSmxw6o987yaUHHqvGdpNKDl1Q8Z1k0oPARR2T3JpQIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACXACogAiACXACogAiACIAJcAKiACIAIgAiACIAIgAlwAqIAIgAlwAqIAJcAKiACXACogAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAJcAKiACIAIgAiACIAIgAlwAqIAIgAlwAqIAIgAlwAqIAIgAiACIAIgAiACXACpcAKlwAqXACpcAKiACXACogAiACIAIgAiACIAIgAiACIAIgB//Z';
+
+/* ---------- Motor de repetición espaciada (estilo SM-2) ----------
+   Calidades: 0 = otra vez (fallé), 3 = difícil, 4 = bien, 5 = fácil. */
+const DAY = 86400000;
+
+function newState() {
+    return { ease: 2.5, interval: 0, reps: 0, due: 0, lapses: 0, reviews: 0, lastQ: -1 };
+}
+
+function grade(prev, q, now) {
+    const s = prev ? Object.assign({}, prev) : newState();
+    s.reviews += 1;
+    s.lastQ = q;
+    if (q === 0) {
+        // Falló: vuelve a aprenderse, reaparece en esta misma sesión (10 min).
+        s.lapses += 1;
+        s.reps = 0;
+        s.interval = 0;
+        s.due = now + 10 * 60000;
+        s.ease = Math.max(1.3, s.ease - 0.2);
+        return s;
+    }
+    s.ease = Math.max(1.3, s.ease + (q === 5 ? 0.15 : q === 3 ? -0.15 : 0));
+    if (s.reps === 0) s.interval = q === 5 ? 4 : 1;
+    else if (s.reps === 1) s.interval = q === 3 ? 2 : q === 5 ? 6 : 3;
+    else s.interval = Math.round(s.interval * s.ease * (q === 3 ? 0.8 : q === 5 ? 1.2 : 1));
+    s.reps += 1;
+    s.due = now + s.interval * DAY;
+    return s;
+}
+
+function stageOf(s) {
+    if (!s || s.reviews === 0) return 'new';
+    if (s.reps === 0) return 'learning';
+    if (s.interval >= 21) return 'mastered';
+    return 'review';
+}
+
+const STAGE_LABEL = { new: 'Nuevas', learning: 'Aprendiendo', review: 'En repaso', mastered: 'Dominadas' };
+
+// Prioriza lo más débil primero: menor facilidad, menor intervalo.
+function weakestFirst(cards, store) {
+    return cards.slice().sort((a, b) => {
+        const sa = store[a.id];
+        const sb = store[b.id];
+        const ea = sa ? sa.ease : 2.5;
+        const eb = sb ? sb.ease : 2.5;
+        if (ea !== eb) return ea - eb;
+        return (sa ? sa.interval : 0) - (sb ? sb.interval : 0);
+    });
+}
+
+function isDue(s, now) {
+    if (!s) return true;
+    return s.due <= now;
+}
+
+function fmtInterval(days) {
+    if (days < 1) return 'hoy';
+    if (days === 1) return '1 día';
+    if (days < 30) return days + ' días';
+    const m = Math.round(days / 30);
+    return m === 1 ? '1 mes' : m + ' meses';
+}
+
+// Vista previa de qué pasaría con cada botón.
+function preview(s, now) {
+    return [0, 3, 4, 5].map((q) => {
+        const next = grade(s, q, now);
+        const label = q === 0 ? 'Otra vez' : q === 3 ? 'Difícil' : q === 4 ? 'Bien' : 'Fácil';
+        const span = q === 0 ? '10 min' : fmtInterval(next.interval);
+        return { q, label, in: span };
+    });
+}
+
+/* ---------- Utilidades ---------- */
+function dayKey(t) {
+    const d = new Date(t);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function streakOf(days) {
+    if (days.length === 0) return 0;
+    const set = new Set(days);
+    let streak = 0;
+    let t = Date.now();
+    // Si hoy aún no se repasa, la racha cuenta desde ayer.
+    if (!set.has(dayKey(t))) t -= DAY;
+    while (set.has(dayKey(t))) {
+        streak += 1;
+        t -= DAY;
+    }
+    return streak;
+}
+
+function shuffled(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+}
+
+function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ---------- Persistencia (localStorage, mismas claves que la versión Files) ---------- */
+const KEYS = {
+    store: 'paesx-sr-store.v1',
+    days: 'paesx-sr-days.v1',
+    size: 'paesx-sr-size.v1',
+    goal: 'paesx-sr-goal.v1',
+    timed: 'paesx-sr-timed.v1',
+    counts: 'paesx-sr-counts.v1',
+};
+
+function load(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) {
+        return fallback;
+    }
+}
+
+const S = {
+    store: load(KEYS.store, {}),
+    days: load(KEYS.days, []),
+    size: load(KEYS.size, 20),
+    goal: load(KEYS.goal, 20),
+    timed: load(KEYS.timed, false),
+    counts: load(KEYS.counts, {}),
+};
+
+function persist() {
+    try {
+        localStorage.setItem(KEYS.store, JSON.stringify(S.store));
+        localStorage.setItem(KEYS.days, JSON.stringify(S.days));
+        localStorage.setItem(KEYS.size, JSON.stringify(S.size));
+        localStorage.setItem(KEYS.goal, JSON.stringify(S.goal));
+        localStorage.setItem(KEYS.timed, JSON.stringify(S.timed));
+        localStorage.setItem(KEYS.counts, JSON.stringify(S.counts));
+    } catch (e) { /* sin espacio o modo privado: la sesión sigue funcionando en memoria */ }
+}
+
+/* ---------- Estado de vista ---------- */
+const app = document.getElementById('app');
+let view = 'home'; // home | session | progress
+let sess = null;   // estado de la sesión activa
+let importMsg = '';
+
+/* ---------- Render helpers ---------- */
+function row(n, name, detail, value, valueKnown) {
+    return '<div class="row"><span class="rn">' + n + '.</span><div class="rbody">' +
+        '<div class="rname">' + esc(name) + '</div>' +
+        (detail ? '<div class="rdetail">' + esc(detail) + '</div>' : '') +
+        '</div>' + (value ? '<span class="rvalue' + (valueKnown ? ' known' : '') + '">' + esc(value) + '</span>' : '') + '</div>';
+}
+
+function btn(label, cls, attrs) {
+    return '<button type="button" class="btn ' + cls + '" ' + (attrs || '') + '>' + label + '</button>';
+}
+
+function choiceRow(label, key, options, current) {
+    let seg = '<span class="seg">';
+    options.forEach((o) => {
+        seg += '<button type="button" data-choice="' + key + '" data-value="' + o.value + '"' +
+            (String(current) === String(o.value) ? ' class="on"' : '') + '>' + esc(o.label) + '</button>';
+    });
+    seg += '</span>';
+    return '<div class="choice"><span class="cl">' + esc(label) + '</span>' + seg + '</div>';
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+    const now = Date.now();
+    const todayKey = dayKey(now);
+    const doneToday = S.counts[todayKey] || 0;
+    const dueAll = CARDS.filter((c) => isDue(S.store[c.id], now));
+    const studiedCount = CARDS.filter((c) => stageOf(S.store[c.id]) !== 'new').length;
+    const masteredCount = CARDS.filter((c) => stageOf(S.store[c.id]) === 'mastered').length;
+    const streak = streakOf(S.days);
+    const future = CARDS.map((c) => S.store[c.id] && S.store[c.id].due).filter((d) => d && d > now);
+    const nextDue = future.length ? Math.min.apply(null, future) : null;
+    const weakCount = CARDS.filter((c) => ((S.store[c.id] || {}).lapses || 0) > 0).length;
+
+    let h = '';
+    h += '<div><h1>Repaso espaciado PAES X</h1>' +
+        '<p class="fact">' + (dueAll.length > 0 ? esc(dueAll.length + ' tarjetas para hoy') : 'Al día por ahora') + '</p>' +
+        '<p class="intro">Tu memoria entrena como un músculo: este sistema te muestra cada tarjeta justo antes de que la olvides, con preguntas y conceptos originales estilo PAES de las cinco pruebas.</p></div>';
+
+    h += '<div><img class="illu" alt="Ilustración: un cerebro rodeado por una espiral de tarjetas de estudio" src="' + ILLU + '">' +
+        '<p class="caption" style="margin-top:6px">Ilustración generada para PAES X.</p></div>';
+
+    h += '<section class="group"><span class="glabel">Tu momento</span><h2>Tu momento</h2><div class="facts">' +
+        '<div class="factrow"><span class="fl">Racha de repaso</span><span class="fv">' + (streak > 0 ? streak + (streak === 1 ? ' día' : ' días') : 'Aún no partes') + '</span></div>' +
+        '<div class="factrow"><span class="fl">Meta de hoy</span><span class="fv">' + Math.min(doneToday, S.goal) + ' de ' + S.goal + ' tarjetas</span></div>' +
+        '<div class="factrow"><span class="fl">Tarjetas estudiadas</span><span class="fv">' + studiedCount + ' de ' + CARDS.length + '</span></div>' +
+        '<div class="factrow"><span class="fl">Dominadas</span><span class="fv">' + masteredCount + '</span></div>' +
+        '<div class="factrow"><span class="fl">Próximo repaso</span><span class="fv">' + (dueAll.length > 0 ? 'ahora' : nextDue ? fmtInterval(Math.ceil((nextDue - now) / DAY)) : 'cuando agregues tarjetas') + '</span></div>' +
+        '</div></section>';
+
+    h += '<section class="group"><span class="glabel">Repasar ahora</span><h2>Repasar ahora</h2>';
+    if (dueAll.length === 0) {
+        h += '<p class="keysentence">No hay tarjetas pendientes. Puedes adelantar con cualquier materia: el sistema ajusta las fechas igual, y tu yo de mañana te lo agradece.</p>';
+    } else {
+        h += '<p class="keysentence">Hoy te tocan ' + dueAll.length + ' tarjetas. Una sesión corta diaria rinde más que una maratón semanal.</p>';
+    }
+    h += '<div class="actions">' +
+        btn(esc(dueAll.length > 0 ? 'Repasar todo (' + Math.min(dueAll.length, S.size) + ')' : 'Adelantar repaso (' + Math.min(CARDS.length, S.size) + ')'), 'btn-primary', 'data-act="start" data-subject="all"') +
+        btn(esc('Repasar errores (' + weakCount + ')'), 'btn-secondary', 'data-act="start" data-subject="weak"' + (weakCount === 0 ? ' disabled' : '')) +
+        btn('Ver mi progreso', 'btn-secondary', 'data-act="progress"') +
+        '</div>';
+    h += '<p class="caption">Las tarjetas y tu avance se guardan en este dispositivo.</p></section>';
+
+    h += '<section class="group"><span class="glabel">Por materia</span><div class="rows">';
+    SUBJECTS.forEach((s, i) => {
+        const cards = CARDS.filter((c) => c.subject === s.key);
+        const due = cards.filter((c) => isDue(S.store[c.id], now)).length;
+        const mastered = cards.filter((c) => stageOf(S.store[c.id]) === 'mastered').length;
+        h += row(i + 1, s.name, cards.length + ' tarjetas · ' + mastered + ' dominadas', due > 0 ? due + ' hoy' : 'al día', due > 0);
+    });
+    h += '</div><div class="actions">';
+    SUBJECTS.forEach((s) => {
+        const due = CARDS.filter((c) => c.subject === s.key && isDue(S.store[c.id], now)).length;
+        h += btn(esc(due > 0 ? s.short + ' · ' + due : s.short + ' · adelantar'), 'btn-secondary btn-compact btn-pill', 'data-act="start" data-subject="' + s.key + '"');
+    });
+    h += '</div></section>';
+
+    h += '<section class="group"><span class="glabel">Sesión</span><div>' +
+        choiceRow('Tarjetas por sesión', 'size', [{ value: '10', label: '10' }, { value: '20', label: '20' }, { value: '50', label: '50' }], S.size) +
+        choiceRow('Meta diaria', 'goal', [{ value: '10', label: '10' }, { value: '20', label: '20' }, { value: '30', label: '30' }], S.goal) +
+        choiceRow('Contrarreloj (90 s por tarjeta, sin castigo)', 'timed', [{ value: 'off', label: 'Apagado' }, { value: 'on', label: 'Encendido' }], S.timed ? 'on' : 'off') +
+        '</div></section>';
+
+    h += '<section class="group"><span class="glabel">Cómo funciona</span><h2>Cómo funciona</h2><div class="rows">' +
+        row(1, 'Respondes y te evalúas', 'Otra vez, difícil, bien o fácil. Si fallas una alternativa, vuelve sola a esta misma sesión.') +
+        row(2, 'El sistema agenda', 'Cada acierto estira el intervalo: 1 día, 3 días, una semana, un mes. El olvido se combate con timing, no con más horas.') +
+        row(3, 'Tus errores mandan', 'Lo que fallas reaparece primero y más seguido, y el botón Repasar errores lo junta todo en una sesión exprés.') +
+        '</div></section>';
+
+    h += '<section class="group"><span class="glabel">Respaldo de tu progreso</span>' +
+        '<p class="p">Tu avance vive en este dispositivo. Copia este respaldo y guárdalo donde quieras; si limpias el navegador o cambias de equipo, pégalo aquí y lo recuperas todo.</p>' +
+        '<div class="actions">' + btn('Copiar mi progreso', 'btn-secondary btn-compact', 'data-act="copy"') + '</div>' +
+        '<p class="caption" id="copymsg"></p>' +
+        '<div><label class="tf-label" for="importbox">Cargar un respaldo</label>' +
+        '<textarea id="importbox" placeholder="Pega aquí el JSON de tu respaldo"></textarea></div>' +
+        '<div class="actions" id="import-actions" style="display:none">' + btn('Cargar progreso', 'btn-secondary btn-compact', 'data-act="import"') + '</div>' +
+        (importMsg ? '<p class="caption">' + esc(importMsg) + '</p>' : '') +
+        '</section>';
+
+    h += '<section class="group"><span class="glabel">De dónde sale el contenido</span>' +
+        '<div class="callout"><span class="ct">Contenido original, no DEMRE</span>Las ' + CARDS.length + ' tarjetas de este mazo fueron escritas para PAES X con formato y estilo PAES, pero no son preguntas oficiales del DEMRE. Revísalas antes de estudiar solo con ellas.</div>' +
+        '<p class="p">El mazo vive en un archivo JSON por materia, pensado para crecer: con el mismo formato se pueden cargar las preguntas que falles en el Arcade, en el simulador de ensayo y en el desafío diario, para que cada error se transforme en repaso automático.</p>' +
+        '<p class="p">Formato de cada tarjeta: id único, materia, tema, tipo (concepto o alternativas), pregunta, respuesta y explicación; las de alternativas llevan además su lista de distractores. Ese contrato es el que usarán las otras herramientas de PAES X para mandar sus errores a este mazo.</p>' +
+        '</section>';
+
+    h += '<p class="closing">Tu avance se guarda solo en este dispositivo. Contenido original estilo PAES, creado el 6 de diciembre de 2026. Nada aquí se publica en Discord.</p>';
+
+    app.innerHTML = h;
+    bindHome();
+}
+
+function bindHome() {
+    app.querySelectorAll('[data-act="start"]').forEach((b) => {
+        b.addEventListener('click', () => startSession(b.getAttribute('data-subject')));
+    });
+    app.querySelector('[data-act="progress"]').addEventListener('click', () => { view = 'progress'; render(); });
+    app.querySelectorAll('[data-choice]').forEach((b) => {
+        b.addEventListener('click', () => {
+            const key = b.getAttribute('data-choice');
+            const val = b.getAttribute('data-value');
+            if (key === 'size') S.size = Number(val);
+            else if (key === 'goal') S.goal = Number(val);
+            else if (key === 'timed') S.timed = val === 'on';
+            persist();
+            renderHome();
+        });
+    });
+    const copyBtn = app.querySelector('[data-act="copy"]');
+    copyBtn.addEventListener('click', () => {
+        const json = JSON.stringify({ v: 1, store: S.store, days: S.days, counts: S.counts });
+        const msg = app.querySelector('#copymsg');
+        const done = () => { msg.textContent = 'Respaldo copiado. Guárdalo en un correo, una nota o donde quieras.'; };
+        const manual = () => {
+            const ta = app.querySelector('#importbox');
+            ta.value = json;
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { msg.textContent = 'No se pudo copiar solo: el texto quedó en el cuadro de abajo, selecciónalo y cópialo a mano.'; }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(json).then(done, manual);
+        } else {
+            manual();
+        }
+    });
+    const ta = app.querySelector('#importbox');
+    ta.addEventListener('input', () => {
+        app.querySelector('#import-actions').style.display = ta.value.trim() !== '' ? 'flex' : 'none';
+    });
+    app.querySelector('[data-act="import"]').addEventListener('click', () => {
+        const text = ta.value;
+        try {
+            const data = JSON.parse(text.trim());
+            if (!data || typeof data !== 'object' || typeof data.store !== 'object' || !Array.isArray(data.days)) {
+                importMsg = 'Ese texto no es un respaldo válido. Pega el JSON completo que copiaste.';
+                renderHome();
+                return;
+            }
+            S.store = data.store;
+            S.days = data.days;
+            if (data.counts && typeof data.counts === 'object') S.counts = data.counts;
+            persist();
+            importMsg = 'Progreso cargado. Tu racha y tus tarjetas quedaron como en el respaldo.';
+            renderHome();
+        } catch (e) {
+            importMsg = 'No se pudo leer: pega exactamente el texto que copiaste, sin acortarlo.';
+            renderHome();
+        }
+    });
+}
+
+/* ---------- Sesión ---------- */
+function startSession(subject) {
+    const now = Date.now();
+    let pool;
+    if (subject === 'weak') {
+        pool = CARDS.filter((c) => ((S.store[c.id] || {}).lapses || 0) > 0);
+    } else {
+        const duePool = CARDS.filter((c) => isDue(S.store[c.id], now) && (subject === 'all' || c.subject === subject));
+        // Sin pendientes: repaso adelantado con las más débiles de la materia (tipo Anki).
+        pool = duePool.length > 0 ? duePool : CARDS.filter((c) => subject === 'all' || c.subject === subject);
+    }
+    const cards = weakestFirst(pool, S.store).slice(0, S.size);
+    if (cards.length === 0) return;
+    sess = {
+        subject,
+        queue: cards,
+        requeued: {},
+        revealed: false,
+        picked: null,
+        result: { reviewed: 0, correct: 0, failed: 0, weak: [] },
+        total: cards.length,
+        secondsLeft: 90,
+        timer: null,
+    };
+    view = 'session';
+    render();
+}
+
+function stopTimer() {
+    if (sess && sess.timer) {
+        clearInterval(sess.timer);
+        sess.timer = null;
+    }
+}
+
+function startTimerIfNeeded() {
+    stopTimer();
+    if (!S.timed || !sess || sess.queue.length === 0) return;
+    sess.secondsLeft = 90;
+    sess.timer = setInterval(() => {
+        if (!sess) { stopTimer(); return; }
+        sess.secondsLeft = Math.max(0, sess.secondsLeft - 1);
+        const el = app.querySelector('#timercap');
+        if (el) el.textContent = timerText();
+        if (sess.secondsLeft === 0) stopTimer();
+    }, 1000);
+}
+
+function timerText() {
+    if (sess.secondsLeft > 0) {
+        return 'Contrarreloj: ' + Math.floor(sess.secondsLeft / 60) + ':' + String(sess.secondsLeft % 60).padStart(2, '0');
+    }
+    return 'Se acabaron los 90 s. Sin castigo: responde igual, el algoritmo no cambia.';
+}
+
+function renderSession() {
+    const card = sess.queue[0];
+    if (!card) { renderSessionDone(); return; }
+    const subject = SUBJECTS.find((s) => s.key === card.subject);
+    const state = S.store[card.id];
+    const done = sess.result.reviewed;
+    const showAnswer = sess.revealed || sess.picked !== null;
+    const quizOptions = card.type === 'quiz' ? shuffled([card.a].concat(card.wrong || [])) : [];
+    sess.quizOptions = quizOptions;
+
+    let h = '<section class="group"><span class="glabel">' + esc((subject ? subject.name : '') + ' · ' + card.topic) + '</span><h2>Sesión de repaso</h2>';
+    const pct = Math.min(100, Math.round((done / sess.total) * 100));
+    h += '<div class="progress-track" aria-hidden="true"><div class="progress-bar" style="width:' + pct + '%"></div></div>';
+    h += '<p class="caption">Tarjeta ' + Math.min(done + 1, sess.total) + ' de ' + sess.total + (card.type === 'quiz' ? ' · alternativas' : ' · tarjeta de concepto') + '</p>';
+    if (S.timed) h += '<p class="caption" id="timercap">' + esc(timerText()) + '</p>';
+
+    h += '<div class="qcard"><p class="qq">' + esc(card.q) + '</p>';
+    if (card.type === 'quiz' && !showAnswer) {
+        h += '<div class="options">';
+        quizOptions.forEach((opt) => {
+            h += '<button type="button" class="opt" data-opt="' + esc(opt) + '">' + esc(opt) + '</button>';
+        });
+        h += '</div>';
+    }
+    if (card.type === 'quiz' && showAnswer) {
+        h += '<div class="options">';
+        [card.a].concat(card.wrong || []).forEach((opt) => {
+            const cls = opt === card.a ? 'opt is-correct' : opt === sess.picked ? 'opt is-wrong' : 'opt';
+            h += '<button type="button" class="' + cls + '" disabled>' + esc(opt) + '</button>';
+        });
+        h += '</div>';
+    }
+    if (card.type === 'flash' && showAnswer) h += '<p class="qa">' + esc(card.a) + '</p>';
+    if (showAnswer && card.why) h += '<p class="qwhy">' + esc(card.why) + '</p>';
+    h += '</div>';
+
+    if (!showAnswer && card.type === 'flash') {
+        h += btn('Mostrar respuesta', 'btn-primary', 'data-act="reveal"');
+    }
+    if (showAnswer) {
+        const wrong = sess.picked !== null && sess.picked !== card.a;
+        h += '<p class="caption">' + (wrong ? 'La fallaste: vuelve a la cola de esta sesión.' : '¿Qué tan bien la sabías?') + '</p>';
+        if (wrong) {
+            h += btn('Otra vez · 10 min', 'btn-primary', 'data-grade="0"');
+        } else {
+            h += '<div class="grades">';
+            preview(state, Date.now()).forEach((p) => {
+                h += '<button type="button" class="grade g' + p.q + '" data-grade="' + p.q + '">' +
+                    '<span class="gl">' + p.label + '</span><span class="gi">' + p.in + '</span></button>';
+            });
+            h += '</div>';
+        }
+    }
+    h += '<p class="keyhint" aria-hidden="true">En el computador puedes responder con el teclado: 1-4 para elegir alternativa y calificar, espacio para mostrar la respuesta.</p>';
+    h += '<div>' + btn('Terminar sesión', 'btn-ghost btn-compact', 'data-act="exit"') + '</div>';
+    h += '</section>';
+
+    app.innerHTML = h;
+    bindSession();
+    startTimerIfNeeded();
+}
+
+function bindSession() {
+    app.querySelectorAll('[data-opt]').forEach((b) => {
+        b.addEventListener('click', () => { sess.picked = b.getAttribute('data-opt'); renderSession(); });
+    });
+    const reveal = app.querySelector('[data-act="reveal"]');
+    if (reveal) reveal.addEventListener('click', () => { sess.revealed = true; renderSession(); });
+    app.querySelectorAll('[data-grade]').forEach((b) => {
+        b.addEventListener('click', () => applyGrade(Number(b.getAttribute('data-grade'))));
+    });
+    app.querySelector('[data-act="exit"]').addEventListener('click', () => {
+        stopTimer();
+        sess = null;
+        view = 'home';
+        render();
+    });
+}
+
+function applyGrade(q) {
+    const card = sess.queue[0];
+    if (!card) return;
+    const now = Date.now();
+    const state = S.store[card.id];
+    S.store[card.id] = grade(state, q, now);
+    persist();
+    const wasCorrect = card.type === 'flash' ? q > 0 : sess.picked === card.a;
+    sess.result = {
+        reviewed: sess.result.reviewed + 1,
+        correct: sess.result.correct + (wasCorrect ? 1 : 0),
+        failed: sess.result.failed + (wasCorrect ? 0 : 1),
+        weak: wasCorrect ? sess.result.weak : sess.result.weak.concat([{ topic: card.topic, subject: card.subject }]),
+    };
+    sess.revealed = false;
+    sess.picked = null;
+    const rest = sess.queue.slice(1);
+    const times = sess.requeued[card.id] || 0;
+    if (q === 0 && times < 1 && rest.length > 0) {
+        // Reaparece una sola vez, tras 3 tarjetas intermedias (evita memorizar por posición).
+        sess.requeued[card.id] = times + 1;
+        const at = Math.min(3, rest.length);
+        sess.queue = rest.slice(0, at).concat([card]).concat(rest.slice(at));
+    } else {
+        sess.queue = rest;
+    }
+    renderSession();
+}
+
+function renderSessionDone() {
+    stopTimer();
+    const r = sess.result;
+    const weakTopics = r.weak.filter((w, i, arr) => arr.findIndex((x) => x.topic === w.topic && x.subject === w.subject) === i);
+    let h = '<section class="group"><span class="glabel">Sesión lista</span><h2>Sesión lista</h2>';
+    h += '<p class="keysentence">' + (r.failed === 0 ? 'Sesión perfecta.' : 'Sesión terminada.') + '</p>';
+    h += '<div class="rows">' +
+        row(1, 'Tarjetas repasadas', '', String(r.reviewed), true) +
+        row(2, 'Aciertos a la primera', '', String(r.correct), true) +
+        row(3, 'Para reforzar', '', String(r.failed), r.failed > 0) +
+        '</div>';
+    if (weakTopics.length > 0) {
+        h += '<p class="caption">Los temas que te costaron en esta sesión:</p><div class="rows">';
+        weakTopics.slice(0, 6).forEach((w, i) => {
+            const s = SUBJECTS.find((x) => x.key === w.subject);
+            h += row(i + 1, w.topic, s ? s.name : w.subject);
+        });
+        h += '</div>';
+    }
+    if (r.failed > 0) h += '<p class="p">Las que fallaste vuelven a aparecer pronto: eso es la repetición espaciada trabajando para ti.</p>';
+    h += btn('Volver al resumen', 'btn-primary', 'data-act="done"');
+    h += '</section>';
+    app.innerHTML = h;
+    app.querySelector('[data-act="done"]').addEventListener('click', () => {
+        // Marca el día y suma al contador de la meta diaria.
+        const k = dayKey(Date.now());
+        if (!S.days.includes(k)) S.days = S.days.concat([k]).slice(-400);
+        S.counts[k] = (S.counts[k] || 0) + r.reviewed;
+        persist();
+        sess = null;
+        view = 'home';
+        render();
+    });
+}
+
+/* ---------- Progreso ---------- */
+function renderProgress() {
+    const now = Date.now();
+    let h = '<div>' + btn('Volver', 'btn-ghost btn-compact', 'data-act="back"') + '</div>';
+
+    h += '<section class="group"><span class="glabel">Por materia</span><h2>Por materia</h2><div class="rows">';
+    SUBJECTS.forEach((s, i) => {
+        const cards = CARDS.filter((c) => c.subject === s.key);
+        const counts = { new: 0, learning: 0, review: 0, mastered: 0 };
+        let due = 0;
+        cards.forEach((c) => {
+            counts[stageOf(S.store[c.id])] += 1;
+            if (isDue(S.store[c.id], now)) due += 1;
+        });
+        h += row(i + 1, s.name,
+            counts.mastered + ' dominadas · ' + (counts.learning + counts.review) + ' en curso · ' + counts.new + ' nuevas',
+            due > 0 ? due + ' hoy' : 'al día', due > 0);
+    });
+    h += '</div></section>';
+
+    const topics = {};
+    CARDS.forEach((c) => {
+        const key = c.subject + '|' + c.topic;
+        if (!topics[key]) topics[key] = { subject: c.subject, topic: c.topic, total: 0, mastered: 0, studied: 0 };
+        topics[key].total += 1;
+        const st = stageOf(S.store[c.id]);
+        if (st === 'mastered') topics[key].mastered += 1;
+        if (st !== 'new') topics[key].studied += 1;
+    });
+    h += '<section class="group"><span class="glabel">Por tema</span><h2>Por tema</h2><div class="rows">';
+    Object.values(topics).forEach((t) => {
+        const s = SUBJECTS.find((x) => x.key === t.subject);
+        h += row('', t.topic, (s ? s.short : t.subject) + ' · ' + t.studied + ' de ' + t.total + ' estudiadas',
+            t.mastered > 0 ? t.mastered + ' dom.' : '—', t.mastered > 0);
+    });
+    h += '</div></section>';
+
+    h += '<section class="group"><span class="glabel">Cómo leer esto</span>' +
+        '<p class="p">' + STAGE_LABEL.new + ': aún no las ves. ' + STAGE_LABEL.learning + ': fallaron o están en sus primeros repasos. ' + STAGE_LABEL.review + ': van bien, con intervalos crecientes. ' + STAGE_LABEL.mastered + ': intervalo de 21 días o más.</p>' +
+        '<div class="callout note"><span class="ct">El dato que importa</span>Lo que más sube puntajes no es estudiar más horas, sino repasar justo antes de olvidar. Revisa todos los días lo que marca "hoy".</div>' +
+        '</section>';
+
+    app.innerHTML = h;
+    app.querySelector('[data-act="back"]').addEventListener('click', () => { view = 'home'; render(); });
+}
+
+/* ---------- Router ---------- */
+function render() {
+    if (view === 'home') renderHome();
+    else if (view === 'session') renderSession();
+    else renderProgress();
+}
+
+/* ---------- Atajos de teclado ---------- */
+document.addEventListener('keydown', (e) => {
+    if (view !== 'session' || !sess || sess.queue.length === 0) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    const card = sess.queue[0];
+    const show = sess.revealed || sess.picked !== null;
+    if (!show) {
+        if (card.type === 'flash' && (e.key === ' ' || e.key === 'Enter')) {
+            e.preventDefault();
+            sess.revealed = true;
+            renderSession();
+            return;
+        }
+        if (card.type === 'quiz' && e.key >= '1' && e.key <= '9') {
+            const opt = (sess.quizOptions || [])[Number(e.key) - 1];
+            if (opt !== undefined) {
+                e.preventDefault();
+                sess.picked = opt;
+                renderSession();
+            }
+        }
+        return;
+    }
+    const forced = sess.picked !== null && sess.picked !== card.a;
+    if (forced && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        applyGrade(0);
+        return;
+    }
+    const map = forced ? { '1': 0 } : { '1': 0, '2': 3, '3': 4, '4': 5 };
+    const q = map[e.key];
+    if (q !== undefined) {
+        e.preventDefault();
+        applyGrade(q);
+    }
+});
+
+render();
+</script>
+</body>
+</html>
