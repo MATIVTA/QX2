@@ -70,6 +70,8 @@ function crop(row) {
 const PESO_KEYS = ['nem', 'ranking', 'm1', 'm2', 'lenguaje', 'electiva'];
 const PESO_LABEL = { nem: 'NEM', ranking: 'Ranking', m1: 'M1', m2: 'M2', lenguaje: 'Lenguaje', electiva: 'Electiva (Ciencias o Historia)' };
 function handlePuntaje(it) {
+ const cod = it.options.getString('carrera');
+ if (cod) return handlePuntajeCarrera(it, cod);
  const g = (n) => it.options.getInteger(n);
  const sc = { nem: g('nem'), ranking: g('ranking'), m1: g('m1'), m2: g('m2'), lenguaje: g('lenguaje') };
  const ci = g('ciencias'), hi = g('historia');
@@ -91,6 +93,46 @@ function handlePuntaje(it) {
  .setDescription(`**${pts.toFixed(1)} puntos**\n\n` + used.map((k) => `${PESO_LABEL[k]}: ${sc[k]} × ${w[k]}%`).join('\n')
  + (Math.abs(tot - 100) > 0.01 ? `\n\nOjo: tus porcentajes suman ${tot}, no 100. Normalicé el resultado.` : '')
  + '\n\nUsa los porcentajes de tu carrera en <https://demre.cl> (oficial). Si el puntaje es de mínimos o cortes, revisa la oferta del proceso. Es una estimación, no un resultado oficial.')
+ .setFooter({ text: FOOT });
+ return void it.reply({ embeds: [emb], flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+}
+
+// ----- /puntaje con carrera (Oferta DEMRE Admision 2027, carreras2027.json) -----
+const CARR = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'carreras2027.json'), 'utf8')); } catch (e) { return []; } })();
+const normT = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function handleCarreraAuto(it) {
+ const q = normT(it.options.getFocused() || '');
+ const r = CARR.filter((c) => { const h = normT(`${c.uni} ${c.nombre} ${c.sede}`); return q.split(/\s+/).filter(Boolean).every((t) => h.includes(t)); }).slice(0, 25)
+ .map((c) => ({ name: `${c.uni} · ${c.nombre}`.slice(0, 100), value: c.codigo }));
+ return it.respond(r).catch(() => {});
+}
+function handlePuntajeCarrera(it, cod) {
+ const bad = (t) => it.reply({ content: t, flags: MessageFlags.Ephemeral });
+ const c = CARR.find((x) => x.codigo === cod);
+ if (!c) return bad('No encontré esa carrera. Elige una de la lista que aparece al escribir en la opción carrera.');
+ const g = (n) => it.options.getInteger(n);
+ const s = { nem: g('nem'), ranking: g('ranking'), cl: g('lenguaje'), m1: g('m1'), m2: g('m2') };
+ const ci = g('ciencias'), hi = g('historia');
+ let el = null, elTxt;
+ if (c.electiva === 'cien') { el = ci; elTxt = 'Ciencias'; }
+ else if (c.electiva === 'hist') { el = hi; elTxt = 'Historia'; }
+ else { const v = [ci, hi].filter((x) => x != null); el = v.length ? Math.max(...v) : null; elTxt = 'Historia o Ciencias (usa la mejor)'; }
+ const falta = [];
+ if (c.m2 > 0 && s.m2 == null) falta.push('M2 (opción m2)');
+ if (c.electivaPct > 0 && el == null) falta.push(`${elTxt} (opción ${c.electiva === 'hist' ? 'historia' : c.electiva === 'cien' ? 'ciencias' : 'ciencias o historia'})`);
+ if (falta.length) return bad(`Para ${c.nombre} (${c.uni}) necesito también: ${falta.join(', ')}. Vuelve a correr el comando con ese puntaje.`);
+ const pond = (s.nem * c.nem + s.ranking * c.ranking + s.cl * c.cl + s.m1 * c.m1 + (c.m2 > 0 ? s.m2 * c.m2 : 0) + (c.electivaPct > 0 ? el * c.electivaPct : 0)) / 100;
+ const prom = (s.cl + s.m1) / 2;
+ const lin = [`NEM ${s.nem} × ${c.nem}%`, `Ranking ${s.ranking} × ${c.ranking}%`, `Lenguaje ${s.cl} × ${c.cl}%`, `M1 ${s.m1} × ${c.m1}%`];
+ if (c.m2 > 0) lin.push(`M2 ${s.m2} × ${c.m2}%`);
+ if (c.electivaPct > 0) lin.push(`${elTxt.split(' (')[0]} ${el} × ${c.electivaPct}%`);
+ const av = [];
+ if (c.pondMin != null && pond < c.pondMin) av.push(`Bajo el ponderado mínimo de postulación (${c.pondMin}): la postulación no sería válida.`);
+ if (c.promMin != null && prom < c.promMin) av.push(`Tu promedio Lenguaje y M1 (${prom.toFixed(1)}) queda bajo el mínimo de ${c.promMin}.`);
+ const emb = new EmbedBuilder().setColor(COLOR.duelo).setTitle(`🧮 ${c.nombre} · ${c.uni}`)
+ .setDescription(`**${pond.toFixed(1)} puntos ponderados**\n\n${lin.join('\n')}`
+ + (av.length ? `\n\n⚠️ ${av.join('\n⚠️ ')}` : '')
+ + `\n\nFuente: Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), pág. ${c.pagina}, código ${c.codigo}. Confirma siempre en la Oferta y en tu universidad antes de postular.`)
  .setFooter({ text: FOOT });
  return void it.reply({ embeds: [emb], flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
 }
@@ -165,7 +207,8 @@ const COMMANDS = [
  { type: ApplicationCommandOptionType.Integer, name: 'ranking', description: 'Puntaje Ranking', required: true, min_value: 100, max_value: 1000 },
  { type: ApplicationCommandOptionType.Integer, name: 'lenguaje', description: 'Puntaje Competencia Lectora', required: true, min_value: 100, max_value: 1000 },
  { type: ApplicationCommandOptionType.Integer, name: 'm1', description: 'Puntaje Matemática M1', required: true, min_value: 100, max_value: 1000 },
- { type: ApplicationCommandOptionType.String, name: 'pesos', description: 'Porcentajes de tu carrera. Ej: nem=10 ranking=20 m1=30 lenguaje=20 electiva=20', required: true },
+ { type: ApplicationCommandOptionType.String, name: 'carrera', description: 'Carrera de la Oferta 2027 (escribe para buscar)', required: false, autocomplete: true },
+ { type: ApplicationCommandOptionType.String, name: 'pesos', description: 'Si tu carrera no está en la lista: nem=10 ranking=20 m1=30 lenguaje=40', required: false },
  { type: ApplicationCommandOptionType.Integer, name: 'm2', description: 'Puntaje Matemática M2 (si tu carrera la pide)', required: false, min_value: 100, max_value: 1000 },
  { type: ApplicationCommandOptionType.Integer, name: 'ciencias', description: 'Puntaje Ciencias (opcional)', required: false, min_value: 100, max_value: 1000 },
  { type: ApplicationCommandOptionType.Integer, name: 'historia', description: 'Puntaje Historia (opcional)', required: false, min_value: 100, max_value: 1000 },
@@ -275,6 +318,7 @@ client.once('ready', async () => {
 client.on('interactionCreate', async (it) => {
   try {
     if (it.guildId !== GUILD_ID) return;
+ if (it.isAutocomplete() && it.commandName === 'puntaje') return void handleCarreraAuto(it);
  if (it.isChatInputCommand() && it.commandName === 'puntaje') return void handlePuntaje(it);
  if (it.isChatInputCommand() && it.commandName === 'ensayo-rapido') return void handleEnsayoRapido(it);
  if (it.isButton() && it.customId.startsWith('er:')) return void handleErButton(it);
