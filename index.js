@@ -232,18 +232,42 @@ async function nombreVisible(guildId, id) {
   return 'Participante';
 }
 const escMd = (t) => String(t || '').replace(/([\\*_~`|>])/g, '\\$1').replace(/@/g, '@\u200b').replace(/<#/g, '<\u200b#');
-function textoRanking(store) {
-  const medallas = ['🥇', '🥈', '🥉'];
+const FOOTER_TXT = 'PAES X \u2022 Tu esfuerzo de hoy es tu cupo de mañana.';
+const MEDALLAS = ['🥇', '🥈', '🥉'];
+const cortar = (t, n) => { const x = String(t || ''); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
+function buildRevealEmbed({ answer, aggregate, names, top, fuente }) {
+  const fields = [];
+  if (aggregate && aggregate.total > 0) {
+    const pct = Math.round((aggregate.correctCount / aggregate.total) * 100);
+    fields.push({ name: '✅ Aciertos de hoy', value: `**${pct}%** (${aggregate.correctCount} de ${aggregate.total} votos)`, inline: true });
+    const det = Object.entries(aggregate.byLetter).sort((x, y) => x[0].localeCompare(y[0])).map(([l, c]) => `${l}: ${c}`).join(' · ');
+    fields.push({ name: '🗳️ Votos por alternativa', value: det, inline: true });
+  } else if (aggregate) {
+    fields.push({ name: '✅ Aciertos de hoy', value: 'No hubo votos esta vez.', inline: false });
+  }
+  if (names && names.length) {
+    const shown = names.slice(0, 20).map((n) => escMd(cortar(n, 32)));
+    const resto = names.length - shown.length;
+    fields.push({ name: '🏅 Acertaron', value: cortar(shown.join(', ') + (resto > 0 ? ` y ${resto} más` : ''), 1000), inline: false });
+  }
+  if (top && top.length) {
+    fields.push({ name: '🏆 Ranking general', value: cortar(top.map((t, i) => `${MEDALLAS[i] || `**${i + 1}.**`} ${escMd(cortar(t.username, 32))} · ${t.aciertos}`).join('\n') + '\nTabla completa en <#1578990584977301615>', 1000), inline: false });
+  }
+  if (fuente) fields.push({ name: '📎 Fuente', value: cortar(fuente, 1000), inline: false });
+  return { title: '🎯 Respuesta del desafío', description: `La alternativa correcta era **${answer}**.\nTodos los que votan suman puntos.`, color: 0xD97706, fields, footer: { text: FOOTER_TXT } };
+}
+function embedRanking(store) {
   const top = Object.values(store.data.users).filter((x) => x.a > 0).sort((x, y) => y.a - x.a).slice(0, 10);
   const lista = top.length
-    ? top.map((t, i) => `${medallas[i] || `**${i + 1}.**`} ${escMd(t.u)} · ${t.a} ${t.a === 1 ? 'punto' : 'puntos'}`).join('\n')
+    ? top.map((t, i) => `${MEDALLAS[i] || `**${i + 1}.**`} ${escMd(cortar(t.u, 32))} · ${t.a} ${t.a === 1 ? 'punto' : 'puntos'}`).join('\n')
     : 'Todavía no hay puntajes. Vota en <#1531136613885673533> cada día y aparecerás aquí.';
+  const fields = [{ name: 'Top 10', value: cortar(lista, 1000), inline: false }];
   const ag = store.data.agg;
-  const comunidad = ag && ag.votos > 0 ? `\n\nComunidad: ${ag.dias} desafíos revelados, ${Math.round((ag.aciertos / ag.votos) * 100)}% de acierto en total.` : '';
-  return `🏆 **Ranking de PAES X**\nCada desafío que aciertas suma 1 punto. Cuenta todo el que vota, no hay que inscribirse. Es acumulado, sin reinicio, y se actualiza después de cada respuesta.\n\n${lista}${comunidad}`;
+  if (ag && ag.votos > 0) fields.push({ name: '👥 Comunidad', value: `${ag.dias} ${ag.dias === 1 ? 'desafío revelado' : 'desafíos revelados'} · **${Math.round((ag.aciertos / ag.votos) * 100)}%** de acierto en total`, inline: false });
+  return { title: '🏆 Ranking de PAES X', description: 'Cada desafío que aciertas suma 1 punto. Cuenta todo el que vota, sin inscribirse. Acumulado, sin reinicio.', color: 0x7C3AED, fields, footer: { text: FOOTER_TXT } };
 }
 async function updateRankingPin(store) {
-  const body = JSON.stringify({ content: textoRanking(store), allowed_mentions: { parse: [] } });
+  const body = JSON.stringify({ content: '', embeds: [embedRanking(store)], allowed_mentions: { parse: [] } });
   const h = { ...botHeaders(), 'Content-Type': 'application/json' };
   let pin = null;
   try {
@@ -355,27 +379,16 @@ async function revealPreviousAnswer(client, state) {
   const top = Object.values(store.data.users).map((x) => ({ username: x.u, aciertos: x.a })).filter((x) => x.aciertos > 0).sort((x, y) => y.aciertos - x.aciertos).slice(0, 5);
 
 
-  // Armar el mensaje de revelado
-  const lines = [];
-  lines.push(`📊 **¡Respuesta del desafío!** La alternativa correcta era **${p.answer}**.`);
-  if (aggregate && aggregate.total > 0) {
-    const pct = Math.round((aggregate.correctCount / aggregate.total) * 100);
-    lines.push(`Acertó el **${pct}%** (${aggregate.correctCount} de ${aggregate.total} votos).`);
-    const detalle = Object.entries(aggregate.byLetter).map(([l, c]) => `${l}: ${c}`).join(' · ');
-    lines.push(`Votos por alternativa: ${detalle}`);
-  } else if (aggregate) {
-    lines.push('No hubo votos esta vez. 👀');
-  }
-  if (aciertosInscritos.length) {
-    lines.push(`🏅 Aciertos de hoy: ${aciertosInscritos.map((id) => optins[id]).join(', ')}`);
-  }
-  if (top.length) {
-    lines.push('🏆 Ranking general: ' + top.map((t, i) => `${i + 1}. ${t.username} (${t.aciertos})`).join(' · '));
-  }
-  lines.push('Todos los que votan suman puntos. Ranking completo en <#1578990584977301615>.');
-  if (p.fuenteLinea) lines.push(p.fuenteLinea.replace(/https?:\/\/(www\.)?psulibros\.cl\/?/g, PSU_LIBROS_ENSAYO1_URL));
-
-  try { await channel.send(lines.join('\n')); } catch (err) {
+  // Armar el mensaje de revelado (embed)
+  const topNom = Object.values(store.data.users).filter((x) => x.a > 0).sort((x, y) => y.a - x.a).slice(0, 5).map((x) => ({ username: x.u, aciertos: x.a }));
+  const embedReveal = buildRevealEmbed({
+    answer: p.answer,
+    aggregate,
+    names: aciertosInscritos.map((id) => optins[id]),
+    top: topNom,
+    fuente: p.fuenteLinea ? p.fuenteLinea.replace(/https?:\/\/(www\.)?psulibros\.cl\/?/g, PSU_LIBROS_ENSAYO1_URL) : '',
+  });
+  try { await channel.send({ embeds: [embedReveal], allowedMentions: { parse: [] } }); } catch (err) {
     console.error('No se pudo enviar el mensaje de revelado:', err);
   }
 
@@ -674,7 +687,12 @@ client.once('ready', async () => {
       if (mode === 'rankpublish') {
         await updateRankingPin(store);
       } else {
-        const f = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages`, { method: 'POST', headers: { ...botHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ content: 'VISTA PREVIA (privada) del mensaje de ranking:\n\n' + textoRanking(store), allowed_mentions: { parse: [] } }) });
+        const hp = { ...botHeaders(), 'Content-Type': 'application/json' };
+        const tops = Object.values(store.data.users).filter((x) => x.a > 0).sort((x, y) => y.a - x.a).slice(0, 5).map((x) => ({ username: x.u, aciertos: x.a }));
+        const demo = buildRevealEmbed({ answer: 'B', aggregate: { byLetter: { A: 0, B: 3, C: 0, D: 0 }, total: 3, correctCount: 3 }, names: Object.values(store.data.users).map((x) => x.u), top: tops, fuente: 'Pauta: solucionario oficial de PSU Libros — https://psulibros.com/producto/1er-ensayo-nacional-digital/' });
+        const f1 = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages`, { method: 'POST', headers: hp, body: JSON.stringify({ content: 'VISTA PREVIA privada: ranking fijo', embeds: [embedRanking(store)], allowed_mentions: { parse: [] } }) });
+        const f2 = await fetch(`https://discord.com/api/v10/channels/${STORE_CHANNEL_ID}/messages`, { method: 'POST', headers: hp, body: JSON.stringify({ content: 'VISTA PREVIA privada: reveal (datos reales del 6 dic)', embeds: [demo], allowed_mentions: { parse: [] } }) });
+        console.log('preview POST ' + f1.status + ' ' + f2.status);
         console.log('rankpreview POST ' + f.status);
       }
     } else if (mode === 'auto') {
