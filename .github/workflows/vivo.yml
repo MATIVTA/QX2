@@ -32,6 +32,8 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           ALLOWED_CHANNELS: "1579093155679051976,1521319129313841214"
           TEST_MODE: "1"
+          PAYHIP_PRODUCT_SECRET: ${{ secrets.PAYHIP_PRODUCT_SECRET }}
+          PRO_ROLE_ID: ${{ secrets.PRO_ROLE_ID }}
         run: node live.js
       - name: Encadenar siguiente bloque
         if: always()
