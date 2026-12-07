@@ -19,7 +19,7 @@ const descr='Aqu\u00ed preparas la PAES con material ordenado y una comunidad qu
   const e=m.embeds[0];
   console.log(k,'campos',(e.fields||[]).map(f=>f.name.length+':'+f.name.replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,22)).join(' | '),'desc',(e.description||'').length,'author',JSON.stringify((e.author||{}).name),'title',JSON.stringify(e.title),'color',e.color);
   e.color=0x2E8B57;
-  e.title='\ud83d\udcd6 Biblioteca de '+nom;
+  e.title=({m1:'\ud83d\udcd0',m2:'\ud83d\udcc8',ciencias:'\ud83e\uddea',lenguaje:'\ud83d\udcd6',historia:'\ud83c\udfdb\ufe0f'})[k]+' Biblioteca de '+nom;
   if(e.author) delete e.author;
   e.footer={text:FOOT};
   const r=await fetch(`${API}/channels/${ch}/messages/${m.id}`,{method:'PATCH',headers:H,body:JSON.stringify({embeds:[e]})});
