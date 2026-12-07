@@ -14,7 +14,7 @@ const FOOT = 'PAES X \u2022 Tu esfuerzo de hoy es tu cupo de ma\u00f1ana.';
     if (hechos.has(a.title)) { console.log(f, 'ya publicado'); continue; }
     const emb = { title: a.title, description: a.description, color: a.color || 0x7C3AED, footer: { text: FOOT } };
     if (a.fields) emb.fields = a.fields;
-    const r = await fetch(`${API}/channels/${CH}/messages`, { method: 'POST', headers: H, body: JSON.stringify({ embeds: [emb], allowed_mentions: { parse: [] } }) });
+    const r = await fetch(`${API}/channels/${CH}/messages`, { method: 'POST', headers: H, body: JSON.stringify({ embeds: [emb], allowed_mentions: { parse: [] }, ...(a.button ? { components: [{ type: 1, components: [{ type: 2, style: 5, label: a.button.label, url: a.button.url }] }] } : {}) }) });
     console.log(f, 'POST', r.status);
   }
 })();
