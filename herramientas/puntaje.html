@@ -7,67 +7,103 @@
 <meta name="description" content="Ingresa tus puntajes y compara tu ponderado en 77 carreras de 14 universidades, con las ponderaciones oficiales de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones del DEMRE y el Ministerio de Educación.">
 <style>
 :root {
-  --ink: #251f21; --ink2: #585254; --ink4: #9b9697; --hair: #eae9ea;
-  --teal: #4e8577; --teal-soft: #e8f2ef; --red: #c62f3b; --sand: #faf8f7; --card: #ffffff;
+  --bg: #0b0b16; --bg2: #12122a; --card: #151528; --hair: #26264a;
+  --ink: #f2f2fa; --ink2: #a5a5c3; --ink4: #6d6d8f;
+  --red: #e5262b; --cyan: #22d3ee; --yellow: #facc15; --green: #4ade80; --magenta: #ff2d78; --purple: #a78bfa;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--sand); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
-.pc-wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
-.pc-fact { color: var(--teal); font-weight: 600; font-size: 15px; margin: 0 0 12px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5;
+  background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(229, 38, 43, 0.12), transparent), radial-gradient(ellipse 60% 30% at 80% 110%, rgba(34, 211, 238, 0.07), transparent); }
+.pc-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+
+/* --- logo y título arcade --- */
+.pc-logo { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 30px; letter-spacing: 4px; color: #fff;
+  text-shadow: 0 0 8px rgba(34, 211, 238, .8), 0 0 24px rgba(34, 211, 238, .35); margin: 0 0 2px; animation: pc-neonpulse 2.6s ease-in-out infinite; }
+.pc-logo span { color: var(--red); text-shadow: 0 0 8px rgba(229, 38, 43, .9), 0 0 26px rgba(229, 38, 43, .45); }
+.pc-tag { font-family: "Courier New", ui-monospace, monospace; font-size: 11px; letter-spacing: 2px; color: var(--ink4); text-transform: uppercase; margin: 0 0 18px; }
+@keyframes pc-neonpulse { 0%, 100% { opacity: 1; } 50% { opacity: .82; } }
+
+h1 { font-family: "Courier New", ui-monospace, monospace; font-size: 22px; line-height: 1.25; letter-spacing: 1px; margin: 4px 0 6px; color: var(--ink); text-shadow: 0 0 14px rgba(34, 211, 238, .25); }
+.pc-fact { color: var(--yellow); font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; text-shadow: 0 0 10px rgba(250, 204, 21, .4); }
 .pc-intro { color: var(--ink2); font-size: 15px; }
-h2 { font-size: 20px; margin: 32px 0 4px; }
-h3 { font-size: 16px; margin: 24px 0 8px; }
+h2 { font-family: "Courier New", ui-monospace, monospace; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; margin: 34px 0 6px; color: var(--cyan); text-shadow: 0 0 12px rgba(34, 211, 238, .35); }
+h3 { font-family: "Courier New", ui-monospace, monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 8px; color: var(--ink); }
 p { font-size: 15px; margin: 8px 0; }
 .pc-cap { font-size: 13px; color: var(--ink2); margin: 8px 0; }
-.pc-note { background: var(--teal-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
-.pc-warn { background: #f6f1e7; border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
+.pc-note { background: rgba(34, 211, 238, .08); border: 1px solid rgba(34, 211, 238, .35); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
+.pc-warn { background: rgba(250, 204, 21, .07); border: 1px solid rgba(250, 204, 21, .4); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
+
+/* --- campos --- */
 .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 4px; }
 @media (min-width: 640px) { .pc-grid { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; } }
-.pc-field label { display: block; font-size: 12px; color: var(--ink2); margin-bottom: 4px; }
-.pc-field input { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--hair); border-radius: 10px; background: var(--card); color: var(--ink); }
-.pc-field input:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
-.pc-problema { color: var(--red); font-size: 13px; margin: 6px 0; }
+.pc-field label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink2); margin-bottom: 4px; }
+.pc-field input { width: 100%; padding: 10px 12px; font-size: 16px; background: var(--bg2); color: var(--ink); border: 1px solid var(--hair); border-radius: 10px; }
+.pc-field input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(34, 211, 238, .35), 0 0 14px rgba(34, 211, 238, .25); }
+.pc-problema { color: var(--magenta); font-size: 13px; margin: 6px 0; text-shadow: 0 0 8px rgba(255, 45, 120, .35); }
+
+/* --- botones máquina arcade --- */
 .pc-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-.pc-btn { border: 1px solid var(--hair); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
-.pc-btn:hover { border-color: var(--teal); }
-.pc-btn.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
-.pc-btn.small { padding: 5px 10px; font-size: 13px; }
-.pc-card { border: 1px solid var(--hair); border-radius: 12px; background: var(--card); padding: 14px 16px; margin: 0 0 12px; }
-.pc-card.sel { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
-.pc-card.pend { opacity: .75; }
+.pc-btn { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; letter-spacing: 1px; border: 1px solid var(--hair); background: linear-gradient(180deg, #1d1d38, #131324); color: var(--ink); border-radius: 10px; padding: 8px 14px; font-size: 13px; cursor: pointer;
+  box-shadow: 0 3px 0 #050510, 0 4px 10px rgba(0, 0, 0, .5); transition: transform .08s ease, box-shadow .08s ease, border-color .15s ease; }
+.pc-btn:hover { border-color: var(--cyan); box-shadow: 0 3px 0 #050510, 0 0 12px rgba(34, 211, 238, .35); }
+.pc-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #050510; }
+.pc-btn.sel { background: linear-gradient(180deg, #e5262b, #a1121a); border-color: #ff5a5e; color: #fff; box-shadow: 0 3px 0 #5c0a10, 0 0 16px rgba(229, 38, 43, .55); }
+.pc-btn.small { padding: 6px 11px; font-size: 12px; }
+
+/* --- tarjetas neón --- */
+.pc-card { border: 1px solid rgba(34, 211, 238, .28); border-radius: 12px; background: var(--card); padding: 14px 16px; margin: 0 0 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 0 14px rgba(34, 211, 238, .10); transition: box-shadow .2s ease, border-color .2s ease; }
+.pc-card:hover { border-color: rgba(34, 211, 238, .55); box-shadow: 0 0 18px rgba(34, 211, 238, .22); }
+.pc-card.sel { border-color: var(--yellow); box-shadow: 0 0 18px rgba(250, 204, 21, .35); }
+.pc-card.pend { opacity: .68; }
 .pc-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.pc-nombre { font-weight: 600; font-size: 15px; }
+.pc-nombre { font-weight: 700; font-size: 15px; }
 .pc-uni { font-size: 12px; color: var(--ink2); margin-top: 2px; }
-.pc-pond { font-weight: 700; font-size: 26px; color: var(--teal); white-space: nowrap; }
-.pc-pond.vacio { color: var(--ink4); }
-.pc-barra { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 10px 0 2px; background: var(--hair); }
+.pc-pond { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 26px; color: var(--green); white-space: nowrap; text-shadow: 0 0 12px rgba(74, 222, 128, .45); }
+.pc-pond.vacio { color: var(--ink4); text-shadow: none; }
+
+.pc-barra { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 10px 0 2px; background: #1c1c33; }
 .pc-barra span { height: 100%; display: block; }
-.seg-cl { background: #3f6d62; } .seg-m1 { background: #73a89a; } .seg-elect { background: #c9a86a; }
-.seg-m2 { background: #8f7fb5; } .seg-nem { background: #d5d0d1; } .seg-rank { background: #a9a2a3; }
-.pc-meta { font-size: 13px; font-weight: 600; margin-top: 6px; }
-.pc-meta.ok { color: var(--teal); }
+.seg-cl { background: #22d3ee; } .seg-m1 { background: #4ade80; } .seg-elect { background: #facc15; }
+.seg-m2 { background: #a78bfa; } .seg-nem { background: #475569; } .seg-rank { background: #94a3b8; }
+
+.pc-meta { font-size: 13px; font-weight: 700; margin-top: 6px; }
+.pc-meta:not(.ok) { color: var(--yellow); text-shadow: 0 0 8px rgba(250, 204, 21, .3); }
+.pc-meta.ok { color: var(--green); text-shadow: 0 0 10px rgba(74, 222, 128, .4); animation: pc-acierto 1.8s ease-in-out infinite; }
+@keyframes pc-acierto { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
 .pc-faltan, .pc-pesos { font-size: 12px; color: var(--ink2); margin-top: 6px; }
 .pc-fuente { font-size: 12px; color: var(--ink4); margin-top: 2px; }
 .pc-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.pc-facts { display: grid; gap: 6px; margin: 10px 0; }
-.pc-facts div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border-bottom: 1px solid var(--hair); padding-bottom: 6px; }
-.pc-facts dt { color: var(--ink2); } .pc-facts dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* --- HUD panorama --- */
+.pc-facts { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+@media (min-width: 640px) { .pc-facts { grid-template-columns: 1fr 1fr 1fr; } }
+.pc-facts div { border: 1px solid rgba(250, 204, 21, .3); border-radius: 10px; background: var(--bg2); padding: 10px 12px; font-size: 13px; box-shadow: inset 0 0 18px rgba(0, 0, 0, .35); }
+.pc-facts dt { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink2); margin-bottom: 4px; }
+.pc-facts dd { margin: 0; font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 14px; color: var(--yellow); text-shadow: 0 0 10px rgba(250, 204, 21, .3); }
+
+/* --- tabla comparación --- */
 table.pc-tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
 table.pc-tabla th, table.pc-tabla td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
-table.pc-tabla th { color: var(--ink2); font-weight: 600; font-size: 12px; }
-table.pc-tabla td b { font-weight: 700; }
-.pc-tabla-wrap { overflow-x: auto; }
-.pc-panel { border: 1px solid var(--hair); border-radius: 12px; background: var(--card); padding: 14px 16px; margin-top: 12px; }
-ul.pc-lista { padding-left: 20px; font-size: 14px; } ul.pc-lista li { margin: 6px 0; }
-ol.pc-pasos { padding-left: 20px; font-size: 14px; } ol.pc-pasos li { margin: 8px 0; }
-a { color: var(--teal); }
+table.pc-tabla th { color: var(--cyan); font-weight: 700; font-size: 12px; }
+table.pc-tabla td b { color: var(--green); }
+.pc-tabla-wrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: 10px; background: var(--card); padding: 4px 6px; }
+
+.pc-panel { border: 1px solid rgba(34, 211, 238, .3); border-radius: 12px; background: var(--card); padding: 14px 16px; margin-top: 12px; box-shadow: 0 0 14px rgba(34, 211, 238, .10); }
+ul.pc-lista { padding-left: 20px; font-size: 14px; color: var(--ink2); } ul.pc-lista li { margin: 6px 0; }
+ol.pc-pasos { padding-left: 20px; font-size: 14px; color: var(--ink2); } ol.pc-pasos li { margin: 8px 0; }
+a { color: var(--cyan); }
 .pc-footer { font-size: 12px; color: var(--ink4); margin-top: 32px; border-top: 1px solid var(--hair); padding-top: 12px; }
+.pc-motto { font-family: "Courier New", ui-monospace, monospace; letter-spacing: 1px; color: var(--ink2); margin-top: 10px; }
+.pc-motto b { color: var(--red); text-shadow: 0 0 8px rgba(229, 38, 43, .5); }
 .pc-picks { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 6px 0; }
+
 </style>
 </head>
 <body>
 <div class="pc-wrap">
+  <div class="pc-logo">PAES <span>X</span></div>
+  <p class="pc-tag">Arcade de puntajes &middot; Admisi&oacute;n 2027</p>
   <h1>Calculadora de puntaje ponderado PAES</h1>
   <p class="pc-fact">Admisión 2027</p>
   <p class="pc-intro" id="intro"></p>
@@ -128,6 +164,7 @@ a { color: var(--teal); }
   </ol>
 
   <p class="pc-footer">Ponderaciones y mínimos verificados contra la Oferta Definitiva Admisión 2027 el 6 de diciembre de 2026. Los puntajes se guardan solo en tu navegador; nada se envía ni se publica desde esta página. Herramienta de la comunidad PAES X.</p>
+  <p class="pc-motto"><b>PAES X</b> &bull; Tu esfuerzo de hoy es tu cupo de ma&ntilde;ana.</p>
 </div>
 
 <script>
