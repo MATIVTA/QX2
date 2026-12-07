@@ -1,0 +1,38 @@
+{
+ "canal": "1521582482611372124",
+ "embeds": [
+  {
+   "author": {
+    "name": "PAES X"
+   },
+   "title": "🔗 PÁGINAS DE PRÁCTICA Y ENSAYOS",
+   "description": "Recopilación de herramientas para entrenar. Evalúa cada una según tus necesidades de estudio y presupuesto.",
+   "color": 13938487,
+   "fields": [
+    {
+     "name": "🚀 PLATAFORMAS PRINCIPALES",
+     "value": "> **[Puntaje Nacional](https://www.puntajenacional.cl/alumnos/landing)**\n> La más usada. Tiene una base de preguntas enorme. (**Gratis**)\n\n> **[AIPAES](https://www.aipaes.cl/)**\n> Prueba de nivel gratis y ejercicios con tutor IA. Plan Pro de pago. (**Freemium**)\n\n> **[Preu AI](https://www.preuai.com/)**\n> App y plataforma con IA entrenada en la PAES, banco de preguntas y ensayos. Hay app gratis; el plan completo es de pago. (**Freemium**)\n\n> **[FabiMath](https://fabimaticas.free.nf/index.html?i=1)**\n> Ejercicios oficiales DEMRE de M1 y ensayos con solución paso a paso. (**Freemium**)\n\n> **[SimplePAES](https://simplepaes.cl/)**\n> Interfaz ágil, ideal para repasos rápidos y directos. (**Gratis**)"
+    },
+    {
+     "name": "🎓 PREUNIVERSITARIOS UNIVERSITARIOS",
+     "value": "> ℹ️ *Estas páginas usan prácticamente el mismo software que Puntaje Nacional.*\n\n> [USS](https://apppreuniversitario.uss.cl/) · [U. Autónoma](https://preuniversitario.uautonoma.cl/) · [UDLA](https://preu.udla.cl/) · [UTEM](https://www.ensayoutem.cl/) · [UOH](https://www.uoh.cl/admision/actividades/ensayos-paes-uoh/) (**Gratis**)\n> [Preunab](https://preunab.unab.cl/) tiene plataforma propia, también gratis."
+    },
+    {
+     "name": "🎮 OTROS",
+     "value": "> **[UMáximo](https://www.umaximo.com/)**\n> Práctica gamificada con seguimiento de logros. (**Freemium**)\n\n> **[PruebaPAES](https://pruebapaes.cl/ensayos-paes-gratis/)**\n> Ensayos para imprimir o practicar online, sin registro. (**Freemium**)"
+    },
+    {
+     "name": "📚 NUEVAS PARA M1 Y M2",
+     "value": "> **[Nabla](https://nablaclases.cl/paes-matematica/m1)**\n> Autoestudio de M1 por módulos, con teoría y ejercicios estilo PAES. (**Gratis**)\n\n> **[Matespalcolegio](https://matespalcolegio.com/paes/)**\n> Resoluciones M1 y M2, simulador y guías de un profesor. (**Gratis**)\n\n> **[preu.cl](https://preu.cl/ensayos/)**\n> Ensayos cortos de las 5 pruebas, sin registro, con explicación. (**Gratis**)\n\n> **[Preutest](https://preutest.cl/)**\n> Preguntas tipo PAES con explicación y ensayos; puedes empezar gratis. (**Freemium**)"
+    },
+    {
+     "name": "🏛️ MATERIAL OFICIAL",
+     "value": "> **[DEMRE, pruebas oficiales y preguntas seleccionadas](https://demre.cl/publicaciones/2026/pruebas-oficiales-y-seleccion-preguntas-paes)**\n> Las PAES ya aplicadas, publicadas por el DEMRE.\n\n> **[Mineduc, material de preparación PAES](https://acceso.mineduc.cl/material-de-preparacion-paes/)**\n> Temarios y PAES oficiales con sus clavijeros."
+    }
+   ],
+   "footer": {
+    "text": "PAES X • Tu esfuerzo de hoy es tu cupo de mañana."
+   }
+  }
+ ]
+}
