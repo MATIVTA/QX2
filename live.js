@@ -79,6 +79,10 @@ const COMMANDS = [
   },
 ];
 
+// /canjear (producto de pago): solo se activa si existen los secrets PAYHIP_PRODUCT_SECRET y PRO_ROLE_ID
+const CANJ = (process.env.PAYHIP_PRODUCT_SECRET && process.env.PRO_ROLE_ID) ? require('./canjear') : null;
+if (CANJ) COMMANDS.push(CANJ.canjearCommand);
+
 const btnRow = (id, n, off) => new ActionRowBuilder().addComponents(
   ...LETTERS.slice(0, n).map((l) => new ButtonBuilder().setCustomId(`${id}:${l}`).setLabel(l).setStyle(ButtonStyle.Secondary).setDisabled(!!off)));
 
@@ -129,6 +133,7 @@ client.once('ready', async () => {
 client.on('interactionCreate', async (it) => {
   try {
     if (it.guildId !== GUILD_ID) return;
+    if (CANJ && it.isChatInputCommand() && it.commandName === 'canjear') return void CANJ.handleCanjear(it);
     const inTest = ALLOWED.includes(it.channelId);
     if (it.isChatInputCommand() && it.commandName === 'duelo') {
       if (!inTest) return void it.reply({ content: 'Este comando todavía está en pruebas.', flags: MessageFlags.Ephemeral });
