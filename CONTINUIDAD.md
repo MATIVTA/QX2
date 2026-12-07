@@ -92,3 +92,5 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - **`challenges/`**: se quitaron 26 PNG duplicados (mismo contenido, se conservó el más reciente). `apps-script.gs` sigue escribiendo ahí; los mensajes viejos de Discord ya se enviaron y no dependen de esas imágenes.
 - **#paginas-de-practica**: queda un solo embed, publicado por el bot con `paginas.js` y `.github/workflows/paginas.yml`. Cada JSON nuevo en `paginas-envio/` se publica una vez en el canal indicado por su campo `canal`. Para cambiar la lista: editar el JSON del embed, subir uno nuevo y borrar a mano el mensaje anterior.
 - Criterio de la lista: entran páginas gratis y de pago que valen la pena, con nota clara (Gratis, Freemium o De pago).
+
+- **Arcade v6.1**: se suma el Lab de óptica, un sandbox horizontal con fuentes de luz, lentes, espejos y bloque de vidrio que se arrastran con el dedo. Las escenas guiadas de v6 siguen. Verificado en la URL pública (archivo idéntico al subido).
