@@ -18,6 +18,27 @@ Los slash commands pueden responder vía "Interactions Endpoint URL" (HTTP) en v
 3. Pegar la URL del Worker en "Interactions Endpoint URL" de la app.
 Limitaciones: respuesta en 3 s (usar respuesta diferida), sin estado en memoria (/duelo y /estudio necesitarían almacenamiento KV y mensajes programados; /ensayo y /herramientas son triviales).
 
+## Herramientas web: ya viven en tu GitHub (independientes de Instinct)
+Se sirven con GitHub Pages desde este repo (rama main, raíz), gratis y con tu cuenta:
+- Simulador de ensayos: https://mativta.github.io/QX2/herramientas/sim.html
+- Arcade: https://mativta.github.io/QX2/herramientas/arcade.html
+- Repaso espaciado: https://mativta.github.io/QX2/herramientas/repaso.html
+- Calculadora de puntaje (77 carreras, oferta DEMRE Admisión 2027): https://mativta.github.io/QX2/herramientas/puntaje.html
+
+Cada una es un solo archivo HTML en `herramientas/`, sin llamadas a servicios externos. El progreso de cada persona se guarda en su propio navegador (localStorage). Para cambiar algo: edita el archivo en GitHub (lápiz) y haz commit; en 1 a 2 minutos queda publicado. Si algún día Pages falla, el mismo HTML se puede abrir desde el computador (doble clic) o subir a Cloudflare Pages o Netlify (gratis).
+Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pero ya no hacen falta. Los anuncios #anuncios publicados antes (simulador y calculadora) conservan el enlace antiguo; los nuevos usan Pages.
+
+## Qué sigue dependiendo de Instinct
+- Los agentes que generan y revisan contenido nuevo (bancos, anuncios programados, Notion). Lo ya publicado y el bot no los necesitan para funcionar.
+- El Notion y los Files privados de venta están en tu cuenta de Notion o en Instinct. Exporta el Notion con "Exportar" si quieres respaldo propio.
+
+## Migración opcional del bot a Cloudflare Workers
+1. Crea cuenta gratis en Cloudflare.
+2. En el Developer Portal de Discord copia la Public Key de la app.
+3. Crea un Worker, pega la Public Key como secret `DISCORD_PUBLIC_KEY` y el token como secret `DISCORD_TOKEN` (nunca en chat ni repo).
+4. Pega la URL del Worker en "Interactions Endpoint URL".
+5. Los comandos sin estado (/ensayo, /herramientas, /puntaje) se portan directo; /ensayo-rapido, /duelo y /estudio necesitan KV. Mientras no se haga, vivo.yml sigue como prototipo.
+
 ## Reglas
 - Claves solo verificadas o publicadas, con fuente.
 - Sin datos de miembros en archivos públicos ni logs; viven en #ranking-datos.
