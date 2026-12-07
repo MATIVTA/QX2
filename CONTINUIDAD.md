@@ -1,19 +1,25 @@
-# QX2: bot de PAES X (Discord)
+# Continuidad de PAES X (QX2)
 
-Todo corre gratis en GitHub Actions. No hace falta servidor ni que nadie lo toque a diario.
+## Estado real: qué es estable y qué es prototipo
 
-## Piezas
-- `index.js` + `.github/workflows/quiz_v2.yml`: desafío diario (publica, revela, ranking). Modo `auto` cada hora y por cron-job.org, se auto-repara.
-- `live.js` + `.github/workflows/vivo.yml`: bot interactivo con comandos slash (`/duelo`, `/ensayo`, `/herramientas`, `/estudio`, `/canjear` si hay secrets). Corre en bloques de ~5.4 h que se encadenan solos. Respaldo: cron cada hora. Si se cae, dispara el workflow a mano (Actions > Bot interactivo > Run workflow).
-- `anunciar.js` + `.github/workflows/anunciar.yml`: publica en #anuncios cada archivo `anuncios/*.json` nuevo (idempotente por título). Para anunciar algo: sube un JSON con `title`, `description` y opcional `color`.
-- `bank_queue_*.csv`: banco de preguntas (DEMRE y preus, con fuente y link). Solo claves verificadas. Recorte con `bank_crop.py`.
-- `canjear.js`: comando de producto de pago, apagado hasta que existan los secrets.
+**Estable (jobs programados cortos, uso normal del repo):**
+- Desafío diario, reveal y ranking diario (quiz_v2.yml, disparado por cron-job.org + modo `auto`).
+- Anuncios en #anuncios (anunciar.yml, corre al subir `anuncios/*.json`).
+- Avisos de fechas en #eventos-paes (repo PAES-X, scrapers + bot.py).
 
-## Secrets (Settings > Secrets > Actions)
-`DISCORD_TOKEN` (obligatorio). Opcionales para /canjear: `PAYHIP_PRODUCT_SECRET`, `PRO_ROLE_ID`.
+**Prototipo, con riesgo de términos:**
+- `vivo.yml` mantiene un bot de Discord (slash commands /duelo, /ensayo, /herramientas, /estudio) con jobs de ~345 min encadenados y cron horario. Es un servicio continuo sobre runners de GitHub Actions. Los términos de GitHub restringen cargas desproporcionadas o fuera de producción/testing/deploy del repo, así que puede haber restricción de la cuenta. No es infraestructura permanente. No se debe extender ni copiar este bucle.
+- Mientras se decide el reemplazo, sigue funcionando tal cual. Si GitHub lo limita, solo se caen los slash commands; el desafío, reveal, ranking y avisos no dependen de él.
+
+## Alternativa por demanda sin costo (por evaluar)
+Los slash commands pueden responder vía "Interactions Endpoint URL" (HTTP) en vez de gateway permanente. Se ejecuta solo cuando alguien usa un comando. Opciones en planes gratis: Cloudflare Workers, Vercel o Deno Deploy. Requisitos que debe crear Matías (cuentas, sin gastar):
+1. Cuenta gratis en Cloudflare (o Vercel/Deno).
+2. Copiar la "Public Key" de la app en el Discord Developer Portal y pegarla como secret del Worker (nunca en chat ni repo).
+3. Pegar la URL del Worker en "Interactions Endpoint URL" de la app.
+Limitaciones: respuesta en 3 s (usar respuesta diferida), sin estado en memoria (/duelo y /estudio necesitarían almacenamiento KV y mensajes programados; /ensayo y /herramientas son triviales).
 
 ## Reglas
-- Nada de datos de miembros (ids, nombres, puntajes) en el repo ni en logs: viven en #ranking-datos (privado).
-- Respuestas de preguntas activas nunca en el repo.
-- /duelo solo responde en #ranking-datos y #pruebas (variable `ALLOWED_CHANNELS` en vivo.yml).
-- Cambios: edita archivos y revisa Actions. El desafío diario no depende de live.js.
+- Claves solo verificadas o publicadas, con fuente.
+- Sin datos de miembros en archivos públicos ni logs; viven en #ranking-datos.
+- Secrets nunca en chat ni repo. /canjear (canjear.js) está desactivado hasta que existan PREMIUM_WEBHOOK_URL, PAYHIP_PRODUCT_SECRET y PRO_ROLE_ID.
+- No borrar canales ni nada de #pruebas.
