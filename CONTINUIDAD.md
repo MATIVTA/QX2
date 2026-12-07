@@ -60,6 +60,18 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 ## Actualizaciones del 7 dic (noche)
 
 - Rediseño arcade de las 4 herramientas (simulador, calculadora, repaso, Arcade v4 con 13 laboratorios) subido a herramientas/ en las mismas URLs de Pages. Verificado en vivo.
-- #paginas-de-practica: el embed original es de un bot de terceros (carl.gg, "PAES X"), no se puede editar desde nuestro bot. Se auditaron sus 12 links el 7 dic (todos vivos). Se agregó un segundo embed de nuestro bot con 3 páginas oficiales o gratuitas: DEMRE (pruebas oficiales), Mineduc (material de preparación) y ensayos UOH. Revisar estos links cada cierto tiempo (cada 1 o 2 meses y antes de cada admisión).
+- #paginas-de-practica: el embed original lo hizo Matías con Discohook (publicado por la app PAES X), no se puede editar desde nuestro bot. Se auditaron sus 12 links el 7 dic (todos vivos). Se agregó un segundo embed de nuestro bot con 3 páginas oficiales o gratuitas: DEMRE (pruebas oficiales), Mineduc (material de preparación) y ensayos UOH. Revisar estos links cada cierto tiempo (cada 1 o 2 meses y antes de cada admisión).
 - anunciar.js ahora acepta el campo `canal` (id de canal) en el JSON de anuncios/ para publicar en otro canal distinto de #anuncios. Sin ese campo publica en #anuncios. Es idempotente por título dentro de cada canal.
 - Arcade v4.1 (7 dic noche): corrige la tabla periódica y la tolerancia de las respuestas de funciones, y mejora circuitos, espejos y caída libre tras revisión por pares. Mismo archivo herramientas/arcade.html.
+
+
+## Arcade v5 (7 dic, noche)
+
+- `herramientas/arcade.html` ahora es la v5: óptica interactiva (lente convergente y divergente, espejo cóncavo, convexo y plano, y refracción) con modo libre y modo desafío, puntos, niveles, sonido opcional, pantalla completa y fuentes embebidas para que se vea igual en Android, iOS y PC. Son 11 laboratorios, 231 desafíos y 14 tipos de juego. El anuncio 005 dice 11 laboratorios.
+- Verificado en vivo en escritorio y en ancho de 390 px. Pendiente de revisar en un celular real: el ícono de pantalla completa (⛶) se ve como un cuadrado vacío en el navegador de pruebas, por falta de esa fuente. Si pasa en tu celular, se cambia por un ícono SVG.
+
+## #paginas-de-practica
+
+- El mensaje original de PAES X lo armó Matías con Discohook y JSON de Gemini (lo publicó la app llamada PAES X). El segundo embed (anuncio 009) es de nuestro bot QUIZ X.
+- Las universidades USS, Autónoma, UDLA y UTEM usan la plataforma de Puntaje Nacional con otro nombre (se ve en la configuración de sus páginas). UNAB y UOH no se pudieron confirmar.
+- Los links de ese canal se revisan cada cierto tiempo (vivos, gratis y al día).
