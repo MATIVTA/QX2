@@ -98,6 +98,23 @@ COMMANDS.push(
   { name: 'herramientas', description: 'Todas las herramientas de práctica de PAES X' },
 );
 
+
+// /estudio: bloque de estudio con temporizador (pomodoro). Aviso al terminar solo a quien lo inicio.
+COMMANDS.push({ name: 'estudio', description: 'Inicia un bloque de estudio con temporizador y descanso',
+  options: [
+    { type: ApplicationCommandOptionType.Integer, name: 'minutos', description: 'Duración del bloque (5 a 90, por defecto 25)', required: false, min_value: 5, max_value: 90 },
+    { type: ApplicationCommandOptionType.Integer, name: 'descanso', description: 'Minutos de descanso (1 a 30, por defecto 5)', required: false, min_value: 1, max_value: 30 },
+  ] });
+async function handleEstudio(it) {
+  const mins = it.options.getInteger('minutos') || 25, rest = it.options.getInteger('descanso') || 5;
+  const end = Math.floor(Date.now() / 1000) + mins * 60;
+  await it.reply({ embeds: [new EmbedBuilder().setColor(COLOR.ok).setTitle('📚 Bloque de estudio en marcha')
+    .setDescription(`<@${it.user.id}> estudia ${mins} minutos. Termina <t:${end}:R> (a las <t:${end}:t>).\nCelular lejos, una materia, una meta. Después descansas ${rest} minutos.`).setFooter({ text: FOOT })], allowedMentions: { parse: [] } });
+  const ch = it.channel; const uid = it.user.id;
+  setTimeout(() => ch.send({ content: `<@${uid}> terminó tu bloque de ${mins} minutos 🎉 Descansa ${rest} minutos: agua, estirarte, nada de pantallas.`, allowedMentions: { users: [uid] } }).catch(() => {}), mins * 60000);
+  setTimeout(() => ch.send({ content: `<@${uid}> se acabó el descanso. ¿Otro bloque? Usa \`/estudio\`.`, allowedMentions: { users: [uid] } }).catch(() => {}), (mins + rest) * 60000);
+}
+
 const btnRow = (id, n, off) => new ActionRowBuilder().addComponents(
   ...LETTERS.slice(0, n).map((l) => new ButtonBuilder().setCustomId(`${id}:${l}`).setLabel(l).setStyle(ButtonStyle.Secondary).setDisabled(!!off)));
 
@@ -148,6 +165,7 @@ client.once('ready', async () => {
 client.on('interactionCreate', async (it) => {
   try {
     if (it.guildId !== GUILD_ID) return;
+    if (it.isChatInputCommand() && it.commandName === 'estudio') return void handleEstudio(it);
     if (it.isChatInputCommand() && it.commandName === 'ensayo') return void it.reply({ embeds: [herrEmbed(['ensayo'], '📝 Ensayo PAES X')], allowedMentions: { parse: [] } });
     if (it.isChatInputCommand() && it.commandName === 'herramientas') return void it.reply({ embeds: [herrEmbed(['ensayo', 'arcade', 'repaso', 'puntaje'], '🛠️ Herramientas PAES X')], allowedMentions: { parse: [] } });
     if (CANJ && it.isChatInputCommand() && it.commandName === 'canjear') return void CANJ.handleCanjear(it);
