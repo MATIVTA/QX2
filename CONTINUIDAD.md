@@ -48,3 +48,10 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 ## Actualizaciones del 7 dic
 - Arcade v2 (231 desafíos, con óptica: espejos y lentes) ya reemplazó a `herramientas/arcade.html` en la misma URL.
 - `/puntaje` ahora permite elegir carrera (77 carreras de 14 universidades) con los datos de `carreras2027.json`, tomados de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), cada fila con su página. Para Admisión 2028: bajar el PDF nuevo de acceso.mineduc.cl, actualizar porcentajes, mínimos, código y página en `carreras2027.json` (o crear `carreras2028.json` y cambiar el nombre en `live.js`) y en la lista CARRERAS de `herramientas/puntaje.html`.
+
+
+## Actualizaciones del 7 dic (tarde)
+
+- Arcade v3 en herramientas/arcade.html: 231 desafíos, 14 modos y 3 modos especiales (Contrarreloj, Supervivencia, Racha súbita). Se corrigió el texto de la pregunta de óptica con el objeto en el foco del espejo cóncavo ("La imagen se forma en el infinito"). El anuncio 005 menciona los 3 modos.
+- Migración de progreso: el progreso de las herramientas vive en el localStorage del navegador y es por origen. Lo que se guardó en los links viejos (files.instinct.com) no aparece en mativta.github.io. Los links viejos siguen activos y no se retiran. Qué se reinicia al pasar a Pages: marcas del Arcade y perfil de Puntaje (puntajes y meta). Repaso espaciado se puede migrar: en la URL vieja usa "Copiar mi progreso" y en la de Pages pega el texto y usa "Cargar progreso" (conserva fechas, intervalos y racha; probado con exportar, borrar e importar en Pages). Nota: las páginas viejas corren en un iframe aislado que puede no guardar datos entre sesiones, así que puede que no haya nada que migrar.
+- Pasada funcional en Pages (7 dic): calculadora (ingresar puntajes y ver ranking de 77 carreras), simulador (mini ensayo de 10 preguntas hasta resultados y diagnóstico por eje) y repaso (sesión de tarjetas, calificar, exportar e importar) funcionan.
