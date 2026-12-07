@@ -94,3 +94,5 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - Criterio de la lista: entran páginas gratis y de pago que valen la pena, con nota clara (Gratis, Freemium o De pago).
 
 - **Arcade v6.1**: se suma el Lab de óptica, un sandbox horizontal con fuentes de luz, lentes, espejos y bloque de vidrio que se arrastran con el dedo. Las escenas guiadas de v6 siguen. Verificado en la URL pública (archivo idéntico al subido).
+
+- **Arcade v6.2**: circuitos rehechos (serie, paralelo y mixto, con amperímetro y voltímetro), caída libre, MRU y MRUA con gráficos, y funciones con arrastre directo. Se suma al Lab de óptica de v6.1. Verificado en la URL pública (archivo idéntico al subido).
