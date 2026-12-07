@@ -83,6 +83,21 @@ const COMMANDS = [
 const CANJ = (process.env.PAYHIP_PRODUCT_SECRET && process.env.PRO_ROLE_ID) ? require('./canjear') : null;
 if (CANJ) COMMANDS.push(CANJ.canjearCommand);
 
+
+// Herramientas web de PAES X (links publicos, solo ver)
+const HERR = {
+  ensayo: ['📝 Simulador de ensayos', 'Ensayo con diagnóstico: responde, mide tu nivel y ve qué reforzar.', 'https://files.instinct.com/dh56dh8fuygj-ensayo-paes-x-simulador-con-diagnostico'],
+  arcade: ['🎮 Arcade PAES X', 'Juegos rápidos para practicar en pausas cortas.', 'https://files.instinct.com/9pv3ns2vfv6d-paes-x-arcade-prueba-jugable'],
+  repaso: ['🧠 Repaso espaciado', 'Repasa justo cuando estás por olvidar. Menos horas, más retención.', 'https://files.instinct.com/53llbll840eu-repaso-espaciado-paes-x'],
+  puntaje: ['🧮 Calculadora de puntaje ponderado', 'Calcula tu puntaje ponderado por carrera con tus resultados.', 'https://files.instinct.com/3nmex05vsujn-calculadora-de-puntaje-ponderado-paes'],
+};
+const herrEmbed = (keys, title) => new EmbedBuilder().setColor(COLOR.duelo).setTitle(title)
+  .setDescription(keys.map((k) => `**${HERR[k][0]}**\n${HERR[k][1]}\n[Abrir](${HERR[k][2]})`).join('\n\n')).setFooter({ text: FOOT });
+COMMANDS.push(
+  { name: 'ensayo', description: 'Abre el simulador de ensayos PAES X' },
+  { name: 'herramientas', description: 'Todas las herramientas de práctica de PAES X' },
+);
+
 const btnRow = (id, n, off) => new ActionRowBuilder().addComponents(
   ...LETTERS.slice(0, n).map((l) => new ButtonBuilder().setCustomId(`${id}:${l}`).setLabel(l).setStyle(ButtonStyle.Secondary).setDisabled(!!off)));
 
@@ -133,6 +148,8 @@ client.once('ready', async () => {
 client.on('interactionCreate', async (it) => {
   try {
     if (it.guildId !== GUILD_ID) return;
+    if (it.isChatInputCommand() && it.commandName === 'ensayo') return void it.reply({ embeds: [herrEmbed(['ensayo'], '📝 Ensayo PAES X')], allowedMentions: { parse: [] } });
+    if (it.isChatInputCommand() && it.commandName === 'herramientas') return void it.reply({ embeds: [herrEmbed(['ensayo', 'arcade', 'repaso', 'puntaje'], '🛠️ Herramientas PAES X')], allowedMentions: { parse: [] } });
     if (CANJ && it.isChatInputCommand() && it.commandName === 'canjear') return void CANJ.handleCanjear(it);
     const inTest = ALLOWED.includes(it.channelId);
     if (it.isChatInputCommand() && it.commandName === 'duelo') {
