@@ -1,0 +1,29 @@
+name: limpiar-pngs-duplicados
+on:
+  push:
+    paths:
+      - '.github/workflows/limpiar-pngs.yml'
+permissions:
+  contents: write
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quitar PNG duplicados de challenges
+        run: |
+          cd challenges
+          : > /tmp/quitar.txt
+          # por contenido idéntico, se conserva el más reciente (timestamp en el nombre)
+          for f in $(ls *.png | sed -E 's/^(.*)-([0-9]+)\.png$/\2 \1-\2.png/' | sort -rn | cut -d' ' -f2); do
+            h=$(sha256sum "$f" | cut -d' ' -f1)
+            if grep -q "^$h$" /tmp/vistos.txt 2>/dev/null; then echo "$f" >> /tmp/quitar.txt; else echo "$h" >> /tmp/vistos.txt; fi
+          done
+          echo "Se quitan $(wc -l < /tmp/quitar.txt) duplicados:"; cat /tmp/quitar.txt
+          xargs -r git rm -q < /tmp/quitar.txt
+          cd ..
+          git rm -q .github/workflows/limpiar-pngs.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Limpieza: quitar PNG duplicados de challenges/" || true
+          git push
