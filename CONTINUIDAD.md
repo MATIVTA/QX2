@@ -84,3 +84,11 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - Se quitó el `ping.yml` duplicado que estaba anidado en `.github/workflows/.github/workflows/`.
 - `challenges/` se deja como está: contiene imágenes de pruebas de julio con varios duplicados, pero `apps-script.gs` escribe en esa carpeta y mensajes antiguos de Discord podrían usar esas URLs.
 - Hay dos bots distintos en el servidor con nombre parecido: QUIZ X (nuestro, publica desafíos y anuncios) y PAES X (app de carl.gg con la que Matías hizo el embed de #paginas-de-practica).
+
+
+## Actualización 7 dic 2026 (tarde)
+
+- **Arcade v6** (`herramientas/arcade.html`): la óptica pasó a manipulación directa tipo Pocket Optics. Se arrastra con el dedo (Pointer Events, `touch-action: none`) el objeto, los focos F y la lente o el espejo; hay varios tipos de haz (principales, paralelo, fuente puntual, rayo libre) y la lectura (do, di, m, tipo de imagen) se actualiza en vivo. Verificado en la URL pública: el archivo servido es idéntico al subido y los arrastres reales cambian do y f.
+- **`challenges/`**: se quitaron 26 PNG duplicados (mismo contenido, se conservó el más reciente). `apps-script.gs` sigue escribiendo ahí; los mensajes viejos de Discord ya se enviaron y no dependen de esas imágenes.
+- **#paginas-de-practica**: queda un solo embed, publicado por el bot con `paginas.js` y `.github/workflows/paginas.yml`. Cada JSON nuevo en `paginas-envio/` se publica una vez en el canal indicado por su campo `canal`. Para cambiar la lista: editar el JSON del embed, subir uno nuevo y borrar a mano el mensaje anterior.
+- Criterio de la lista: entran páginas gratis y de pago que valen la pena, con nota clara (Gratis, Freemium o De pago).
