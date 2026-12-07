@@ -98,3 +98,5 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - **Arcade v6.2**: circuitos rehechos (serie, paralelo y mixto, con amperímetro y voltímetro), caída libre, MRU y MRUA con gráficos, y funciones con arrastre directo. Se suma al Lab de óptica de v6.1. Verificado en la URL pública (archivo idéntico al subido).
 
 - **Arcade v6.3**: óptica con íconos SVG, deshacer y rehacer, objetos con imagen e información en el Lab, un solo botón de volver al menú, lecturas y sliders reordenados, cinemática arrastrable siempre con animaciones de 2,5 a 4 s, y circuitos en desafío con lecturas ocultas. Verificado en la URL pública (archivo idéntico al subido).
+
+- **Arcade v6.4**: lab de circuitos nuevo para armar circuitos propios, arreglo de los rayos en espejos, caída libre más rápida y cursor para leer valores en los gráficos. Verificado en la URL pública (archivo idéntico al subido).
