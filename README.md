@@ -1,6 +1,6 @@
 # QX2: desafío diario de PAES X
 
-Este repositorio publica cada día un desafío en el canal #desafios del servidor de Discord PAES X y, doce horas después, revela la respuesta. Todo lo hace un bot que corre en GitHub Actions. No hay servidor propio.
+Este repositorio publica cada día un desafío en el canal #desafios del servidor de Discord PAES X y, doce horas después, revela la respuesta. El desafío, la revelación, el ranking y los anuncios los hace un bot que corre en GitHub Actions con trabajos cortos programados. No hay servidor propio. Los comandos con barra (`/duelo`, `/ensayo`, `/herramientas`, `/puntaje`, `/estudio`) son un prototipo aparte (ver `vivo.yml` abajo).
 
 Repositorio público: aquí nunca van tokens ni datos de miembros (ids, usuarios, puntajes). Los datos del ranking viven en el canal privado #ranking-datos.
 
@@ -70,3 +70,25 @@ GitHub, pestaña **Actions**, workflow **Quiz diario (v2)**, botón **Run workfl
 6. Si GitHub desactiva los workflows por inactividad del repositorio (aparece un aviso en Actions), pulsa el botón para activarlos de nuevo.
 
 El tablero de ensayos, el scraper de DEMRE y los avisos viven en el repositorio PAES-X, con sus propios workflows.
+
+## Qué hay en este repositorio
+
+| Ruta | Para qué sirve |
+| --- | --- |
+| `index.js`, `quiz_v2.yml` | Desafío diario, revelación y ranking (modo `auto`). |
+| `queue.csv`, `bank_queue_*.csv` | Cola manual y banco de preguntas con fuente y link. |
+| `state.json` | Estado del desafío pendiente. No se edita a mano. |
+| `challenges/` | Imágenes de desafíos ya publicados (incluye pruebas antiguas). Se pueden limpiar los duplicados. |
+| `anunciar.js`, `anuncios/*.json`, `anunciar.yml` | Anuncios y embeds en Discord. Al subir un JSON a `anuncios/` el workflow lo publica una sola vez (si el JSON trae `canal`, va a ese canal, si no, a #anuncios). |
+| `herramientas/` | Las 4 herramientas web (simulador, calculadora de puntaje, repaso espaciado y Arcade), servidas por GitHub Pages: https://mativta.github.io/QX2/herramientas/ |
+| `carreras2027.json` | Datos de la calculadora de puntaje (Oferta Definitiva Admisión 2027). |
+| `live.js`, `vivo.yml` | Prototipo de bot con comandos con barra. Corre como servicio continuo sobre Actions, así que tiene riesgo con los términos de GitHub. No ampliar. Detalle en `CONTINUIDAD.md`. |
+| `biblioteca.js`, `fixmsgs.js`, `canjear.js`, `apps-script.gs` | Utilidades manuales (embeds de biblioteca, correcciones de mensajes del bot, canje de Pro, Google Apps Script). `canjear.js` está desactivado hasta tener sus secretos. |
+| `ping.yml` | Prueba de workflows, no hace nada. |
+| `CONTINUIDAD.md` | Qué es estable, qué es prototipo, cómo seguir sin ayuda de nadie. Léelo primero. |
+
+## Mapa de repositorios (cuenta MATIVTA)
+
+- **QX2** (este): desafío diario, anuncios, herramientas web (Pages).
+- **PAES-X**: avisos de fechas en #eventos-paes y tablero de ensayos.
+- Otros repos (`QUIZ-X`, `ssss`, `VMATIV`) no se usan.
