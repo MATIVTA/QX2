@@ -103,3 +103,4 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - **Arcade v7.0**: cinemática con tiro parabólico y vertical, genética con cuadros de Punnett interactivos y circuitos con pestañas Guiado y Lab libre. Verificado en la URL pública (md5 5790d5723615921b72bf39d6619efb88, idéntico al archivo subido).
 - **Arcade v8.0**: laboratorio de química orgánica. Verificado en la URL pública (md5 6dd8dcd617daf74f564effced5f23d4c, idéntico al archivo subido).
 - **Arcade v8.2**: labs de disoluciones (molaridad, %m/m, dilución) y de pH ácido-base (escala, [H⁺], neutralización). Ahora son 14 laboratorios. Verificado en la URL pública (md5 5d5f7cd3d22cae0ff0b1edd38651a349, idéntico al archivo subido).
+- **Arcade v8.3**: suma el lab de estequiometría (reactivo limitante, producto y rendimiento) a los de v8.2. Ahora son 15 laboratorios. Verificado en la URL pública (md5 dc4a332a28a2a9baf5580c72a3235333, idéntico al archivo subido).
