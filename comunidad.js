@@ -121,7 +121,17 @@ async function publicar(a) {
   const body = { allowed_mentions: { parse: [] } };
   if (a.embed) body.embeds = [{ title: a.embed.title, description: a.embed.description, color: a.embed.color || 8141549, footer: { text: FOOT } }];
   if (a.poll) body.poll = a.poll;
-  const r = await rest(`/channels/${a.canal}/messages`, 'POST', body);
+  let r;
+  if (a.imagenes && a.imagenes.length && a.embed) {
+    const url = a.embed.url || 'https://mativta.github.io/QX2/herramientas/arcade.html';
+    body.embeds[0].url = url; body.embeds[0].image = { url: 'attachment://' + a.imagenes[0] };
+    for (let i = 1; i < a.imagenes.length; i++) body.embeds.push({ url, image: { url: 'attachment://' + a.imagenes[i] } });
+    body.attachments = a.imagenes.map((n, i) => ({ id: i, filename: n }));
+    const fd = new FormData(); fd.append('payload_json', JSON.stringify(body));
+    a.imagenes.forEach((n, i) => fd.append('files[' + i + ']', new Blob([Buffer.from(fs.readFileSync(path.join(__dirname, 'comunidad-envio', 'img', n + '.b64'), 'utf8'), 'base64')], { type: 'image/jpeg' }), n));
+    const resp = await fetch(API + `/channels/${a.canal}/messages`, { method: 'POST', headers: { Authorization: H.Authorization }, body: fd });
+    r = { status: resp.status, data: await resp.json().catch(() => null) };
+  } else r = await rest(`/channels/${a.canal}/messages`, 'POST', body);
   console.log('publicar', r.status, r.data && r.data.id ? 'id=' + r.data.id : JSON.stringify(r.data).slice(0, 200));
   if (r.status === 200 && a.reaccion) { await sleep(500); const e = await rest(`/channels/${a.canal}/messages/${r.data.id}/reactions/${encodeURIComponent(a.reaccion)}/@me`, 'PUT'); console.log('reaccion', e.status); }
 }
