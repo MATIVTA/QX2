@@ -31,7 +31,7 @@ async function roles(aplicar) {
   const por = (re) => rr.data.find((r) => re.test(limpio(r.name)));
   const R = { E: por(/^egresado paes/), c4: por(/^4to medio/), c3: por(/^3ro medio/), c2: por(/^2do medio/), c1: por(/^1ro medio/) };
   for (const k of Object.keys(R)) if (!R[k]) throw new Error('falta rol ' + k);
-  const yo = await rest(`/guilds/${GUILD}/members/@me`);
+  const u = await rest('/users/@me'); const yo = await rest(`/guilds/${GUILD}/members/${u.data.id}`);
   const mis = rr.data.filter((r) => yo.data.roles.includes(r.id));
   const miPos = Math.max(...mis.map((r) => r.position));
   const perms = mis.reduce((a, r) => a | BigInt(r.permissions), 0n);
