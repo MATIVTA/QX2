@@ -119,6 +119,11 @@ async function stats(dias) {
 async function publicar(a) {
   const FOOT = 'PAES X \u2022 Tu esfuerzo de hoy es tu cupo de ma\u00f1ana.';
   const body = { allowed_mentions: { parse: [] } };
+  if (a.mencion) {
+    const rr = await rest(`/guilds/${GUILD}/roles`); const m = rr.data && Array.isArray(rr.data) ? rr.data.find((x) => x.name === 'Miembro') : null;
+    if (m) { body.content = `<@&${m.id}>`; body.allowed_mentions = { roles: [m.id] }; }
+    console.log('mencion_rol_miembro', m ? 'ok' : 'no encontrado');
+  }
   if (a.embed) body.embeds = [{ title: a.embed.title, description: a.embed.description, color: a.embed.color || 8141549, footer: { text: FOOT } }];
   if (a.poll) body.poll = a.poll;
   let r;
