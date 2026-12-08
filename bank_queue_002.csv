@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-historia-2024-invierno-q13,historia,2024,invierno,13,4,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-22-paes-invierno-oficial-historia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-22-paes-invierno-historia-p2024,"[[10,63.2,424.3],[11,52,92.3]]"
 pdv-ciencias-fisica-jeg-f01-dmvc-q20,ciencias-fisica,2024,jeg-f01-dmvc,20,4,C,PDV,https://drive.google.com/uc?export=download&id=1FW8j_wsOeNNu9dCCxY3U3SwJJwVZOh6N,https://pdv.cl,"[[13,63.0,747.0]]"
 m2-2024-invierno-q14,m2,2024,invierno,14,4,A,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-19-paes-invierno-oficial-matematica2-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-19-paes-invierno-competencia-matematica2-p2024,"[[12,66.1,281.4],[13,52,82]]"
 psulibros-ensayo1-m1-q21,m1,2023,ensayo-nacional-1,21,4,D,PSU Libros,https://drive.google.com/uc?export=download&id=1CkdBz-4T0jqNgQjb2EAHmy7eko37bVxm,https://www.psulibros.cl,"[[14,408.3,734.0],[15,20,50]]"
@@ -181,3 +180,4 @@ ciencias-biologia-2024-invierno-q26,ciencias-biologia,2024,invierno,26,5,C,DEMRE
 pdv-ciencias-fisica-jeg-f01-dmvc-q39,ciencias-fisica,2024,jeg-f01-dmvc,39,4,B,PDV,https://drive.google.com/uc?export=download&id=1FW8j_wsOeNNu9dCCxY3U3SwJJwVZOh6N,https://pdv.cl,"[[23,63.0,291.9]]"
 historia-2024-invierno-q25,historia,2024,invierno,25,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-22-paes-invierno-oficial-historia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-22-paes-invierno-historia-p2024,"[[18,63.2,606.7],[19,52,82]]"
 psulibros-ensayo1-m1-q40,m1,2023,ensayo-nacional-1,40,4,A,PSU Libros,https://drive.google.com/uc?export=download&id=1CkdBz-4T0jqNgQjb2EAHmy7eko37bVxm,https://www.psulibros.cl,"[[21,578.7,734.0],[22,20,110.9]]"
+m2-2024-invierno-q28,m2,2024,invierno,28,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-19-paes-invierno-oficial-matematica2-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-19-paes-invierno-competencia-matematica2-p2024,"[[21,315.1,514.2],[22,52,82]]"
