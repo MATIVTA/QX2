@@ -116,3 +116,7 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - **Arcade v8.16**: acumulativa sobre v8.13 (se saltó v8.14 y v8.15); suma unos 230 ejercicios nuevos originales con figuras propias (Biología, Matemática M1 y M2, Física y Química), parser numérico que acepta $, % y puntos o comas, y correcciones tras revisión independiente. Total: 417 desafíos y 23 laboratorios. Verificado en la URL pública (md5 4c2c56b16df9865bd262bc685bc702ad, idéntico al archivo subido).
 - **Arcade v8.23**: acumulativa sobre v8.16; llega a 582 desafíos y 23 laboratorios, con todas las preguntas nuevas revisadas de forma independiente. Verificado en la URL pública (md5 c2fb54a13e985cca8f5a18a512a89b7d, idéntico al archivo subido).
 - **Arcade v8.23 (aviso y contador)**: se agregó aviso © PAES X (comentario, meta y marca de agua), meta noindex y el contador de visitas sin cookies GoatCounter (https://paesx-arcade.goatcounter.com, privado). Para medir un enlace se le agrega `?ref=nombre`. Verificado en la URL pública (md5 3c4a59e04cb4060dcbb39e1ac318559a, idéntico al subido).
+
+
+## Arcade
+- 2026-12-08: el Arcade público se reemplazó por una página "Próximamente". La versión protegida vive fuera de GitHub.
