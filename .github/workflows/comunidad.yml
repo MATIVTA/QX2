@@ -1,0 +1,25 @@
+name: Comunidad (roles y estadisticas)
+on:
+  push:
+    paths:
+      - 'comunidad-envio/*.json'
+concurrency:
+  group: comunidad
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Correr
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+        run: node comunidad.js
