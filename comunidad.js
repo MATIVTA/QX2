@@ -140,6 +140,17 @@ async function publicar(a) {
   console.log('publicar', r.status, r.data && r.data.id ? 'id=' + r.data.id : JSON.stringify(r.data).slice(0, 200));
   if (r.status === 200 && a.reaccion) { await sleep(500); const e = await rest(`/channels/${a.canal}/messages/${r.data.id}/reactions/${encodeURIComponent(a.reaccion)}/@me`, 'PUT'); console.log('reaccion', e.status); }
 }
+async function editar(a) {
+  const ms = await rest(`/channels/${a.canal}/messages?limit=100`);
+  const m = (ms.data || []).find((x) => x.author && x.author.bot && (x.embeds || []).some((e) => e.title === a.titulo));
+  if (!m) { console.log('editar: mensaje no encontrado'); return; }
+  const e = m.embeds[0];
+  const emb = { title: e.title, description: a.descripcion, color: e.color, footer: e.footer ? { text: e.footer.text } : undefined };
+  const body = { embeds: [emb], allowed_mentions: { parse: [] } };
+  if (a.quitar_botones) body.components = [];
+  const r = await rest(`/channels/${a.canal}/messages/${m.id}`, 'PATCH', body);
+  console.log('editar', r.status, 'id=' + m.id);
+}
 (async () => {
   const nuevos = execSync('git diff --name-only --diff-filter=A HEAD~1 HEAD', { encoding: 'utf8' }).split('\n').filter((f) => /^comunidad-envio\/.*\.json$/.test(f));
   for (const f of nuevos) {
@@ -149,6 +160,8 @@ async function publicar(a) {
     else if (a.tarea === 'roles_aplicar') await roles(true);
     else if (a.tarea === 'stats') await stats(a.dias || 60);
     else if (a.tarea === 'publicar') await publicar(a);
+    else if (a.tarea === 'editar') await editar(a);
     else console.log('tarea desconocida');
   }
 })().catch((e) => { console.log('error:', e.message); process.exit(1); });
+
