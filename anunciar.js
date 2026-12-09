@@ -24,5 +24,7 @@ async function mencion() {
     if (a.fields) emb.fields = a.fields;
     const r = await fetch(`${API}/channels/${chId}/messages`, { method: 'POST', headers: H, body: JSON.stringify({ ...(mid ? { content: `<@&${mid}>` } : {}), embeds: [emb], allowed_mentions: mid ? { roles: [mid] } : { parse: [] }, ...(a.button ? { components: [{ type: 1, components: [{ type: 2, style: 5, label: a.button.label, url: a.button.url }] }] } : {}) }) });
     console.log(f, 'POST', r.status);
+    if (r.ok) { const pm = await r.json().catch(() => null); if (pm && pm.id) { const e = await fetch(`${API}/channels/${chId}/messages/${pm.id}/reactions/${encodeURIComponent(a.reaccion || '\u{1F44D}')}/@me`, { method: 'PUT', headers: H }); console.log(f, 'reaccion', e.status); } }
   }
 })();
+
