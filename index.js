@@ -404,16 +404,16 @@ function fuenteLineaDesafio(row) {
   row = { ...row, pagina_url: fixPsuUrl(row.pagina_url) };
   if (row.fuente_nombre === 'DEMRE') {
     const examen = row.examen === 'invierno' ? 'PAES de Invierno' : 'PAES Regular';
-    return `Fuente: DEMRE, Universidad de Chile — ${examen} ${row.proceso}, pregunta N°${row.numero} (selección oficial publicada): ${row.pagina_url}`;
+    return `Fuente: DEMRE, Universidad de Chile — ${examen} ${row.proceso}, pregunta N°${row.numero} (selección oficial publicada): <${row.pagina_url}>`;
   }
-  return `Fuente: ${row.fuente_nombre} — ${row.examen}, pregunta N°${row.numero}: ${row.pagina_url}`;
+  return `Fuente: ${row.fuente_nombre} — ${row.examen}, pregunta N°${row.numero}: <${row.pagina_url}>`;
 }
 function fuenteLineaPauta(row) {
   row = { ...row, pagina_url: fixPsuUrl(row.pagina_url) };
   if (row.fuente_nombre === 'DEMRE') {
-    return `Pauta: clavijero oficial DEMRE, Universidad de Chile — ${row.pagina_url}`;
+    return `Pauta: clavijero oficial DEMRE, Universidad de Chile — <${row.pagina_url}>`;
   }
-  return `Pauta: solucionario oficial de ${row.fuente_nombre} — ${row.pagina_url}`;
+  return `Pauta: solucionario oficial de ${row.fuente_nombre} — <${row.pagina_url}>`;
 }
 
 async function postNextChallenge(client) {
@@ -448,7 +448,7 @@ async function postNextChallenge(client) {
       fs.unlinkSync(outPath);
     } catch (err) {
       console.error(`Fallo el recorte de ${row.id}; se publica en modo enlace:`, err.message);
-      captionLines.push(`⚠️ No se pudo adjuntar la imagen hoy. La pregunta N°${row.numero} está en el documento original: ${row.doc_url}`);
+      captionLines.push(`⚠️ No se pudo adjuntar la imagen hoy. La pregunta N°${row.numero} está en el documento original: <${row.doc_url}>`);
     }
   } else {
     const next = manualQueue[0];
@@ -714,3 +714,4 @@ client.once('ready', async () => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+
