@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-ciencias-tp-2024-invierno-q78,ciencias-tp,2024,invierno,78,5,B,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-tp-p2024,"[[53,248.4,457.6]]"
 pdv-m2-jeg-ma2-03-dmvc-q07,m2,2024,jeg-ma2-03-dmvc,7,4,D,PDV,https://drive.google.com/uc?export=download&id=1laV8GEcxVXJ0FpiNW1Joop9DBrLXrbwc,https://pdv.cl,"[[5,196.7,342.7]]"
 ciencias-fisica-2024-invierno-q78,ciencias-fisica,2024,invierno,78,5,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-fisica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-fisica-p2024,"[[53,63.3,306.6],[54,52,82]]"
 pdv-ciencias-quimica-jeg-q02-dmvc-q37,ciencias-quimica,2024,jeg-q02-dmvc,37,4,A,PDV,https://drive.google.com/uc?export=download&id=1wC3ai4HTja103RzITZs42DjlEub1Ss-v,https://pdv.cl,"[[25,400.1,568.3]]"
@@ -180,3 +179,4 @@ pdv-ciencias-biologia-jeg-b02-dmvc-q56,ciencias-biologia,2024,jeg-b02-dmvc,56,4,
 ciencias-quimica-2024-regular-q10,ciencias-quimica,2024,regular,10,5,E,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-quimica-p2024,"[[7,63.3,232.6]]"
 pdv-m2-jeg-ma2-03-dmvc-q26,m2,2024,jeg-ma2-03-dmvc,26,4,A,PDV,https://drive.google.com/uc?export=download&id=1laV8GEcxVXJ0FpiNW1Joop9DBrLXrbwc,https://pdv.cl,"[[12,239.9,747.0]]"
 ciencias-tp-2024-regular-q12,ciencias-tp,2024,regular,12,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-tp-p2024,"[[10,63.3,496.9]]"
+pdv-ciencias-quimica-jeg-q02-dmvc-q56,ciencias-quimica,2024,jeg-q02-dmvc,56,5,C,PDV,https://drive.google.com/uc?export=download&id=1wC3ai4HTja103RzITZs42DjlEub1Ss-v,https://pdv.cl,"[[35,397.0,747.0]]"

@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-ciencias-tp-2025-regular-q47,ciencias-tp,2025,regular,47,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-tp-p2025,"[[22,61.5,267.1],[23,52,82]]"
 pdv-m1-jeg-ma1-06-dmvc-q36,m1,2024,jeg-ma1-06-dmvc,36,4,B,PDV,https://drive.google.com/uc?export=download&id=1UjBUd9pi28h4J-3-eZWwzQrNa-I7mMBF,https://pdv.cl,"[[17,222.7,390.8]]"
 ciencias-fisica-2025-regular-q48,ciencias-fisica,2025,regular,48,5,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[22,289.8,527.9]]"
 pdv-ciencias-biologia-jeg-b06-dmvc-q26,ciencias-biologia,2024,jeg-b06-dmvc,26,4,C,PDV,https://drive.google.com/uc?export=download&id=16GLTeWszVjgGqYfERTYo1K84lx68ie-u,https://pdv.cl,"[[13,342.5,747.0]]"
@@ -180,3 +179,4 @@ pdv-ciencias-quimica-jeg-q06-dmvc-q49,ciencias-quimica,2024,jeg-q06-dmvc,49,4,A,
 ciencias-tp-2025-regular-q62,ciencias-tp,2025,regular,62,5,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-tp-p2025,"[[31,61.5,313.6],[32,52,82]]"
 pdv-ciencias-fisica-jeg-f06-dmvc-q49,ciencias-fisica,2024,jeg-f06-dmvc,49,4,A,PDV,https://drive.google.com/uc?export=download&id=1Mw-UFaxUQQzvJU5mcK47vWvY5w7LHDwq,https://pdv.cl,"[[25,516.4,747.0]]"
 ciencias-fisica-2025-regular-q63,ciencias-fisica,2025,regular,63,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[29,61.5,254.5],[30,52,82]]"
+pdv-m1-jeg-ma1-06-dmvc-q60,m1,2024,jeg-ma1-06-dmvc,60,4,D,PDV,https://drive.google.com/uc?export=download&id=1UjBUd9pi28h4J-3-eZWwzQrNa-I7mMBF,https://pdv.cl,"[[30,63.0,254.4]]"

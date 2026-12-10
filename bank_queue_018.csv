@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-m2-2026-invierno-q25,m2,2026,invierno,25,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-16-paes-invierno-oficial-matematica2-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-16-paes-invierno-competencia-matematica2-p2026,"[[19,61.9,661.0],[20,52,82]]"
 pdv-ciencias-fisica-jeg-f05-dmvc-q09,ciencias-fisica,2024,jeg-f05-dmvc,9,4,A,PDV,https://drive.google.com/uc?export=download&id=1KUTju8TIiSahHWKKfNW_APOUQ1M8PxEi,https://pdv.cl,"[[6,63.0,368.0]]"
 ciencias-quimica-2025-invierno-q58,ciencias-quimica,2025,invierno,58,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-quimica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-quimica-p2025,"[[40,61.5,247.6]]"
 pdv-m1-jeg-ma1-05-dmvc-q05,m1,2024,jeg-ma1-05-dmvc,5,4,D,PDV,https://drive.google.com/uc?export=download&id=1uSYRbrIBbbLqC2w1lMyx2Goh6jQiqivH,https://pdv.cl,"[[5,63.0,515.6]]"
@@ -180,3 +179,4 @@ pdv-m1-jeg-ma1-05-dmvc-q28,m1,2024,jeg-ma1-05-dmvc,28,4,B,PDV,https://drive.goog
 historia-2025-regular-q60,historia,2025,regular,60,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-04-paes-regular-historia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-04-paes-regular-historia-p2025,"[[33,63.2,509.8]]"
 pdv-ciencias-biologia-jeg-b05-dmvc-q33,ciencias-biologia,2024,jeg-b05-dmvc,33,4,D,PDV,https://drive.google.com/uc?export=download&id=1-_VGQSlrdPgV51Zm0jb6FWX2u0dHJq5t,https://pdv.cl,"[[20,269.7,389.1]]"
 m2-2026-invierno-q40,m2,2026,invierno,40,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-16-paes-invierno-oficial-matematica2-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-16-paes-invierno-competencia-matematica2-p2026,"[[32,61.9,565.0],[33,52,82]]"
+pdv-ciencias-quimica-jeg-q05-dmvc-q33,ciencias-quimica,2024,jeg-q05-dmvc,33,4,D,PDV,https://drive.google.com/uc?export=download&id=1xEJfG5Hc3kZwrPoYjoengDv_9j3VMqu3,https://pdv.cl,"[[20,269.4,387.6]]"

@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-ciencias-fisica-jeg-f06-dmvc-q01,ciencias-fisica,2024,jeg-f06-dmvc,1,4,C,PDV,https://drive.google.com/uc?export=download&id=1Mw-UFaxUQQzvJU5mcK47vWvY5w7LHDwq,https://pdv.cl,"[[2,196.7,401.4]]"
 ciencias-tp-2025-regular-q27,ciencias-tp,2025,regular,27,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-tp-p2025,"[[15,61.5,299.8]]"
 pdv-m1-jeg-ma1-06-dmvc-q12,m1,2024,jeg-ma1-06-dmvc,12,4,B,PDV,https://drive.google.com/uc?export=download&id=1UjBUd9pi28h4J-3-eZWwzQrNa-I7mMBF,https://pdv.cl,"[[9,63.0,206.8]]"
 ciencias-fisica-2025-regular-q30,ciencias-fisica,2025,regular,30,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[13,63.3,472.4],[14,52,82]]"
@@ -180,3 +179,4 @@ m2-2026-regular-q37,m2,2026,regular,37,4,A,DEMRE,https://demre.cl/publicaciones/
 pdv-ciencias-quimica-jeg-q06-dmvc-q25,ciencias-quimica,2024,jeg-q06-dmvc,25,5,B,PDV,https://drive.google.com/uc?export=download&id=1kD0u-6-QZWo0nAXwK5ehLjWyFaY9N5pB,https://pdv.cl,"[[13,62.7,340.3]]"
 ciencias-quimica-2025-regular-q47,ciencias-quimica,2025,regular,47,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-quimica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-quimica-p2025,"[[20,63.3,474.0],[21,52,82]]"
 pdv-ciencias-fisica-jeg-f06-dmvc-q25,ciencias-fisica,2024,jeg-f06-dmvc,25,5,B,PDV,https://drive.google.com/uc?export=download&id=1Mw-UFaxUQQzvJU5mcK47vWvY5w7LHDwq,https://pdv.cl,"[[13,63.0,340.5]]"
+ciencias-tp-2025-regular-q47,ciencias-tp,2025,regular,47,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-tp-p2025,"[[22,61.5,267.1],[23,52,82]]"

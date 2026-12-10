@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-m2-jeg-ma2-02-dmvc-q04,m2,2024,jeg-ma2-02-dmvc,4,5,E,PDV,https://drive.google.com/uc?export=download&id=1U62WMEGq1IaPoxjL53N3kE5PjFNkec9P,https://pdv.cl,"[[4,78.7,336.4]]"
 ciencias-quimica-2024-invierno-q37,ciencias-quimica,2024,invierno,37,4,A,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-quimica-p2024,"[[26,63.3,319.1]]"
 pdv-ciencias-quimica-jeg-q01-dmvc-q59,ciencias-quimica,2024,jeg-q01-dmvc,59,4,B,PDV,https://drive.google.com/uc?export=download&id=1obQh3gm0nTjFBRa2dZMwdZncf4E1Ou1E,https://pdv.cl,"[[30,293.6,461.8]]"
 ciencias-tp-2024-invierno-q38,ciencias-tp,2024,invierno,38,4,B,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-tp-p2024,"[[26,63.2,487.8],[27,52,82]]"
@@ -180,3 +179,4 @@ historia-2024-invierno-q54,historia,2024,invierno,54,4,A,DEMRE,https://historico
 pdv-m2-jeg-ma2-02-dmvc-q23,m2,2024,jeg-ma2-02-dmvc,23,4,B,PDV,https://drive.google.com/uc?export=download&id=1U62WMEGq1IaPoxjL53N3kE5PjFNkec9P,https://pdv.cl,"[[10,573.4,747.0]]"
 m2-2024-invierno-q54,m2,2024,invierno,54,5,B,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-19-paes-invierno-oficial-matematica2-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-19-paes-invierno-competencia-matematica2-p2024,"[[45,66.0,400.8],[46,52,82]]"
 pdv-ciencias-quimica-jeg-q01-dmvc-q78,ciencias-quimica,2024,jeg-q01-dmvc,78,4,D,PDV,https://drive.google.com/uc?export=download&id=1obQh3gm0nTjFBRa2dZMwdZncf4E1Ou1E,https://pdv.cl,"[[38,252.3,747.0],[39,45,73.0]]"
+ciencias-quimica-2024-invierno-q50,ciencias-quimica,2024,invierno,50,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-quimica-p2024,"[[34,304.8,605.0],[35,52,82]]"
