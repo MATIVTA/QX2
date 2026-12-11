@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-ciencias-fisica-jeg-f01-dmvc-q78,ciencias-fisica,2024,jeg-f01-dmvc,78,4,A,PDV,https://drive.google.com/uc?export=download&id=1FW8j_wsOeNNu9dCCxY3U3SwJJwVZOh6N,https://pdv.cl,"[[41,63.0,340.5]]"
 ciencias-tp-2024-invierno-q51,ciencias-tp,2024,invierno,51,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-tp-p2024,"[[35,63.8,325.8]]"
 pdv-m1-jeg-ma1-01-dmvc-q14,m1,2024,jeg-ma1-01-dmvc,14,4,B,PDV,https://drive.google.com/uc?export=download&id=1ihSvU9ZZn9au1Uny3PbzhZCQlP_pivlP,https://pdv.cl,"[[7,237.3,747.0]]"
 ciencias-fisica-2024-invierno-q50,ciencias-fisica,2024,invierno,50,4,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-fisica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-fisica-p2024,"[[34,63.3,509.4],[35,52,82]]"
@@ -180,3 +179,4 @@ m2-2024-regular-q15,m2,2024,regular,15,4,D,DEMRE,https://demre.cl/publicaciones/
 pdv-ciencias-fisica-jeg-f02-dmvc-q17,ciencias-fisica,2024,jeg-f02-dmvc,17,4,C,PDV,https://drive.google.com/uc?export=download&id=1UzUCDm4NaVjFDvUNzIfuovmk-v5iWt4I,https://pdv.cl,"[[13,63.0,747.0]]"
 ciencias-quimica-2024-invierno-q66,ciencias-quimica,2024,invierno,66,4,D,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-quimica-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-quimica-p2024,"[[45,61.5,363.4],[46,52,82]]"
 pdv-m1-jeg-ma1-01-dmvc-q33,m1,2024,jeg-ma1-01-dmvc,33,4,C,PDV,https://drive.google.com/uc?export=download&id=1ihSvU9ZZn9au1Uny3PbzhZCQlP_pivlP,https://pdv.cl,"[[13,69.9,220.6]]"
+ciencias-tp-2024-invierno-q64,ciencias-tp,2024,invierno,64,4,C,DEMRE,https://historico.demre.cl/publicaciones/pdf/2024-23-06-20-paes-invierno-oficial-ciencias-tp-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-06-20-paes-invierno-ciencias-tp-p2024,"[[43,289.8,519.7],[44,52,82]]"
