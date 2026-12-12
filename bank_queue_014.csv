@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-historia-2025-invierno-q41,historia,2025,invierno,41,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-19-paes-invierno-oficial-historia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-19-paes-invierno-historia-p2025,"[[31,63.2,482.2]]"
 pdv-ciencias-fisica-jeg-f04-dmvc-q12,ciencias-fisica,2024,jeg-f04-dmvc,12,4,C,PDV,https://drive.google.com/uc?export=download&id=1v7JQCYAFBllk_ULKdKP2O1L4KEro4Bht,https://pdv.cl,"[[7,459.7,747.0]]"
 m2-2025-regular-q18,m2,2025,regular,18,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-02-paes-regular-matematica2-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-02-paes-regular-competencia-matematica2-p2025,"[[9,432.0,660.3],[10,52,82]]"
 pdv-m1-jeg-ma1-03-dmvc-q58,m1,2024,jeg-ma1-03-dmvc,58,4,D,PDV,https://drive.google.com/uc?export=download&id=1PvQiTv7uU7xvN-Q1CUgozpvvJudB4ECi,https://pdv.cl,"[[27,63.0,219.1]]"
@@ -180,3 +179,4 @@ pdv-ciencias-quimica-jeg-q04-dmvc-q31,ciencias-quimica,2024,jeg-q04-dmvc,31,4,D,
 ciencias-biologia-2025-invierno-q20,ciencias-biologia,2025,invierno,20,5,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-biologia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-biologia-p2025,"[[16,63.3,343.0]]"
 pdv-ciencias-fisica-jeg-f04-dmvc-q31,ciencias-fisica,2024,jeg-f04-dmvc,31,4,D,PDV,https://drive.google.com/uc?export=download&id=1v7JQCYAFBllk_ULKdKP2O1L4KEro4Bht,https://pdv.cl,"[[16,439.7,747.0]]"
 historia-2025-invierno-q53,historia,2025,invierno,53,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-19-paes-invierno-oficial-historia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-19-paes-invierno-historia-p2025,"[[38,63.2,445.0],[39,52,82]]"
+pdv-m1-jeg-ma1-04-dmvc-q12,m1,2024,jeg-ma1-04-dmvc,12,4,D,PDV,https://drive.google.com/uc?export=download&id=1vcD0Sy1QVHWhWjhLbkAZFYtw93hgG2Ny,https://pdv.cl,"[[7,68.9,206.2]]"

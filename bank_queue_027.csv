@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-m1-m1-jeg8-q35,m1,2024,m1-jeg8,35,4,C,PDV,https://drive.google.com/uc?export=download&id=1BBhLqi-8vLUgtWwkA6SwvpfYZwcWUsDm,https://pdv.cl,"[[14,476.2,747.0]]"
 pdv-m1-m1-jeg8-q36,m1,2024,m1-jeg8,36,4,B,PDV,https://drive.google.com/uc?export=download&id=1BBhLqi-8vLUgtWwkA6SwvpfYZwcWUsDm,https://pdv.cl,"[[15,63.0,395.1]]"
 ciencias-biologia-2026-invierno-q47,ciencias-biologia,2026,invierno,47,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-17-paes-invierno-oficial-ciencias-biologia-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-17-paes-invierno-ciencias-biologia-p2026,"[[32,61.5,272.2]]"
 pdv-m1-m1-jeg8-q37,m1,2024,m1-jeg8,37,4,D,PDV,https://drive.google.com/uc?export=download&id=1BBhLqi-8vLUgtWwkA6SwvpfYZwcWUsDm,https://pdv.cl,"[[15,397.1,747.0]]"
@@ -180,3 +179,4 @@ ciencias-quimica-2026-regular-q10,ciencias-quimica,2026,regular,10,5,A,DEMRE,htt
 ciencias-tp-2026-regular-q13,ciencias-tp,2026,regular,13,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-12-02-paes-regular-ciencias-tp-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-12-02-paes-regular-ciencias-tp-p2026,"[[6,477.4,722.4],[7,52,82]]"
 ciencias-fisica-2026-regular-q09,ciencias-fisica,2026,regular,9,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-12-02-paes-regular-ciencias-fisica-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-12-02-paes-regular-ciencias-fisica-p2026,"[[6,63.3,320.8]]"
 ciencias-biologia-2026-regular-q11,ciencias-biologia,2026,regular,11,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-12-02-paes-regular-ciencias-biologia-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-12-02-paes-regular-ciencias-biologia-p2026,"[[6,63.3,302.8]]"
+ciencias-quimica-2026-regular-q11,ciencias-quimica,2026,regular,11,5,E,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-12-02-paes-regular-ciencias-quimica-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-12-02-paes-regular-ciencias-quimica-p2026,"[[7,277.7,433.1]]"

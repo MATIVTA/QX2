@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-ciencias-fisica-2025-regular-q48,ciencias-fisica,2025,regular,48,5,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[22,289.8,527.9]]"
 pdv-ciencias-biologia-jeg-b06-dmvc-q26,ciencias-biologia,2024,jeg-b06-dmvc,26,4,C,PDV,https://drive.google.com/uc?export=download&id=16GLTeWszVjgGqYfERTYo1K84lx68ie-u,https://pdv.cl,"[[13,342.5,747.0]]"
 m1-2026-invierno-q38,m1,2026,invierno,38,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-18-paes-invierno-oficial-matematica1-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-18-paes-invierno-competencia-matematica1-p2026,"[[29,61.9,485.1],[30,52,82]]"
 pdv-ciencias-quimica-jeg-q06-dmvc-q26,ciencias-quimica,2024,jeg-q06-dmvc,26,4,C,PDV,https://drive.google.com/uc?export=download&id=1kD0u-6-QZWo0nAXwK5ehLjWyFaY9N5pB,https://pdv.cl,"[[13,342.3,747.0]]"
@@ -180,3 +179,4 @@ pdv-ciencias-fisica-jeg-f06-dmvc-q49,ciencias-fisica,2024,jeg-f06-dmvc,49,4,A,PD
 ciencias-fisica-2025-regular-q63,ciencias-fisica,2025,regular,63,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[29,61.5,254.5],[30,52,82]]"
 pdv-m1-jeg-ma1-06-dmvc-q60,m1,2024,jeg-ma1-06-dmvc,60,4,D,PDV,https://drive.google.com/uc?export=download&id=1UjBUd9pi28h4J-3-eZWwzQrNa-I7mMBF,https://pdv.cl,"[[30,63.0,254.4]]"
 m1-2026-invierno-q50,m1,2026,invierno,50,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-18-paes-invierno-oficial-matematica1-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-18-paes-invierno-competencia-matematica1-p2026,"[[39,61.9,676.1],[40,52,82]]"
+pdv-ciencias-biologia-jeg-b06-dmvc-q50,ciencias-biologia,2024,jeg-b06-dmvc,50,4,C,PDV,https://drive.google.com/uc?export=download&id=16GLTeWszVjgGqYfERTYo1K84lx68ie-u,https://pdv.cl,"[[26,63.0,747.0]]"

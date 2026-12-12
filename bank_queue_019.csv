@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-ciencias-fisica-jeg-f05-dmvc-q33,ciencias-fisica,2024,jeg-f05-dmvc,33,4,D,PDV,https://drive.google.com/uc?export=download&id=1KUTju8TIiSahHWKKfNW_APOUQ1M8PxEi,https://pdv.cl,"[[20,269.7,389.1]]"
 ciencias-tp-2025-invierno-q74,ciencias-tp,2025,invierno,74,5,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-tp-p2025,"[[50,462.1,658.5],[51,52,82]]"
 pdv-m1-jeg-ma1-05-dmvc-q29,m1,2024,jeg-ma1-05-dmvc,29,4,C,PDV,https://drive.google.com/uc?export=download&id=1uSYRbrIBbbLqC2w1lMyx2Goh6jQiqivH,https://pdv.cl,"[[14,245.3,425.6]]"
 ciencias-fisica-2025-invierno-q73,ciencias-fisica,2025,invierno,73,5,E,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-18-paes-invierno-oficial-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-18-paes-invierno-ciencias-fisica-p2025,"[[49,344.4,509.9],[50,52,82]]"
@@ -180,3 +179,4 @@ m2-2026-invierno-q53,m2,2026,invierno,53,5,A,DEMRE,https://demre.cl/publicacione
 pdv-ciencias-quimica-jeg-q05-dmvc-q57,ciencias-quimica,2024,jeg-q05-dmvc,57,4,B,PDV,https://drive.google.com/uc?export=download&id=1xEJfG5Hc3kZwrPoYjoengDv_9j3VMqu3,https://pdv.cl,"[[32,62.7,747.0]]"
 ciencias-quimica-2025-regular-q06,ciencias-quimica,2025,regular,6,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-quimica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-quimica-p2025,"[[4,413.9,616.3],[5,52,82]]"
 pdv-ciencias-fisica-jeg-f05-dmvc-q57,ciencias-fisica,2024,jeg-f05-dmvc,57,5,E,PDV,https://drive.google.com/uc?export=download&id=1KUTju8TIiSahHWKKfNW_APOUQ1M8PxEi,https://pdv.cl,"[[32,63.0,194.7]]"
+ciencias-tp-2025-regular-q11,ciencias-tp,2025,regular,11,4,C,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-tp-p2025,"[[6,61.5,475.4],[7,52,82]]"
