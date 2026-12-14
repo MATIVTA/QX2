@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-ciencias-fisica-2025-regular-q09,ciencias-fisica,2025,regular,9,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[4,248.4,607.2],[5,52,82]]"
 pdv-ciencias-biologia-jeg-b05-dmvc-q58,ciencias-biologia,2024,jeg-b05-dmvc,58,4,C,PDV,https://drive.google.com/uc?export=download&id=1-_VGQSlrdPgV51Zm0jb6FWX2u0dHJq5t,https://pdv.cl,"[[31,532.7,747.0]]"
 m1-2026-invierno-q12,m1,2026,invierno,12,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2026-25-06-18-paes-invierno-oficial-matematica1-p2026.pdf,https://demre.cl/publicaciones/2026/2026-25-06-18-paes-invierno-competencia-matematica1-p2026,"[[11,296.8,650.2],[12,52,82]]"
 pdv-ciencias-quimica-jeg-q05-dmvc-q58,ciencias-quimica,2024,jeg-q05-dmvc,58,4,A,PDV,https://drive.google.com/uc?export=download&id=1xEJfG5Hc3kZwrPoYjoengDv_9j3VMqu3,https://pdv.cl,"[[33,62.7,747.0]]"
@@ -180,3 +179,4 @@ pdv-ciencias-fisica-jeg-f06-dmvc-q01,ciencias-fisica,2024,jeg-f06-dmvc,1,4,C,PDV
 ciencias-tp-2025-regular-q27,ciencias-tp,2025,regular,27,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-tp-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-tp-p2025,"[[15,61.5,299.8]]"
 pdv-m1-jeg-ma1-06-dmvc-q12,m1,2024,jeg-ma1-06-dmvc,12,4,B,PDV,https://drive.google.com/uc?export=download&id=1UjBUd9pi28h4J-3-eZWwzQrNa-I7mMBF,https://pdv.cl,"[[9,63.0,206.8]]"
 ciencias-fisica-2025-regular-q30,ciencias-fisica,2025,regular,30,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-12-03-paes-regular-ciencias-fisica-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-12-03-paes-regular-ciencias-fisica-p2025,"[[13,63.3,472.4],[14,52,82]]"
+pdv-ciencias-biologia-jeg-b06-dmvc-q02,ciencias-biologia,2024,jeg-b06-dmvc,2,4,D,PDV,https://drive.google.com/uc?export=download&id=16GLTeWszVjgGqYfERTYo1K84lx68ie-u,https://pdv.cl,"[[2,396.2,747.0]]"

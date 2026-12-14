@@ -1,5 +1,4 @@
 id,materia,proceso,examen,numero,alternativas,respuesta,fuente_nombre,doc_url,pagina_url,rects
-pdv-m1-jeg-ma1-02-dmvc-q65,m1,2024,jeg-ma1-02-dmvc,65,4,C,PDV,https://drive.google.com/uc?export=download&id=1G_DvttnB8AecKPdfpXyo03XWLnG7bpIC,https://pdv.cl,"[[25,63.0,747.0]]"
 historia-2025-invierno-q02,historia,2025,invierno,2,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-19-paes-invierno-oficial-historia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-19-paes-invierno-historia-p2025,"[[3,63.2,560.5],[4,52,82]]"
 pdv-ciencias-biologia-jeg-b03-dmvc-q35,ciencias-biologia,2024,jeg-b03-dmvc,35,5,E,PDV,https://drive.google.com/uc?export=download&id=1nATPipA5PUyv0254bLrC8JmnhffQu3Dg,https://pdv.cl,"[[20,63.0,433.9]]"
 m2-2025-invierno-q25,m2,2025,invierno,25,4,D,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-17-paes-invierno-oficial-matematica2-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-17-paes-invierno-competencia-matematica2-p2025,"[[20,66.1,518.2],[21,52,82]]"
@@ -180,3 +179,4 @@ pdv-ciencias-fisica-jeg-f03-dmvc-q53,ciencias-fisica,2024,jeg-f03-dmvc,53,4,B,PD
 pdv-m1-jeg-ma1-03-dmvc-q19,m1,2024,jeg-ma1-03-dmvc,19,4,C,PDV,https://drive.google.com/uc?export=download&id=1PvQiTv7uU7xvN-Q1CUgozpvvJudB4ECi,https://pdv.cl,"[[9,207.5,327.1]]"
 ciencias-biologia-2024-regular-q62,ciencias-biologia,2024,regular,62,4,A,DEMRE,https://demre.cl/publicaciones/pdf/2024-23-11-28-paes-regular-oficial-ciencias-biologia-p2024.pdf,https://demre.cl/publicaciones/2024/2024-23-11-28-paes-regular-ciencias-biologia-p2024,"[[42,63.3,579.6],[43,52,82]]"
 pdv-ciencias-biologia-jeg-b03-dmvc-q54,ciencias-biologia,2024,jeg-b03-dmvc,54,4,A,PDV,https://drive.google.com/uc?export=download&id=1nATPipA5PUyv0254bLrC8JmnhffQu3Dg,https://pdv.cl,"[[30,329.6,747.0]]"
+historia-2025-invierno-q14,historia,2025,invierno,14,4,B,DEMRE,https://demre.cl/publicaciones/pdf/2025-24-06-19-paes-invierno-oficial-historia-p2025.pdf,https://demre.cl/publicaciones/2025/2025-24-06-19-paes-invierno-historia-p2025,"[[10,63.2,440.8]]"
