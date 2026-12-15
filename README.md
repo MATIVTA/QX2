@@ -6,7 +6,7 @@ Repositorio público: aquí nunca van tokens ni datos de miembros (ids, usuarios
 
 ## Cómo funciona
 
-1. El bot toma la primera pregunta de `queue.csv` (cola manual). Si está vacía, toma la siguiente del banco de preguntas DEMRE y de preuniversitarios (`bank_queue_*.csv`) en el orden que fija `banco_estado.json`: ese orden se sortea **una sola vez** y queda guardado, así que las preguntas salen al azar, cada una una sola vez y ninguna se repite hasta agotar el banco. El orden está intercalado por materia, para que no salgan dos de la misma materia seguidas, y `banco_estado.json` guarda además el registro de ids ya publicados: si una pregunta aparece dos veces en el banco, se saltea.
+1. El bot toma la primera pregunta de `queue.csv` (cola manual). Si está vacía, toma la siguiente del banco de preguntas DEMRE y de preuniversitarios (`bank_queue_*.csv`) en el orden que fija `banco_estado.json`: ese orden se sortea **una sola vez** y queda guardado, así que las preguntas salen al azar, cada una una sola vez y ninguna se repite hasta agotar el banco. El orden está intercalado por materia, para que no salgan dos de la misma materia seguidas. `banco_estado.json` guarda además el registro de ids ya publicados y la lista de ids descartados por ser la misma pregunta que otro: el banco trae el mismo enunciado con ids distintos (el mismo ítem aparece en el ensayo de biología, el de química y el de física de PDV, por ejemplo), así que el orden se arma con un solo id por texto idéntico. La comparación es de texto exacto —minúsculas, sin tildes, sin puntuación y con los espacios colapsados—, nunca por parecido: dos preguntas que se parecen son dos preguntas.
 2. Publica la imagen de la pregunta sin alterar, con una línea de fuente (nombre, prueba, número y link) y una encuesta A/B/C/D de 12 horas. Crea un hilo de debate.
 3. Guarda en `state.json` cuál es el desafío pendiente y su respuesta.
 4. A las 12 horas, revela la respuesta, cita la pauta oficial y cierra la encuesta.
@@ -77,7 +77,7 @@ El tablero de ensayos, el scraper de DEMRE y los avisos viven en el repositorio 
 | --- | --- |
 | `index.js`, `quiz_v2.yml` | Desafío diario, revelación y ranking (modo `auto`). |
 | `queue.csv`, `bank_queue_*.csv` | Cola manual y banco de preguntas con fuente y link. |
-| `banco_estado.json` | Orden sorteado una sola vez del banco y registro de ids ya publicados. No se edita a mano. |
+| `banco_estado.json` | Orden sorteado una sola vez del banco, registro de ids ya publicados e ids descartados por repetir el texto de otro. No se edita a mano. |
 | `state.json` | Estado del desafío pendiente. No se edita a mano. |
 | `challenges/` | Imágenes de desafíos ya publicados (incluye pruebas antiguas). Se pueden limpiar los duplicados. |
 | `anunciar.js`, `anuncios/*.json`, `anunciar.yml` | Anuncios y embeds en Discord. Al subir un JSON a `anuncios/` el workflow lo publica una sola vez (si el JSON trae `canal`, va a ese canal, si no, a #anuncios). |

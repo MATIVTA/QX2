@@ -45,7 +45,7 @@ const { completarOrden, siguientePendiente } = require('./seleccion');
 const BANCO_ESTADO_PATH = path.join(__dirname, 'banco_estado.json');
 function loadBancoEstado() {
   const st = readJSON(BANCO_ESTADO_PATH, null);
-  return { version: 1, mezcladoEl: null, orden: [], publicados: [], ...(st || {}) };
+  return { version: 2, mezcladoEl: null, orden: [], publicados: [], descartados: [], ...(st || {}) };
 }
 function saveBancoEstado(estado) { writeJSON(BANCO_ESTADO_PATH, estado); }
 
@@ -53,7 +53,7 @@ function saveBancoEstado(estado) { writeJSON(BANCO_ESTADO_PATH, estado); }
 // banco cambia (se agregan preguntas o se quita alguna), las nuevas se suman al
 // final del orden, también al azar, y los ids que ya no existen se descartan.
 function asegurarOrdenBanco(bankQueue, estado) {
-  const { orden, cambio, nuevas } = completarOrden(estado.orden, bankQueue);
+  const { orden, cambio, nuevas } = completarOrden(estado.orden, bankQueue, estado.descartados);
   if (!cambio) return estado;
   estado.orden = orden;
   estado.mezcladoEl = estado.mezcladoEl || new Date().toISOString();

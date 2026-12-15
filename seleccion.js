@@ -60,13 +60,15 @@ function ordenAleatorio(items, azar = Math.random) {
 }
 
 // Pone el orden al día cuando el banco cambia: descarta los ids que ya no están
-// y agrega al final los nuevos, también al azar. Devuelve { orden, cambio }.
-function completarOrden(orden, banco, ordenarNuevas = ordenAleatorio) {
+// y agrega al final los nuevos, también al azar. `descartados` son los ids que se
+// colapsaron en otro por ser la misma pregunta: no se vuelven a agregar nunca.
+// Devuelve { orden, cambio, nuevas }.
+function completarOrden(orden, banco, descartados = [], ordenarNuevas = ordenAleatorio) {
   const previo = orden || [];
+  const conocidos = new Set(previo.concat(descartados || []));
   const hay = new Set(banco.map((r) => r.id));
-  const enOrden = new Set(previo);
   const vigentes = previo.filter((id) => hay.has(id));
-  const nuevas = banco.filter((r) => !enOrden.has(r.id));
+  const nuevas = banco.filter((r) => !conocidos.has(r.id));
   const alFinal = nuevas.length ? ordenarNuevas(nuevas).map((r) => r.id) : [];
   return { orden: vigentes.concat(alFinal), cambio: nuevas.length > 0 || vigentes.length !== previo.length, nuevas: nuevas.length };
 }
