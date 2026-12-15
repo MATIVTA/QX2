@@ -397,6 +397,11 @@ async function postNextChallenge(client) {
   const channel = await client.channels.fetch(process.env.CHANNEL_ID);
   const useBank = manualQueue.length === 0;
   let answer, alternativesCount, attachment = null, captionLines = [], fuentePauta = null, threadName = null;
+  // La fila del banco que sale hoy: se guarda acá porque el registro de publicados
+  // se escribe al final, cuando la publicación ya salió, y `row` vive dentro del
+  // bloque del banco. Sin esto el registro quedaba fuera de alcance y el proceso
+  // moría después de publicar (15/12).
+  let filaDelBanco = null;
 
   if (useBank) {
     // Orden sorteado una sola vez + registro de ids ya publicados: la pregunta es
@@ -409,6 +414,7 @@ async function postNextChallenge(client) {
       return;
     }
     console.log(`banco: sale ${row.id} (${row.materia}, ${row.examen}, pregunta N°${row.numero}); publicadas hasta hoy: ${bancoEstado.publicados.length}`);
+    filaDelBanco = row;
     answer = row.respuesta.toUpperCase();
     alternativesCount = Math.min(Math.max(parseInt(row.alternativas, 10) || 4, 2), 5);
     const materia = MATERIA_LABELS[row.materia] || row.materia;
@@ -490,8 +496,8 @@ async function postNextChallenge(client) {
   await saveState(state);
   // El banco no se recorta: queda entero y el registro de publicados es el que
   // marca qué salió. La cola manual sí avanza, como antes.
-  if (useBank) {
-    bancoEstado.publicados = [...bancoEstado.publicados, row.id];
+  if (useBank && filaDelBanco) {
+    bancoEstado.publicados = [...bancoEstado.publicados, filaDelBanco.id];
     saveBancoEstado(bancoEstado);
   } else saveQueue(manualQueue.slice(1));
 
