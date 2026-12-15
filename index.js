@@ -34,34 +34,32 @@ function readJSON(filePath, fallback) {
 }
 function writeJSON(filePath, data) { fs.writeFileSync(filePath, JSON.stringify(data, null, 2)); }
 
-// Mini-parser CSV con soporte de comillas (el campo rects lleva JSON con comas)
-function parseCSV(text) {
-  const rows = [];
-  let row = [], field = '', inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (inQuotes) {
-      if (c === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false;
-      } else field += c;
-    } else if (c === '"') inQuotes = true;
-    else if (c === ',') { row.push(field); field = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(field); field = '';
-      if (row.length > 1 || row[0] !== '') rows.push(row);
-      row = [];
-    } else field += c;
-  }
-  if (field !== '' || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
+// El banco de preguntas vive en banco.js: lo usan el bot al publicar y la
+// simulación en seco (herramientas/simular-seleccion.js), para que las dos lean
+// exactamente lo mismo.
+const { loadBankQueue } = require('./banco');
+const { completarOrden, siguientePendiente } = require('./seleccion');
 
-function toCSV(rows) {
-  return rows.map((r) => r.map((f) => {
-    f = String(f ?? '');
-    return /[",\n]/.test(f) ? '"' + f.replace(/"/g, '""') + '"' : f;
-  }).join(',')).join('\n') + '\n';
+// banco_estado.json: el orden sorteado una sola vez y los ids ya publicados.
+// No lleva datos de miembros: son ids de preguntas del banco.
+const BANCO_ESTADO_PATH = path.join(__dirname, 'banco_estado.json');
+function loadBancoEstado() {
+  const st = readJSON(BANCO_ESTADO_PATH, null);
+  return { version: 1, mezcladoEl: null, orden: [], publicados: [], ...(st || {}) };
+}
+function saveBancoEstado(estado) { writeJSON(BANCO_ESTADO_PATH, estado); }
+
+// El orden se sortea una sola vez y queda guardado en banco_estado.json. Si el
+// banco cambia (se agregan preguntas o se quita alguna), las nuevas se suman al
+// final del orden, también al azar, y los ids que ya no existen se descartan.
+function asegurarOrdenBanco(bankQueue, estado) {
+  const { orden, cambio, nuevas } = completarOrden(estado.orden, bankQueue);
+  if (!cambio) return estado;
+  estado.orden = orden;
+  estado.mezcladoEl = estado.mezcladoEl || new Date().toISOString();
+  saveBancoEstado(estado);
+  console.log(`banco: orden actualizado a ${orden.length} preguntas (${nuevas} nuevas al final)`);
+  return estado;
 }
 
 // queue.csv (flujo manual del Sheet): image,answer
@@ -76,37 +74,6 @@ function loadQueue() {
 }
 function saveQueue(queue) {
   fs.writeFileSync(QUEUE_PATH, 'image,answer\n' + queue.map((i) => `${i.image},${i.answer}`).join('\n') + (queue.length ? '\n' : ''));
-}
-
-// bank_queue_NNN.csv: cola generada del banco (DEMRE + fuentes con permiso),
-// dividida en trozos para poder editarla desde la web de GitHub.
-const BANK_HEADER = ['id','materia','proceso','examen','numero','alternativas','respuesta','fuente_nombre','doc_url','pagina_url','rects'];
-const BANK_CHUNK_COUNT = 28;
-function bankQueueFiles() {
-  return fs.readdirSync(__dirname).filter((f) => /^bank_queue_\d+\.csv$/.test(f)).sort();
-}
-function loadBankQueue() {
-  const items = [];
-  for (const f of bankQueueFiles()) {
-    const rows = parseCSV(fs.readFileSync(path.join(__dirname, f), 'utf8'));
-    if (rows.length < 2) continue;
-    const header = rows[0];
-    for (const r of rows.slice(1)) {
-      if (r.length !== header.length) continue;
-      const obj = {};
-      header.forEach((h, i) => { obj[h] = r[i]; });
-      items.push(obj);
-    }
-  }
-  return items;
-}
-function saveBankQueue(items) {
-  const perChunk = Math.max(1, Math.ceil(Math.max(items.length, 1) / BANK_CHUNK_COUNT));
-  for (let c = 0; c < BANK_CHUNK_COUNT; c++) {
-    const slice = items.slice(c * perChunk, (c + 1) * perChunk);
-    const fname = path.join(__dirname, `bank_queue_${String(c + 1).padStart(3, '0')}.csv`);
-    fs.writeFileSync(fname, toCSV([BANK_HEADER, ...slice.map((i) => BANK_HEADER.map((h) => i[h]))]));
-  }
 }
 
 // ---------- estado del desafio pendiente: PRIVADO ----------
@@ -419,6 +386,7 @@ function fuenteLineaPauta(row) {
 async function postNextChallenge(client) {
   const manualQueue = loadQueue();
   const bankQueue = loadBankQueue();
+  const bancoEstado = loadBancoEstado();
   const state = await loadState();
 
   if (manualQueue.length === 0 && bankQueue.length === 0) {
@@ -431,7 +399,16 @@ async function postNextChallenge(client) {
   let answer, alternativesCount, attachment = null, captionLines = [], fuentePauta = null, threadName = null;
 
   if (useBank) {
-    const row = bankQueue[0];
+    // Orden sorteado una sola vez + registro de ids ya publicados: la pregunta es
+    // la primera del orden que no salió todavía, así que no se repite ninguna.
+    asegurarOrdenBanco(bankQueue, bancoEstado);
+    const idElegido = siguientePendiente(bancoEstado.orden, bancoEstado.publicados, bankQueue.map((r) => r.id));
+    const row = idElegido ? bankQueue.find((r) => r.id === idElegido) : null;
+    if (!row) {
+      console.log(`Banco agotado: las ${bancoEstado.publicados.length} preguntas del banco ya se publicaron. Agrega preguntas nuevas a bank_queue_*.csv.`);
+      return;
+    }
+    console.log(`banco: sale ${row.id} (${row.materia}, ${row.examen}, pregunta N°${row.numero}); publicadas hasta hoy: ${bancoEstado.publicados.length}`);
     answer = row.respuesta.toUpperCase();
     alternativesCount = Math.min(Math.max(parseInt(row.alternativas, 10) || 4, 2), 5);
     const materia = MATERIA_LABELS[row.materia] || row.materia;
@@ -511,8 +488,12 @@ async function postNextChallenge(client) {
     fuenteLinea: fuentePauta,
   };
   await saveState(state);
-  if (useBank) saveBankQueue(bankQueue.slice(1));
-  else saveQueue(manualQueue.slice(1));
+  // El banco no se recorta: queda entero y el registro de publicados es el que
+  // marca qué salió. La cola manual sí avanza, como antes.
+  if (useBank) {
+    bancoEstado.publicados = [...bancoEstado.publicados, row.id];
+    saveBancoEstado(bancoEstado);
+  } else saveQueue(manualQueue.slice(1));
 
   console.log(`Desafio publicado. Estado guardado en el almacen privado (${alternativesCount} alternativas)`);
 }
