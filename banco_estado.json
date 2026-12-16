@@ -1,16 +1,6 @@
 {
   "version": 2,
   "mezcladoEl": "2026-12-15T06:09:00.057Z",
-  "dedupe": {
-    "hechoEl": "2026-12-15T06:09:00.057Z",
-    "banco": 5063,
-    "grupos": 4204,
-    "gruposColapsados": 578,
-    "representantes": 4196,
-    "descartados": 867,
-    "descartadosPorGemeloYaPublicado": 1,
-    "criterio": "texto identico del enunciado y las alternativas, normalizado a minusculas, sin tildes, sin puntuacion y con espacios colapsados; sin fusionar por parecido"
-  },
   "orden": [
     "m1-2024-invierno-q07",
     "pdv-ciencias-biologia-jeg-b04-dmvc-q61",
@@ -4209,6 +4199,20 @@
     "ciencias-biologia-2024-regular-q67",
     "psulibros-ensayo1-m1-q08"
   ],
+  "publicados": [
+    "m1-2024-invierno-q01",
+    "psulibros-ensayo1-m1-q01",
+    "pdv-ciencias-biologia-jeg-b01-dmvc-q01",
+    "ciencias-biologia-2024-invierno-q01",
+    "pdv-m2-jeg-ma2-01-dmvc-q01",
+    "historia-2024-invierno-q01",
+    "pdv-ciencias-quimica-jeg-q01-dmvc-q01",
+    "m2-2024-invierno-q01",
+    "pdv-ciencias-fisica-jeg-f01-dmvc-q01",
+    "ciencias-quimica-2024-invierno-q01",
+    "m1-2024-invierno-q07",
+    "pdv-ciencias-biologia-jeg-b04-dmvc-q61"
+  ],
   "descartados": [
     "ciencias-tp-2024-invierno-q01",
     "pdv-ciencias-quimica-jeg-q01-dmvc-q02",
@@ -5078,17 +5082,14 @@
     "ciencias-fisica-2026-regular-q51",
     "ciencias-fisica-2026-regular-q52"
   ],
-  "publicados": [
-    "m1-2024-invierno-q01",
-    "psulibros-ensayo1-m1-q01",
-    "pdv-ciencias-biologia-jeg-b01-dmvc-q01",
-    "ciencias-biologia-2024-invierno-q01",
-    "pdv-m2-jeg-ma2-01-dmvc-q01",
-    "historia-2024-invierno-q01",
-    "pdv-ciencias-quimica-jeg-q01-dmvc-q01",
-    "m2-2024-invierno-q01",
-    "pdv-ciencias-fisica-jeg-f01-dmvc-q01",
-    "ciencias-quimica-2024-invierno-q01",
-    "m1-2024-invierno-q07"
-  ]
+  "dedupe": {
+    "hechoEl": "2026-12-15T06:09:00.057Z",
+    "banco": 5063,
+    "grupos": 4204,
+    "gruposColapsados": 578,
+    "representantes": 4196,
+    "descartados": 867,
+    "descartadosPorGemeloYaPublicado": 1,
+    "criterio": "texto identico del enunciado y las alternativas, normalizado a minusculas, sin tildes, sin puntuacion y con espacios colapsados; sin fusionar por parecido"
+  }
 }
