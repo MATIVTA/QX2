@@ -3,12 +3,12 @@
 ## Estado real: qué es estable y qué es prototipo
 
 **Estable (jobs programados cortos, uso normal del repo):**
-- Desafío diario, reveal y ranking diario (quiz_v2.yml, disparado por cron-job.org + modo \`auto\`).
-- Anuncios en #anuncios (anunciar.yml, corre al subir \`anuncios/*.json\`).
+- Desafío diario, reveal y ranking diario (quiz_v2.yml, disparado por cron-job.org + modo `auto`).
+- Anuncios en #anuncios (anunciar.yml, corre al subir `anuncios/*.json`).
 - Avisos de fechas en #eventos-paes (repo PAES-X, scrapers + bot.py).
 
 **Prototipo, con riesgo de términos:**
-- \`vivo.yml\` mantiene un bot de Discord (slash commands /duelo, /ensayo, /herramientas, /estudio) con jobs de ~345 min encadenados y cron horario. Es un servicio continuo sobre runners de GitHub Actions. Los términos de GitHub restringen cargas desproporcionadas o fuera de producción/testing/deploy del repo, así que puede haber restricción de la cuenta. No es infraestructura permanente. No se debe extender ni copiar este bucle.
+- `vivo.yml` mantiene un bot de Discord (slash commands /duelo, /ensayo, /herramientas, /estudio) con jobs de ~345 min encadenados y cron horario. Es un servicio continuo sobre runners de GitHub Actions. Los términos de GitHub restringen cargas desproporcionadas o fuera de producción/testing/deploy del repo, así que puede haber restricción de la cuenta. No es infraestructura permanente. No se debe extender ni copiar este bucle.
 - Mientras se decide el reemplazo, sigue funcionando tal cual. Si GitHub lo limita, solo se caen los slash commands; el desafío, reveal, ranking y avisos no dependen de él.
 
 ## Alternativa por demanda sin costo (por evaluar)
@@ -25,7 +25,7 @@ Se sirven con GitHub Pages desde este repo (rama main, raíz), gratis y con tu c
 - Repaso espaciado: https://mativta.github.io/QX2/herramientas/repaso.html
 - Calculadora de puntaje (77 carreras, oferta DEMRE Admisión 2027): https://mativta.github.io/QX2/herramientas/puntaje.html
 
-Cada una es un solo archivo HTML en \`herramientas/\`, sin llamadas a servicios externos, salvo un contador de visitas sin cookies (GoatCounter, cuenta paesx-arcade) que solo se agrega al Arcade. El progreso de cada persona se guarda en su propio navegador (localStorage). Para cambiar algo: edita el archivo en GitHub (lápiz) y haz commit; en 1 a 2 minutos queda publicado. Si algún día Pages falla, el mismo HTML se puede abrir desde el computador (doble clic) o subir a Cloudflare Pages o Netlify (gratis).
+Cada una es un solo archivo HTML en `herramientas/`, sin llamadas a servicios externos, salvo un contador de visitas sin cookies (GoatCounter, cuenta paesx-arcade) que solo se agrega al Arcade. El progreso de cada persona se guarda en su propio navegador (localStorage). Para cambiar algo: edita el archivo en GitHub (lápiz) y haz commit; en 1 a 2 minutos queda publicado. Si algún día Pages falla, el mismo HTML se puede abrir desde el computador (doble clic) o subir a Cloudflare Pages o Netlify (gratis).
 Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pero ya no hacen falta. Los anuncios #anuncios publicados antes (simulador y calculadora) conservan el enlace antiguo; los nuevos usan Pages.
 
 ## Qué sigue dependiendo de Instinct
@@ -35,7 +35,7 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 ## Migración opcional del bot a Cloudflare Workers
 1. Crea cuenta gratis en Cloudflare.
 2. En el Developer Portal de Discord copia la Public Key de la app.
-3. Crea un Worker, pega la Public Key como secret \`DISCORD_PUBLIC_KEY\` y el token como secret \`DISCORD_TOKEN\` (nunca en chat ni repo).
+3. Crea un Worker, pega la Public Key como secret `DISCORD_PUBLIC_KEY` y el token como secret `DISCORD_TOKEN` (nunca en chat ni repo).
 4. Pega la URL del Worker en "Interactions Endpoint URL".
 5. Los comandos sin estado (/ensayo, /herramientas, /puntaje) se portan directo; /ensayo-rapido, /duelo y /estudio necesitan KV. Mientras no se haga, vivo.yml sigue como prototipo.
 
@@ -46,8 +46,8 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - No borrar canales ni nada de #pruebas.
 
 ## Actualizaciones del 7 dic
-- Arcade v2 (231 desafíos, con óptica: espejos y lentes) ya reemplazó a \`herramientas/arcade.html\` en la misma URL.
-- \`/puntaje\` ahora permite elegir carrera (77 carreras de 14 universidades) con los datos de \`carreras2027.json\`, tomados de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), cada fila con su página. Para Admisión 2028: bajar el PDF nuevo de acceso.mineduc.cl, actualizar porcentajes, mínimos, código y página en \`carreras2027.json\` (o crear \`carreras2028.json\` y cambiar el nombre en \`live.js\`) y en la lista CARRERAS de \`herramientas/puntaje.html\`.
+- Arcade v2 (231 desafíos, con óptica: espejos y lentes) ya reemplazó a `herramientas/arcade.html` en la misma URL.
+- `/puntaje` ahora permite elegir carrera (77 carreras de 14 universidades) con los datos de `carreras2027.json`, tomados de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), cada fila con su página. Para Admisión 2028: bajar el PDF nuevo de acceso.mineduc.cl, actualizar porcentajes, mínimos, código y página en `carreras2027.json` (o crear `carreras2028.json` y cambiar el nombre en `live.js`) y en la lista CARRERAS de `herramientas/puntaje.html`.
 
 ## Actualizaciones del 7 dic (tarde)
 
@@ -59,12 +59,12 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 
 - Rediseño arcade de las 4 herramientas (simulador, calculadora, repaso, Arcade v4 con 13 laboratorios) subido a herramientas/ en las mismas URLs de Pages. Verificado en vivo.
 - #paginas-de-practica: el embed original lo hizo Matías con Discohook (publicado por la app PAES X), no se puede editar desde nuestro bot. Se auditaron sus 12 links el 7 dic (todos vivos). Se agregó un segundo embed de nuestro bot con 3 páginas oficiales o gratuitas: DEMRE (pruebas oficiales), Mineduc (material de preparación) y ensayos UOH. Revisar estos links cada cierto tiempo (cada 1 o 2 meses y antes de cada admisión).
-- anunciar.js ahora acepta el campo \`canal\` (id de canal) en el JSON de anuncios/ para publicar en otro canal distinto de #anuncios. Sin ese campo publica en #anuncios. Es idempotente por título dentro de cada canal.
+- anunciar.js ahora acepta el campo `canal` (id de canal) en el JSON de anuncios/ para publicar en otro canal distinto de #anuncios. Sin ese campo publica en #anuncios. Es idempotente por título dentro de cada canal.
 - Arcade v4.1 (7 dic noche): corrige la tabla periódica y la tolerancia de las respuestas de funciones, y mejora circuitos, espejos y caída libre tras revisión por pares. Mismo archivo herramientas/arcade.html.
 
 ## Arcade v5 (7 dic, noche)
 
-- \`herramientas/arcade.html\` ahora es la v5: óptica interactiva (lente convergente y divergente, espejo cóncavo, convexo y plano, y refracción) con modo libre y modo desafío, puntos, niveles, sonido opcional, pantalla completa y fuentes embebidas para que se vea igual en Android, iOS y PC. Son 11 laboratorios, 231 desafíos y 14 tipos de juego. El anuncio 005 dice 11 laboratorios.
+- `herramientas/arcade.html` ahora es la v5: óptica interactiva (lente convergente y divergente, espejo cóncavo, convexo y plano, y refracción) con modo libre y modo desafío, puntos, niveles, sonido opcional, pantalla completa y fuentes embebidas para que se vea igual en Android, iOS y PC. Son 11 laboratorios, 231 desafíos y 14 tipos de juego. El anuncio 005 dice 11 laboratorios.
 - Verificado en vivo en escritorio y en ancho de 390 px. Desde v5.1 los íconos del encabezado (sonido y pantalla completa) son SVG, así que se ven igual en cualquier celular. v5.2 agrega preguntas cualitativas por zona en lentes y espejos y aclaraciones de óptica.
 
 ## #paginas-de-practica
@@ -76,16 +76,16 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 ## Orden de repositorios (7 dic)
 
 - Se usan solo dos: QX2 (desafío diario, anuncios, herramientas web en Pages) y PAES-X (avisos de #eventos-paes, scrapers y tablero; es público).
-- \`ssss\` (vacío), \`VMATIV\` (vacío, de 2021) y \`QUIZ-X\` (prototipo viejo de bot de encuestas, sin datos ni workflows, nadie lo referencia) quedaron archivados el 7 dic. Matías aprobó borrarlos; el borrado necesita su confirmación en GitHub Mobile.
-- Se quitó el \`ping.yml\` duplicado que estaba anidado en \`.github/workflows/.github/workflows/\`.
-- \`challenges/\` se deja como está: contiene imágenes de pruebas de julio con varios duplicados, pero \`apps-script.gs\` escribe en esa carpeta y mensajes antiguos de Discord podrían usar esas URLs.
+- `ssss` (vacío), `VMATIV` (vacío, de 2021) y `QUIZ-X` (prototipo viejo de bot de encuestas, sin datos ni workflows, nadie lo referencia) quedaron archivados el 7 dic. Matías aprobó borrarlos; el borrado necesita su confirmación en GitHub Mobile.
+- Se quitó el `ping.yml` duplicado que estaba anidado en `.github/workflows/.github/workflows/`.
+- `challenges/` se deja como está: contiene imágenes de pruebas de julio con varios duplicados, pero `apps-script.gs` escribe en esa carpeta y mensajes antiguos de Discord podrían usar esas URLs.
 - Hay dos bots distintos en el servidor con nombre parecido: QUIZ X (nuestro, publica desafíos y anuncios) y PAES X (app de carl.gg con la que Matías hizo el embed de #paginas-de-practica).
 
 ## Actualización 7 dic 2026 (tarde)
 
-- **Arcade v6** (\`herramientas/arcade.html\`): la óptica pasó a manipulación directa tipo Pocket Optics. Se arrastra con el dedo (Pointer Events, \`touch-action: none\`) el objeto, los focos F y la lente o el espejo; hay varios tipos de haz (principales, paralelo, fuente puntual, rayo libre) y la lectura (do, di, m, tipo de imagen) se actualiza en vivo. Verificado en la URL pública: el archivo servido es idéntico al subido y los arrastres reales cambian do y f.
-- **\`challenges/\`**: se quitaron 26 PNG duplicados (mismo contenido, se conservó el más reciente). \`apps-script.gs\` sigue escribiendo ahí; los mensajes viejos de Discord ya se enviaron y no dependen de esas imágenes.
-- **#paginas-de-practica**: queda un solo embed, publicado por el bot con \`paginas.js\` y \`.github/workflows/paginas.yml\`. Cada JSON nuevo en \`paginas-envio/\` se publica una vez en el canal indicado por su campo \`canal\`. Para cambiar la lista: editar el JSON del embed, subir uno nuevo y borrar a mano el mensaje anterior.
+- **Arcade v6** (`herramientas/arcade.html`): la óptica pasó a manipulación directa tipo Pocket Optics. Se arrastra con el dedo (Pointer Events, `touch-action: none`) el objeto, los focos F y la lente o el espejo; hay varios tipos de haz (principales, paralelo, fuente puntual, rayo libre) y la lectura (do, di, m, tipo de imagen) se actualiza en vivo. Verificado en la URL pública: el archivo servido es idéntico al subido y los arrastres reales cambian do y f.
+- **`challenges/`**: se quitaron 26 PNG duplicados (mismo contenido, se conservó el más reciente). `apps-script.gs` sigue escribiendo ahí; los mensajes viejos de Discord ya se enviaron y no dependen de esas imágenes.
+- **#paginas-de-practica**: queda un solo embed, publicado por el bot con `paginas.js` y `.github/workflows/paginas.yml`. Cada JSON nuevo en `paginas-envio/` se publica una vez en el canal indicado por su campo `canal`. Para cambiar la lista: editar el JSON del embed, subir uno nuevo y borrar a mano el mensaje anterior.
 - Criterio de la lista: entran páginas gratis y de pago que valen la pena, con nota clara (Gratis, Freemium o De pago).
 
 - **Arcade v6.1**: se suma el Lab de óptica, un sandbox horizontal con fuentes de luz, lentes, espejos y bloque de vidrio que se arrastran con el dedo. Las escenas guiadas de v6 siguen. Verificado en la URL pública (archivo idéntico al subido).
@@ -110,7 +110,7 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - **Arcade v8.13**: acumulativa sobre v8.12; suma Taller de orgánica (lienzo libre, panel con todas las formas y reto), Fórmula empírica y %, Átomo y modelos, y Ondas y espectro. Ahora son 23 laboratorios. Verificado en la URL pública (md5 6fc8b651e236fa749032bd7eb4913a71, idéntico al archivo subido).
 - **Arcade v8.16**: acumulativa sobre v8.13 (se saltó v8.14 y v8.15); suma unos 230 ejercicios nuevos originales con figuras propias (Biología, Matemática M1 y M2, Física y Química), parser numérico que acepta $, % y puntos o comas, y correcciones tras revisión independiente. Total: 417 desafíos y 23 laboratorios. Verificado en la URL pública (md5 4c2c56b16df9865bd262bc685bc702ad, idéntico al archivo subido).
 - **Arcade v8.23**: acumulativa sobre v8.16; llega a 582 desafíos y 23 laboratorios, con todas las preguntas nuevas revisadas de forma independiente. Verificado en la URL pública (md5 c2fb54a13e985cca8f5a18a512a89b7d, idéntico al archivo subido).
-- **Arcade v8.23 (aviso y contador)**: se agregó aviso © PAES X (comentario, meta y marca de agua), meta noindex y el contador de visitas sin cookies GoatCounter (https://paesx-arcade.goatcounter.com, privado). Para medir un enlace se le agrega \`?ref=nombre\`. Verificado en la URL pública (md5 3c4a59e04cb4060dcbb39e1ac318559a, idéntico al subido).
+- **Arcade v8.23 (aviso y contador)**: se agregó aviso © PAES X (comentario, meta y marca de agua), meta noindex y el contador de visitas sin cookies GoatCounter (https://paesx-arcade.goatcounter.com, privado). Para medir un enlace se le agrega `?ref=nombre`. Verificado en la URL pública (md5 3c4a59e04cb4060dcbb39e1ac318559a, idéntico al subido).
 
 ## Arcade
 - 2026-12-08: el Arcade público se reemplazó por una página "Próximamente". La versión protegida vive fuera de GitHub.
@@ -118,7 +118,7 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 
 ## Estado del desafío pendiente (16 dic 2026)
 
-- El pendiente (respuesta correcta y fuente del desafío activo) no vive en el repo: va como adjunto \`pending-state.json\` en el canal privado \`RANKING_STORE_CHANNEL_ID\`, y lo manejan \`loadState()\` y \`saveState()\` de \`index.js\`. El \`state.json\` del repo queda siempre en \`{"pending": null}\` a propósito, porque el repo es público. Si aparece un pendiente viejo en el repo, \`loadState()\` lo migra al almacén privado la primera vez.
+- El pendiente (respuesta correcta y fuente del desafío activo) no vive en el repo: va como adjunto `pending-state.json` en el canal privado `RANKING_STORE_CHANNEL_ID`, y lo manejan `loadState()` y `saveState()` de `index.js`. El `state.json` del repo queda siempre en `{"pending": null}` a propósito, porque el repo es público. Si aparece un pendiente viejo en el repo, `loadState()` lo migra al almacén privado la primera vez.
 - Por eso el paso "Guardar cambios (colas, estado, ranking, opt-ins)" del workflow dice "Sin cambios que guardar" los días de reveal. No es una falla: el estado se guardó en Discord, no en un archivo del repo.
-- El modo \`auto\` (los tres crons y el dispatch por defecto) ya repara un cron salteado: en cada corrida revela si el pendiente tiene 11,5 h o más, publica si falta el desafío del día después de las 08:07 de Chile, y barre roles. El 15/12 el cron de las 23:07Z no se creó y el run de las 23:27Z, en auto, reveló igual.
+- El modo `auto` (los tres crons y el dispatch por defecto) ya repara un cron salteado: en cada corrida revela si el pendiente tiene 11,5 h o más, publica si falta el desafío del día después de las 08:07 de Chile, y barre roles. El 15/12 el cron de las 23:07Z no se creó y el run de las 23:27Z, en auto, reveló igual.
 - Lo único que el bot no cubre es que GitHub no corra nada durante horas.
