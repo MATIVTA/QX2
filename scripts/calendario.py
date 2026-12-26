@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Calendario oficial del DEMRE en #calendario-demre, con las tarjetas del tablero.
+
+Lee calendario/demre.json, arma una tarjeta por hito con el mismo motor de
+imagen del tablero de ensayos (tarjetas.py, copiado de tablero_img.py de
+PAES-X) y mantiene UN mensaje en el canal: si ya existe lo edita, si no lo
+publica. Publica el bot de QX2, con el apodo del servidor puesto en PAES X.
+"""
+
+import datetime as dt
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+import uuid
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tarjetas  # noqa: E402
+
+API = "https://discord.com/api/v10"
+GUILD = "1520940076614553650"
+TOKEN = os.environ.get("DISCORD_TOKEN", "")
+CFG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "calendario", "demre.json")
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
+DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+NICK = "PAES X"
+ACCENT = 0x5865F2
+FOOT = "-# PAES X • Tu esfuerzo de hoy es tu cupo de mañana."
+
+
+def cabeceras():
+    return {"Authorization": f"Bot {TOKEN}"}
+
+
+def hoy_chile():
+    return dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)
+
+
+def peticion_json(metodo, ruta, cuerpo=None):
+    datos = json.dumps(cuerpo).encode() if cuerpo is not None else None
+    req = urllib.request.Request(f"{API}{ruta}", data=datos, method=metodo,
+                                 headers={**cabeceras(), "Content-Type": "application/json"})
+    with urllib.request.urlopen(req) as r:
+        texto = r.read()
+        return json.loads(texto) if texto else {}
+
+
+def peticion_multipart(metodo, ruta, payload, archivos):
+    borde = "----paesx" + uuid.uuid4().hex
+    partes = []
+    partes.append((f"--{borde}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\n"
+                   f"Content-Type: application/json\r\n\r\n{json.dumps(payload)}\r\n").encode())
+    for i, (nombre, contenido) in enumerate(archivos):
+        partes.append((f"--{borde}\r\nContent-Disposition: form-data; name=\"files[{i}]\"; "
+                       f"filename=\"{nombre}\"\r\nContent-Type: image/png\r\n\r\n").encode())
+        partes.append(contenido)
+        partes.append(b"\r\n")
+    partes.append(f"--{borde}--\r\n".encode())
+    cuerpo = b"".join(partes)
+    req = urllib.request.Request(f"{API}{ruta}", data=cuerpo, method=metodo,
+                                 headers={**cabeceras(),
+                                          "Content-Type": f"multipart/form-data; boundary={borde}"})
+    with urllib.request.urlopen(req) as r:
+        return r.status, (json.loads(r.read() or b"{}") if metodo == "POST" else {})
+
+
+def tarjeta_de(hito, hoy):
+    f = dt.date.fromisoformat(hito["fecha"])
+    dias = (f - hoy).days
+    if dias < 0:
+        clave, estado = "pasado", "rendido"
+    elif dias == 0:
+        clave, estado = "hoy", "HOY"
+    elif dias <= 7:
+        clave, estado = "pronto", f"En {dias} día" + ("" if dias == 1 else "s")
+    else:
+        clave, estado = "proximo", f"En {dias} días"
+    return clave, {
+        "clave": clave,
+        "estado": estado,
+        "fecha_corta": f"{DIAS[f.weekday()]} {f.day} {MESES[f.month - 1]}",
+        "titulo": hito["titulo"],
+        "lugar": hito.get("detalle") or "",
+        "hora": (hito.get("hora") + " hrs") if hito.get("hora") else "Todo el día",
+        "organiza": "DEMRE",
+    }
+
+
+def poner_apodo():
+    try:
+        peticion_json("PATCH", f"/guilds/{GUILD}/members/@me", {"nick": NICK})
+        print(f"apodo del bot en el servidor: {NICK}")
+    except urllib.error.HTTPError as e:
+        print(f"aviso: no se pudo poner el apodo ({e.code})", file=sys.stderr)
+
+
+def main():
+    if not TOKEN:
+        print("ERROR: falta DISCORD_TOKEN", file=sys.stderr)
+        sys.exit(1)
+    cfg = json.load(open(CFG, encoding="utf-8"))
+    canal = str(cfg.get("canal") or "").strip()
+    if not canal:
+        print("falta el id del canal en calendario/demre.json", file=sys.stderr)
+        sys.exit(1)
+
+    hoy = hoy_chile().date()
+    hitos = sorted((h for h in cfg.get("hitos", []) if dt.date.fromisoformat(h["fecha"]) >= hoy),
+                   key=lambda h: (h["fecha"], h.get("hora") or ""))
+    if not hitos:
+        print("no hay hitos vigentes: no se publica nada")
+        return
+
+    archivos, inner = [], []
+    for i, hito in enumerate(hitos, 1):
+        clave, datos = tarjeta_de(hito, hoy)
+        nombre = f"hito_{i}.png"
+        archivos.append((nombre, tarjetas.tarjeta_v4(datos)))
+        inner.append({"type": 12, "items": [{"media": {"url": "attachment://" + nombre}}]})
+
+    cab = (f"# 📅 Calendario DEMRE\n"
+           f"Fechas oficiales del proceso de Admisión 2027. Este mensaje se actualiza solo; "
+           f"no se publica uno nuevo.\n"
+           f"-# verde: más adelante · naranja: esta semana · dorado: hoy · revisado {hoy.day} {MESES[hoy.month - 1]}")
+    comps = [{"type": 17, "accent_color": ACCENT,
+              "components": [{"type": 10, "content": cab}, {"type": 14, "divider": True, "spacing": 1}]
+              + inner + [{"type": 10, "content": FOOT}]}]
+    payload = {"flags": 32768, "components": comps, "allowed_mentions": {"parse": []},
+               "attachments": [{"id": i, "filename": n} for i, (n, _) in enumerate(archivos)]}
+
+    poner_apodo()
+
+    previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
+    yo = peticion_json("GET", "/users/@me")
+    propio = next((m for m in previos
+                   if m.get("author", {}).get("id") == yo.get("id") and (m.get("flags") or 0) & 32768), None)
+
+    if propio:
+        estado, _ = peticion_multipart("PATCH", f"/channels/{canal}/messages/{propio['id']}", payload, archivos)
+        print(f"calendario editado en el mismo lugar ({propio['id']}) -> {estado}")
+    else:
+        estado, datos = peticion_multipart("POST", f"/channels/{canal}/messages", payload, archivos)
+        print(f"calendario publicado -> {estado} {datos.get('id', '')}")
+
+
+if __name__ == "__main__":
+    main()
