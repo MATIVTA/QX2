@@ -13,7 +13,11 @@ const NOMBRE = 'calendario-demre';
   console.log('categorias:', cats.map((c) => `${c.name} (${c.id})`).join(' | '));
   const existente = canales.find((c) => c.name === NOMBRE);
   if (existente) { console.log(`ya existe ${NOMBRE}: ${existente.id}`); return; }
-  const cat = cats.find((c) => /calendario|demre|eventos/i.test(c.name));
+  // #eventos-paes y #anuncios viven en INFORMACIÓN: el calendario va ahí.
+  const CATEGORIA = process.env.CATEGORIA_ID || '1520940533005156403';
+  const cat = cats.find((c) => c.id === CATEGORIA)
+    || cats.find((c) => /informaci/i.test(c.name))
+    || cats.find((c) => /calendario|demre|eventos/i.test(c.name));
   console.log('categoria elegida:', cat ? `${cat.name} (${cat.id})` : 'ninguna (va sin categoria)');
   if (modo !== 'aplicar') { console.log('modo ver: no se crea nada'); return; }
   const cuerpo = {
