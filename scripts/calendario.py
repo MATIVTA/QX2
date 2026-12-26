@@ -29,8 +29,12 @@ ACCENT = 0x5865F2
 FOOT = "-# PAES X • Tu esfuerzo de hoy es tu cupo de mañana."
 
 
+UA = "DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
+
+
 def cabeceras():
-    return {"Authorization": f"Bot {TOKEN}"}
+    # Discord responde 403 a peticiones con el User-Agent por defecto de urllib.
+    return {"Authorization": f"Bot {TOKEN}", "User-Agent": UA}
 
 
 def hoy_chile():
@@ -41,9 +45,13 @@ def peticion_json(metodo, ruta, cuerpo=None):
     datos = json.dumps(cuerpo).encode() if cuerpo is not None else None
     req = urllib.request.Request(f"{API}{ruta}", data=datos, method=metodo,
                                  headers={**cabeceras(), "Content-Type": "application/json"})
-    with urllib.request.urlopen(req) as r:
-        texto = r.read()
-        return json.loads(texto) if texto else {}
+    try:
+        with urllib.request.urlopen(req) as r:
+            texto = r.read()
+            return json.loads(texto) if texto else {}
+    except urllib.error.HTTPError as e:
+        print(f"ERROR {metodo} {ruta}: {e.code} {e.read()[:200]!r}", file=sys.stderr)
+        raise
 
 
 def peticion_multipart(metodo, ruta, payload, archivos):
@@ -61,8 +69,12 @@ def peticion_multipart(metodo, ruta, payload, archivos):
     req = urllib.request.Request(f"{API}{ruta}", data=cuerpo, method=metodo,
                                  headers={**cabeceras(),
                                           "Content-Type": f"multipart/form-data; boundary={borde}"})
-    with urllib.request.urlopen(req) as r:
-        return r.status, (json.loads(r.read() or b"{}") if metodo == "POST" else {})
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, (json.loads(r.read() or b"{}") if metodo == "POST" else {})
+    except urllib.error.HTTPError as e:
+        print(f"ERROR {metodo} {ruta}: {e.code} {e.read()[:400]!r}", file=sys.stderr)
+        raise
 
 
 def tarjeta_de(hito, hoy):
