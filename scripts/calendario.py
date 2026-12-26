@@ -7,6 +7,7 @@ PAES-X) y mantiene UN mensaje en el canal: si ya existe lo edita, si no lo
 publica. Publica el bot de QX2, con el apodo del servidor puesto en PAES X.
 """
 
+import base64
 import datetime as dt
 import json
 import os
@@ -21,7 +22,9 @@ import tarjetas  # noqa: E402
 API = "https://discord.com/api/v10"
 GUILD = "1520940076614553650"
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
-CFG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "calendario", "demre.json")
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.path.join(RAIZ, "calendario", "demre.json")
+ICONO = os.path.join(RAIZ, "calendario", "paesx_icon.png")
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
 DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 NICK = "PAES X"
@@ -107,6 +110,50 @@ def poner_apodo():
         print(f"aviso: no se pudo poner el apodo ({e.code})", file=sys.stderr)
 
 
+def poner_avatar():
+    """Pone el logo de PAES X como avatar del bot (se aplica a todos sus mensajes)."""
+    if not os.path.exists(ICONO):
+        print("aviso: falta calendario/paesx_icon.png; no se cambia el avatar", file=sys.stderr)
+        return
+    try:
+        with open(ICONO, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        peticion_json("PATCH", "/users/@me", {"avatar": f"data:image/png;base64,{b64}"})
+        print("avatar del bot: logo de PAES X")
+    except urllib.error.HTTPError as e:
+        print(f"aviso: no se pudo cambiar el avatar ({e.code})", file=sys.stderr)
+
+
+def recordatorios(canal, hitos, hoy, yo_id):
+    """Cuenta regresiva en el canal nuevo: un aviso cuando falta 1 día o es hoy."""
+    previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
+    ya = set()
+    for m in previos:
+        if m.get("author", {}).get("id") != yo_id:
+            continue
+        for a in (m.get("attachments") or []):
+            ya.add(a.get("filename") or "")
+    for hito in hitos:
+        dias = (dt.date.fromisoformat(hito["fecha"]) - hoy).days
+        if dias not in (0, 1):
+            continue
+        marca = f"recordatorio-{hito['fecha']}.png"
+        if marca in ya:
+            print(f"recordatorio de {hito['fecha']} ya estaba publicado")
+            continue
+        _, datos = tarjeta_de(hito, hoy)
+        png = tarjetas.tarjeta_v4(datos)
+        hora = f" a las {hito['hora']} hrs" if hito.get("hora") else ""
+        cuando = "Hoy" if dias == 0 else "Mañana"
+        texto = (f"## ⏳ {cuando} · {hito['titulo']}\n"
+                 f"{hito.get('detalle') or ''}{hora}\n"
+                 f"-# Cuenta regresiva del calendario DEMRE · Admisión 2027").strip()
+        payload = {"content": texto, "allowed_mentions": {"parse": []},
+                   "attachments": [{"id": 0, "filename": marca}]}
+        estado, _ = peticion_multipart("POST", f"/channels/{canal}/messages", payload, [(marca, png)])
+        print(f"recordatorio publicado ({cuando.lower()} {hito['fecha']}) -> {estado}")
+
+
 def main():
     if not TOKEN:
         print("ERROR: falta DISCORD_TOKEN", file=sys.stderr)
@@ -142,9 +189,10 @@ def main():
                "attachments": [{"id": i, "filename": n} for i, (n, _) in enumerate(archivos)]}
 
     poner_apodo()
+    poner_avatar()
 
-    previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
     yo = peticion_json("GET", "/users/@me")
+    previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
     propio = next((m for m in previos
                    if m.get("author", {}).get("id") == yo.get("id") and (m.get("flags") or 0) & 32768), None)
 
@@ -154,6 +202,8 @@ def main():
     else:
         estado, datos = peticion_multipart("POST", f"/channels/{canal}/messages", payload, archivos)
         print(f"calendario publicado -> {estado} {datos.get('id', '')}")
+
+    recordatorios(canal, hitos, hoy, yo.get("id"))
 
 
 if __name__ == "__main__":
