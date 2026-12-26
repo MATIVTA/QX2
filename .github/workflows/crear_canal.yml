@@ -1,0 +1,22 @@
+name: Crear canal (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        type: choice
+        default: ver
+        options:
+          - ver
+          - aplicar
+jobs:
+  canal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/crear_calendario.js
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          MODE: ${{ github.event.inputs.modo }}
