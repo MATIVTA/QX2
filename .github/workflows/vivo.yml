@@ -1,42 +1,73 @@
 name: Bot interactivo (comandos)
-
+# Propuesta de reemplazo para QX2/.github/workflows/vivo.yml
+# Mismo cron (minuto 23) y mismo workflow_dispatch. Cambia solo el tamaño de los
+# bloques y que no se levanta de madrugada. No toca index.js ni quiz_v2.yml:
+# el desafío diario y el reveal siguen igual.
 on:
   workflow_dispatch:
   schedule:
     - cron: "23 * * * *"
-
 concurrency:
   group: vivo
   cancel-in-progress: false
-
 permissions:
   contents: read
   actions: write
-
 jobs:
   vivo:
     runs-on: ubuntu-latest
-    timeout-minutes: 345
+    timeout-minutes: 60
     steps:
+      - name: Ventana de atención (08:00 a 24:00 de Chile)
+        id: win
+        run: |
+          h=$(TZ=America/Santiago date +%H)
+          if [ "$h" -ge 8 ]; then
+            echo "on=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=0" >> "$GITHUB_OUTPUT"
+            echo "Fuera de la ventana ($h h en Chile): no se levanta el bot."
+          fi
       - uses: actions/checkout@v4
+        if: steps.win.outputs.on == '1'
       - uses: actions/setup-node@v4
+        if: steps.win.outputs.on == '1'
         with:
           node-version: "20"
-      - run: npm install
+      - name: Caché de npm
+        if: steps.win.outputs.on == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package.json') }}
+      - name: Instalar dependencias Node
+        if: steps.win.outputs.on == '1'
+        run: npm install --no-audit --no-fund
       - uses: actions/setup-python@v5
+        if: steps.win.outputs.on == '1'
         with:
           python-version: "3.12"
-      - run: pip install pymupdf pillow
+      - name: Caché de pip
+        if: steps.win.outputs.on == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Instalar PyMuPDF y Pillow
+        if: steps.win.outputs.on == '1'
+        run: pip install -r requirements.txt
       - name: Bot interactivo
+        if: steps.win.outputs.on == '1'
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           ALLOWED_CHANNELS: "1579093155679051976,1521319129313841214"
           TEST_MODE: "1"
           PAYHIP_PRODUCT_SECRET: ${{ secrets.PAYHIP_PRODUCT_SECRET }}
           PRO_ROLE_ID: ${{ secrets.PRO_ROLE_ID }}
+          RUN_MINUTES: "50"
         run: node live.js
-      - name: Encadenar siguiente bloque
-        if: always()
+      - name: Encadenar siguiente bloque (solo dentro de la ventana)
+        if: always() && steps.win.outputs.on == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run vivo.yml --repo ${{ github.repository }}
