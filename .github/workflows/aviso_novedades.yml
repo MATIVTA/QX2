@@ -1,7 +1,12 @@
 name: Aviso de novedades (manual)
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mensaje:
+        description: "ID de un aviso ya publicado (vacio = publica uno nuevo)"
+        required: false
+        default: ""
 
 jobs:
   aviso:
@@ -14,3 +19,4 @@ jobs:
       - run: python scripts/aviso_novedades.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          MENSAJE_ID: ${{ inputs.mensaje }}
