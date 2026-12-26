@@ -81,7 +81,7 @@ def main():
 
     embed = {
         "title": "📅 Nuevo canal: calendario DEMRE",
-        "description": contenido,
+        "description": TEXTO,
         "color": 0x9E3B3F,
         "thumbnail": {"url": LOGO},
         "footer": {"text": "PAES X • Tu esfuerzo de hoy es tu cupo de mañana.",
