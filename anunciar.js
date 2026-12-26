@@ -10,7 +10,7 @@ async function mencion() {
   return m ? m.id : null;
 }
 (async () => {
-  const mid = await mencion(); console.log('mencion_rol_miembro', mid ? 'ok' : 'no encontrado');
+  let mid = null; // el rol Miembro se resuelve solo cuando el destino es #anuncios
   const dir = path.join(__dirname, 'anuncios');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : [];
   const cache = {};
@@ -22,7 +22,12 @@ async function mencion() {
     if (hechos.has(a.title)) { console.log(f, 'ya publicado'); continue; }
     const emb = { title: a.title, description: a.description, color: a.color || 0x7C3AED, footer: { text: FOOT } };
     if (a.fields) emb.fields = a.fields;
-    const r = await fetch(`${API}/channels/${chId}/messages`, { method: 'POST', headers: H, body: JSON.stringify({ ...(mid ? { content: `<@&${mid}>` } : {}), embeds: [emb], allowed_mentions: mid ? { roles: [mid] } : { parse: [] }, ...(a.button ? { components: [{ type: 1, components: [{ type: 2, style: 5, label: a.button.label, url: a.button.url }] }] } : {}) }) });
+    // La mencion al rol Miembro es solo para #anuncios: en otros canales
+    // (por ejemplo #desafios) nadie tiene por que recibir una notificacion.
+    const esAnuncios = chId === CH;
+    if (esAnuncios && mid === null) { mid = await mencion(); console.log('mencion_rol_miembro', mid ? 'ok' : 'no encontrado'); }
+    const mencionar = esAnuncios ? mid : null;
+    const r = await fetch(`${API}/channels/${chId}/messages`, { method: 'POST', headers: H, body: JSON.stringify({ ...(mencionar ? { content: `<@&${mencionar}>` } : {}), embeds: [emb], allowed_mentions: mencionar ? { roles: [mencionar] } : { parse: [] }, ...(a.button ? { components: [{ type: 1, components: [{ type: 2, style: 5, label: a.button.label, url: a.button.url }] }] } : {}) }) });
     console.log(f, 'POST', r.status);
     if (r.ok) { const pm = await r.json().catch(() => null); if (pm && pm.id) { const e = await fetch(`${API}/channels/${chId}/messages/${pm.id}/reactions/${encodeURIComponent(a.reaccion || '\u{1F44D}')}/@me`, { method: 'PUT', headers: H }); console.log(f, 'reaccion', e.status); } }
   }
