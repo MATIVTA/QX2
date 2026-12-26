@@ -9,6 +9,7 @@ publica. Publica el bot de QX2, con el apodo del servidor puesto en PAES X.
 
 import base64
 import datetime as dt
+import io
 import json
 import os
 import sys
@@ -111,15 +112,25 @@ def poner_apodo():
 
 
 def poner_avatar():
-    """Pone el logo de PAES X como avatar del bot (se aplica a todos sus mensajes)."""
+    """Pone el logo de PAES X como avatar del bot (cuadrado 512x512, data URI base64)."""
     if not os.path.exists(ICONO):
         print("aviso: falta calendario/paesx_icon.png; no se cambia el avatar", file=sys.stderr)
         return
     try:
-        with open(ICONO, "rb") as f:
-            b64 = base64.b64encode(f.read()).decode()
-        peticion_json("PATCH", "/users/@me", {"avatar": f"data:image/png;base64,{b64}"})
-        print("avatar del bot: logo de PAES X")
+        from PIL import Image
+        yo = peticion_json("GET", "/users/@me")
+        antes = yo.get("avatar")
+        img = Image.open(ICONO).convert("RGBA")
+        lado = min(img.size)
+        izq = (img.width - lado) // 2
+        arr = (img.height - lado) // 2
+        img = img.crop((izq, arr, izq + lado, arr + lado)).resize((512, 512), Image.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, "PNG", optimize=True)
+        b64 = base64.b64encode(buf.getvalue()).decode()
+        despues = peticion_json("PATCH", "/users/@me", {"avatar": f"data:image/png;base64,{b64}"}).get("avatar")
+        print(f"avatar del bot: logo de PAES X 512x512 (antes {antes} -> ahora {despues})")
+        print(f"avatar servido: https://cdn.discordapp.com/avatars/{yo.get('id')}/{despues}.png")
     except urllib.error.HTTPError as e:
         print(f"aviso: no se pudo cambiar el avatar ({e.code})", file=sys.stderr)
 
