@@ -541,7 +541,13 @@ async function semanaTick({ soloVista = false } = {}) {
   if (!store.enabled) { console.log('semana: sin almacen privado, no hay ranking semanal'); return null; }
   const domingo = domingoEnCurso();
   const sem = store.data.semana;
-  if (sem && sem.inicio === domingo) {
+  if (!sem) {
+    // Primera vez: la base se toma recien el domingo, para no publicar una semana a medias.
+    if (fechaChileISO() !== domingo) {
+      console.log('semana: sin base previa; la primera base se toma el domingo ' + sumarDias(domingo, 7) + ' y esa semana se publica el ' + sumarDias(domingo, 14));
+      return { domingo, publicado: null };
+    }
+  } else if (sem.inicio === domingo) {
     console.log('semana: la base ya es la del domingo ' + domingo);
     return { domingo, publicado: null };
   }
@@ -671,7 +677,8 @@ client.once('ready', async () => {
       const lista = rankingDeLaSemana(st, base);
       console.log('semana preview: domingo en curso ' + domingo + ', base ' + ((st.data.semana && st.data.semana.inicio) || 'ninguna') + ', personas en el almacen ' + Object.keys(st.data.users || {}).length + ', con puntos esta semana ' + lista.length);
       const muestra = lista.slice(0, 3).map((x) => ({ nombre: x.nombre.slice(0, 1) + '***(' + x.nombre.length + ')', puntos: x.puntos }));
-      console.log('semana preview: ' + JSON.stringify({ semana: { inicio: domingo, fin: sumarDias(domingo, -1) }, ranking: muestra }));
+      const inicioVista = (st.data.semana && st.data.semana.inicio) || domingo;
+      console.log('semana preview: ' + JSON.stringify({ semana: { inicio: inicioVista, fin: sumarDias(inicioVista, 6) }, ranking: muestra }));
       const ordenado = lista.every((x, i) => i === 0 || lista[i - 1].puntos >= x.puntos);
       console.log('semana preview: orden descendente ok=' + ordenado + ', maximo=' + (lista[0] ? lista[0].puntos : 0) + ', minimo=' + (lista.length ? lista[lista.length - 1].puntos : 0));
     } else if (mode === 'rolesweep') {
@@ -769,4 +776,3 @@ client.once('ready', async () => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
-
