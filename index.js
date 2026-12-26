@@ -516,6 +516,7 @@ function chileParts(ms) {
 // La base de cada domingo vive en el almacen privado (store.data.semana). El unico archivo publico
 // es ranking_semanal.json: nombre y puntos de la semana, sin ids ni nada mas.
 const SEMANA_FILE = path.join(__dirname, 'ranking_semanal.json');
+const TOP_SEMANA = 10; // el archivo publico lleva solo el Top 10 (nombre y puntos), nada mas
 function fechaChileISO(ms = Date.now()) { return chileParts(ms).day; }
 function sumarDias(fecha, n) {
   const d = new Date(fecha + 'T12:00:00Z');
@@ -554,10 +555,11 @@ async function semanaTick({ soloVista = false } = {}) {
   let publicado = null;
   if (sem && sem.inicio === sumarDias(domingo, -7)) {
     const lista = rankingDeLaSemana(store, sem.base);
-    publicado = { semana: { inicio: sem.inicio, fin: sumarDias(domingo, -1) }, ranking: lista };
+    const top = lista.slice(0, TOP_SEMANA);
+    publicado = top;
     if (!soloVista) {
-      fs.writeFileSync(SEMANA_FILE, JSON.stringify(publicado, null, 2) + '\n');
-      console.log('semana: publicado ranking_semanal.json con ' + lista.length + ' personas (' + sem.inicio + ' a ' + sumarDias(domingo, -1) + ')');
+      fs.writeFileSync(SEMANA_FILE, JSON.stringify(top, null, 2) + '\n');
+      console.log('semana: publicado ranking_semanal.json con el Top ' + top.length + ' de ' + lista.length + ' personas (' + sem.inicio + ' a ' + sumarDias(domingo, -1) + ')');
     } else {
       console.log('semana (vista): la semana ' + sem.inicio + ' a ' + sumarDias(domingo, -1) + ' tendria ' + lista.length + ' personas');
     }
@@ -678,7 +680,7 @@ client.once('ready', async () => {
       console.log('semana preview: domingo en curso ' + domingo + ', base ' + ((st.data.semana && st.data.semana.inicio) || 'ninguna') + ', personas en el almacen ' + Object.keys(st.data.users || {}).length + ', con puntos esta semana ' + lista.length);
       const muestra = lista.slice(0, 3).map((x) => ({ nombre: x.nombre.slice(0, 1) + '***(' + x.nombre.length + ')', puntos: x.puntos }));
       const inicioVista = (st.data.semana && st.data.semana.inicio) || domingo;
-      console.log('semana preview: ' + JSON.stringify({ semana: { inicio: inicioVista, fin: sumarDias(inicioVista, 6) }, ranking: muestra }));
+      console.log('semana preview: semana ' + inicioVista + ' a ' + sumarDias(inicioVista, 6) + ', se publicaria el Top ' + Math.min(TOP_SEMANA, lista.length) + ' de ' + lista.length + ': ' + JSON.stringify(muestra));
       const ordenado = lista.every((x, i) => i === 0 || lista[i - 1].puntos >= x.puntos);
       console.log('semana preview: orden descendente ok=' + ordenado + ', maximo=' + (lista[0] ? lista[0].puntos : 0) + ', minimo=' + (lista.length ? lista[lista.length - 1].puntos : 0));
     } else if (mode === 'rolesweep') {
