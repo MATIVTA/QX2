@@ -11,8 +11,11 @@ const FIRMA = 'Hito del calendario oficial DEMRE';
   const modo = (process.env.MODE || 'ver').trim();
   const ms = await (await fetch(`${API}/channels/${CANAL}/messages?limit=50`, { headers: H })).json();
   if (!Array.isArray(ms)) { console.log('no se pudo listar:', JSON.stringify(ms).slice(0, 200)); process.exit(1); }
+  for (const m of ms.slice(0, 12)) {
+    const txt = JSON.stringify(m.components || m.embeds || []);
+    console.log(`ver ${m.id} bot=${!!(m.author && m.author.bot)} webhook=${m.webhook_id || "-"} flags=${m.flags || 0} len=${txt.length} :: ${txt.slice(0, 90)}`);
+  }
   const objetivos = ms.filter((m) => {
-    if (!m.webhook_id) return false;
     const texto = JSON.stringify(m.components || []) + JSON.stringify(m.embeds || []);
     return texto.includes(FIRMA);
   });
