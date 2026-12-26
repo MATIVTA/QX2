@@ -85,7 +85,7 @@ def tarjeta(draw, y, c):
 
 
 # ---- v4: tarjeta individual (layout del boceto del usuario) ----
-CW, CH = 920, 200
+CW, CH = 920, 258
 
 
 def envolver(d, texto, fnt, ancho, max_lin=2):
@@ -103,35 +103,62 @@ def envolver(d, texto, fnt, ancho, max_lin=2):
 
 
 def tarjeta_v4(c):
-    """PNG RGBA de una tarjeta: titulo grande arriba; abajo izq lugar y hora, divisor, abajo der organizador."""
+    """PNG RGBA de una tarjeta: titulo grande arriba, los detalles completos
+    (sin recortar) y abajo la hora y el organizador. Nada se trunca: si un
+    texto no entra, se baja el cuerpo o se reparte en mas lineas, y el alto de
+    la tarjeta se ajusta al contenido."""
     fill, dark = COLORES[c["clave"]]
-    img = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, CW - 1, CH - 1], radius=24, fill=fill, outline=dark, width=4)
+
+    # medidas primero, para saber cuanto mide la tarjeta
+    medidor = ImageDraw.Draw(Image.new("RGBA", (CW, 10)))
+
+    est = c["fecha_corta"] + " · " + (c["estado"].lower() if c["clave"] != "pasado" else "rendido")
     f_b = fuente(True, 20)
-    est = c["fecha_corta"] + " · " + c["estado"].lower() if c["clave"] != "pasado" else c["fecha_corta"] + " · rendido"
-    tw = d.textlength(est, font=f_b)
+    tw = medidor.textlength(est, font=f_b)
+    while tw + 60 > CW - 120 and f_b.size > 13:
+        f_b = fuente(True, f_b.size - 1)
+        tw = medidor.textlength(est, font=f_b)
     px1 = CW - 22
     px0 = px1 - tw - 30
+
+    ancho_titulo = px0 - 30 - 18
+    f_t, lins = fuente(True, 32), [c["titulo"]]
+    for tam in (32, 29, 26, 23):
+        f_t = fuente(True, tam)
+        lins = envolver(medidor, c["titulo"], f_t, ancho_titulo, 2)
+        if not any(l.endswith("...") for l in lins):
+            break
+
+    f_d = fuente(False, 23)
+    det = (c.get("lugar") or "").strip()
+    dl = envolver(medidor, det, f_d, CW - 60, 3) if det else []
+
+    alto = 14 + len(lins) * (f_t.size + 6) + (8 + len(dl) * 28 if dl else 0) + 18 + 46
+    alto = max(alto, 190)
+
+    img = Image.new("RGBA", (CW, alto), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, CW - 1, alto - 1], radius=24, fill=fill, outline=dark, width=4)
+
     d.rounded_rectangle([px0, 18, px1, 54], radius=18, fill=(255, 255, 255))
     d.text((px0 + 15, 24), est, font=f_b, fill=dark)
-    f_t = fuente(True, 34)
-    lins = envolver(d, c["titulo"], f_t, px0 - 30 - 20, 2)
-    y = 16 if len(lins) == 2 else 24
+
+    y = 14
     for l in lins:
         d.text((30, y), l, font=f_t, fill=BLANCO)
-        y += 42
-    f_n, f_s = fuente(False, 25), fuente(True, 25)
-    mid = 500
-    d.text((30, 112), recortar(d, c["lugar"], f_n, mid - 50), font=f_n, fill=BLANCO)
-    d.text((30, 152), c["hora"], font=f_s, fill=BLANCO)
-    d.rounded_rectangle([mid, 108, mid + 4, CH - 22], radius=2, fill=BLANCO)
-    d.text((mid + 28, 100), "Organiza", font=fuente(False, 20), fill=SUAVE)
-    org = envolver(d, c["organiza"], f_s, CW - mid - 28 - 24, 2)
-    yy = 126
-    for l in org:
-        d.text((mid + 28, yy), l, font=f_s, fill=BLANCO)
-        yy += 30
+        y += f_t.size + 6
+
+    yd = y + 6
+    for l in dl:
+        d.text((30, yd), l, font=f_d, fill=SUAVE)
+        yd += 28
+
+    mid = 560
+    d.rounded_rectangle([mid, alto - 50, mid + 4, alto - 14], radius=2, fill=BLANCO)
+    d.text((30, alto - 44), c["hora"], font=fuente(True, 24), fill=BLANCO)
+    d.text((mid + 28, alto - 48), "Organiza", font=fuente(False, 18), fill=SUAVE)
+    d.text((mid + 28, alto - 28), c["organiza"], font=fuente(True, 22), fill=BLANCO)
+
     b = io.BytesIO()
     img.save(b, "PNG", optimize=True)
     return b.getvalue()
