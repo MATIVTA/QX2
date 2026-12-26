@@ -512,6 +512,62 @@ function chileParts(ms) {
   for (const p of f.formatToParts(new Date(ms))) o[p.type] = p.value;
   return { day: o.year + '-' + o.month + '-' + o.day, minutes: Number(o.hour) * 60 + Number(o.minute) };
 }
+// ---------- ranking semanal (domingo a domingo) para el resumen de #anuncios de PAES X ----------
+// La base de cada domingo vive en el almacen privado (store.data.semana). El unico archivo publico
+// es ranking_semanal.json: nombre y puntos de la semana, sin ids ni nada mas.
+const SEMANA_FILE = path.join(__dirname, 'ranking_semanal.json');
+function fechaChileISO(ms = Date.now()) { return chileParts(ms).day; }
+function sumarDias(fecha, n) {
+  const d = new Date(fecha + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function domingoEnCurso(ms = Date.now()) {
+  const hoy = fechaChileISO(ms);
+  return sumarDias(hoy, -new Date(hoy + 'T12:00:00Z').getUTCDay());
+}
+function rankingDeLaSemana(store, base) {
+  const out = [];
+  for (const [id, r] of Object.entries(store.data.users || {})) {
+    const puntos = (Number(r.a) || 0) - (Number(base && base[id]) || 0);
+    if (puntos > 0) out.push({ nombre: String(r.u || '').trim() || 'Anonimo', puntos });
+  }
+  return out.sort((a, b) => b.puntos - a.puntos || a.nombre.localeCompare(b.nombre, 'es'));
+}
+// Cierra la semana que termino (escribe el JSON) y abre la nueva con la base de hoy.
+// Con soloVista no escribe nada: sirve para probar el calculo desde el log.
+async function semanaTick({ soloVista = false } = {}) {
+  const store = await loadStore();
+  if (!store.enabled) { console.log('semana: sin almacen privado, no hay ranking semanal'); return null; }
+  const domingo = domingoEnCurso();
+  const sem = store.data.semana;
+  if (sem && sem.inicio === domingo) {
+    console.log('semana: la base ya es la del domingo ' + domingo);
+    return { domingo, publicado: null };
+  }
+  let publicado = null;
+  if (sem && sem.inicio === sumarDias(domingo, -7)) {
+    const lista = rankingDeLaSemana(store, sem.base);
+    publicado = { semana: { inicio: sem.inicio, fin: sumarDias(domingo, -1) }, ranking: lista };
+    if (!soloVista) {
+      fs.writeFileSync(SEMANA_FILE, JSON.stringify(publicado, null, 2) + '\n');
+      console.log('semana: publicado ranking_semanal.json con ' + lista.length + ' personas (' + sem.inicio + ' a ' + sumarDias(domingo, -1) + ')');
+    } else {
+      console.log('semana (vista): la semana ' + sem.inicio + ' a ' + sumarDias(domingo, -1) + ' tendria ' + lista.length + ' personas');
+    }
+  } else if (sem) {
+    console.log('semana: la base anterior (' + sem.inicio + ') no cubre una semana completa; no se publica y se reinicia en ' + domingo);
+  }
+  const base = {};
+  for (const [id, r] of Object.entries(store.data.users || {})) base[id] = Number(r.a) || 0;
+  if (!soloVista) {
+    store.data.semana = { inicio: domingo, base };
+    await saveStore(store);
+    console.log('semana: base del domingo ' + domingo + ' guardada para ' + Object.keys(base).length + ' personas');
+  }
+  return { domingo, publicado };
+}
+
 async function autoRun(client) {
   const now = Date.now();
   const state = await loadState();
@@ -536,6 +592,7 @@ async function autoRun(client) {
   } else {
     console.log('auto: aun no es hora de publicar (antes de las 08:07 de Chile)');
   }
+  try { await semanaTick(); } catch (e) { console.error('semana: fallo (no critico):', e.message || e); }
   try { await sweepMiembro(); } catch (e) { console.error('auto: rolesweep fallo (no critico):', e); }
 }
 
@@ -606,6 +663,17 @@ client.once('ready', async () => {
   try {
     if (mode === 'rolecheck') {
       await sweepMiembro({ dryRun: true });
+    } else if (mode === 'semanapreview') {
+      const st = await loadStore();
+      if (!st.enabled) throw new Error('semanapreview: sin RANKING_STORE_CHANNEL_ID');
+      const domingo = domingoEnCurso();
+      const base = (st.data.semana && st.data.semana.base) || {};
+      const lista = rankingDeLaSemana(st, base);
+      console.log('semana preview: domingo en curso ' + domingo + ', base ' + ((st.data.semana && st.data.semana.inicio) || 'ninguna') + ', personas en el almacen ' + Object.keys(st.data.users || {}).length + ', con puntos esta semana ' + lista.length);
+      const muestra = lista.slice(0, 3).map((x) => ({ nombre: x.nombre.slice(0, 1) + '***(' + x.nombre.length + ')', puntos: x.puntos }));
+      console.log('semana preview: ' + JSON.stringify({ semana: { inicio: domingo, fin: sumarDias(domingo, -1) }, ranking: muestra }));
+      const ordenado = lista.every((x, i) => i === 0 || lista[i - 1].puntos >= x.puntos);
+      console.log('semana preview: orden descendente ok=' + ordenado + ', maximo=' + (lista[0] ? lista[0].puntos : 0) + ', minimo=' + (lista.length ? lista[lista.length - 1].puntos : 0));
     } else if (mode === 'rolesweep') {
       await sweepMiembro();
     } else if (mode === 'fixlink') {
