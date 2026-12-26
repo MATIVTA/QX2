@@ -1,0 +1,7 @@
+{
+  "canal": "1531136613885673533",
+  "title": "⚔️ Reto de la semana: la respuesta era Bajó 4%",
+  "description": "Con un precio de $100, el alza del 20% lo deja en $120; el 20% de descuento se aplica sobre esos $120, no sobre los $100, así que resta $24 y el precio final queda en $96.\n\nSubir 20% y después bajar 20% no devuelve el precio original, porque los porcentajes se calculan sobre bases distintas: es el tipo de trampa que aparece seguido en la PAES.\n\nEste reto es nuestro, no un ejercicio oficial del DEMRE; la idea es que reconozcas el patrón y no lo pierdas en la prueba.",
+  "color": 10233776,
+  "reaccion": "👍"
+}
