@@ -1,0 +1,22 @@
+name: Calendario DEMRE (tarjetas)
+
+on:
+  schedule:
+    # Todos los días a las 11:30 UTC = 08:30 en Chile. Mantiene el mensaje fijo
+    # de #calendario-demre con las tarjetas del tablero: los colores cambian
+    # según lo que falta para cada hito.
+    - cron: "30 11 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow
+      - run: python scripts/calendario.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
