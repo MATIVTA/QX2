@@ -24,7 +24,6 @@ EMOJI = "🔥"
 EMOJI_URL = urllib.parse.quote(EMOJI)
 
 TEXTO = (
-    "**📅 Llegó el calendario DEMRE y el servidor quedó ordenado**\n"
     "El proceso de Admisión 2027 ya tiene su casa en el servidor.\n\n"
     f"**📅・calendario-demre** → canal nuevo, con las tarjetas del calendario oficial del DEMRE "
     "(<#" + CANAL_CALENDARIO + ">). Se actualizan solas cada mañana y cada tarjeta trae la cuenta "
@@ -73,11 +72,11 @@ def main():
     rol = rol_miembro()
     if rol:
         print(f"ping a: {rol['name']} ({rol['id']})")
-        contenido = f"<@&{rol['id']}>\n\n{TEXTO}"
+        contenido = f"<@&{rol['id']}>"
         menciones = {"parse": [], "roles": [rol["id"]]}
     else:
         print("aviso: no hay rol Miembro; se publica sin ping", file=sys.stderr)
-        contenido = TEXTO
+        contenido = ""
         menciones = {"parse": []}
 
     embed = {
@@ -88,12 +87,15 @@ def main():
         "footer": {"text": "PAES X • Tu esfuerzo de hoy es tu cupo de mañana.",
                    "icon_url": LOGO},
     }
-    payload = {"embeds": [embed], "allowed_mentions": menciones}
+    payload = {"content": contenido, "embeds": [embed], "allowed_mentions": menciones}
     ya = os.environ.get("MENSAJE_ID", "").strip()
     if ya:
-        mid = ya
-        print(f"mensaje ya publicado, no se publica otro: {mid}")
-    else:
+        try:
+            pedir("DELETE", f"/channels/{CANAL_ANUNCIOS}/messages/{ya}")
+            print(f"mensaje anterior borrado: {ya}")
+        except urllib.error.HTTPError as e:
+            print(f"aviso: no se pudo borrar {ya} ({e.code})", file=sys.stderr)
+    if True:
         msg = pedir("POST", f"/channels/{CANAL_ANUNCIOS}/messages", payload)
         mid = msg.get("id")
         print(f"aviso publicado -> {mid}")
@@ -106,8 +108,9 @@ def main():
         print(f"aviso: no se pudo poner la reaccion {EMOJI}", file=sys.stderr)
 
     vuelta = pedir("GET", f"/channels/{CANAL_ANUNCIOS}/messages/{mid}")
-    print("verificacion: content empieza con " + repr((vuelta.get("content") or "")[:40]))
-    print("menciones del mensaje: " + json.dumps(vuelta.get("mentions") or []))
+    print("verificacion: content = " + repr((vuelta.get("content") or "")[:60]))
+    print("roles mencionados: " + json.dumps(vuelta.get("mention_roles") or []))
+    print("descripcion del embed: " + str(len(((vuelta.get("embeds") or [{}])[0].get("description") or ""))) + " caracteres")
     print("embeds: " + str(len(vuelta.get("embeds") or [])) + " | titulo: " +
           ((vuelta.get("embeds") or [{}])[0].get("title") or ""))
     print("reacciones: " + json.dumps([(r["emoji"].get("name"), r["count"])
