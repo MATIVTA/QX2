@@ -11,8 +11,24 @@ const NOMBRE = 'calendario-demre';
   if (!Array.isArray(canales)) { console.log('no se pudo listar:', JSON.stringify(canales).slice(0, 200)); process.exit(1); }
   const cats = canales.filter((c) => c.type === 4);
   console.log('categorias:', cats.map((c) => `${c.name} (${c.id})`).join(' | '));
-  const existente = canales.find((c) => c.name === NOMBRE);
-  if (existente) { console.log(`ya existe ${NOMBRE}: ${existente.id}`); return; }
+  // Nombre con el formato del servidor: emoji, punto medio y nombre.
+  const NOMBRE_FINAL = process.env.NOMBRE_FINAL || '📅・calendario-demre';
+  const existente = canales.find((c) => c.name === NOMBRE || c.name === NOMBRE_FINAL);
+  if (existente) {
+    console.log(`ya existe: ${existente.id} (nombre actual: ${existente.name})`);
+    if (existente.name === NOMBRE_FINAL) { console.log('el nombre ya es el final'); return; }
+    if (modo !== 'aplicar') { console.log(`modo ver: se renombraria a ${NOMBRE_FINAL}`); return; }
+    const r = await fetch(`${API}/channels/${existente.id}`, {
+      method: 'PATCH', headers: H,
+      body: JSON.stringify({
+        name: NOMBRE_FINAL,
+        topic: 'Calendario oficial del DEMRE para el proceso de Admisión 2027. Solo lectura.',
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+    console.log(`renombrar -> ${r.status} ${d.name || JSON.stringify(d).slice(0, 120)}`);
+    return;
+  }
   // #eventos-paes y #anuncios viven en INFORMACIÓN: el calendario va ahí.
   const CATEGORIA = process.env.CATEGORIA_ID || '1520940533005156403';
   const cat = cats.find((c) => c.id === CATEGORIA)
