@@ -122,3 +122,14 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 - Por eso el paso "Guardar cambios (colas, estado, ranking, opt-ins)" del workflow dice "Sin cambios que guardar" los días de reveal. No es una falla: el estado se guardó en Discord, no en un archivo del repo.
 - El modo `auto` (los tres crons y el dispatch por defecto) ya repara un cron salteado: en cada corrida revela si el pendiente tiene 11,5 h o más, publica si falta el desafío del día después de las 08:07 de Chile, y barre roles. El 15/12 el cron de las 23:07Z no se creó y el run de las 23:27Z, en auto, reveló igual.
 - Lo único que el bot no cubre es que GitHub no corra nada durante horas.
+
+## Disparador externo del bot de comandos (26 dic 2026)
+
+`vivo.yml` ya no corre 24/7: cada bloque dura 50 min (`RUN_MINUTES=50`, techo de 60) y la puerta de la ventana solo lo levanta entre 08:00 y 24:00 de Chile. Fuera de esa ventana la corrida termina en segundos con los pasos del bot salteados.
+
+El primer bloque del día no puede depender del cron de GitHub, que dispara 2 a 5 veces al día y a cualquier hora. Para eso está el job externo en cron-job.org "QX2 vivo (bot de comandos) cada hora": crontab `33 * * * *`, POST a https://api.github.com/repos/MATIVTA/QX2/actions/workflows/vivo.yml/dispatches con cuerpo `{"ref":"main"}` y el token fine-grained de QX2 guardado en cron-job.org. Es el mismo patrón y la misma cuenta que el job del quiz ("QX2 quiz auto", minuto 27).
+Es idempotente y barato: si el dispatch llega con el bot ya arriba, GitHub deja un solo run pendiente por grupo de concurrencia y la cadena lo descarta; de noche cada dispatch arranca una corrida que sale en segundos.
+
+Si cron-job.org se cae, se pausa el job o se cambia esa contraseña: el bot sigue andando mientras la cadena esté viva (08:00 a 24:00 de Chile), pero al día siguiente no arranca solo. Se lanza a mano en Actions, "Bot interactivo (comandos)", Run workflow, y el job se revisa en https://console.cron-job.org/jobs.
+
+El desafío diario no depende de esto: `quiz_v2.yml` tiene su propio job externo ("QX2 quiz auto", minuto 27) y su modo `auto` que se repara solo.
