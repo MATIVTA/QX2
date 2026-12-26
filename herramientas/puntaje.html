@@ -4,590 +4,709 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de puntaje ponderado PAES — Admisión 2027</title>
-<meta name="description" content="Ingresa tus puntajes y compara tu ponderado en 77 carreras de 14 universidades, con las ponderaciones oficiales de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones del DEMRE y el Ministerio de Educación.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b16'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' font-weight='bold' text-anchor='middle' fill='%2322d3ee'%3EPX%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Ingresa tus puntajes PAES y calcula tu ponderado en los 2.174 programas de las 47 universidades del Sistema de Acceso, con las ponderaciones oficiales de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027.">
 <style>
-:root {
-  --bg: #0b0b16; --bg2: #12122a; --card: #151528; --hair: #26264a;
-  --ink: #f2f2fa; --ink2: #a5a5c3; --ink4: #6d6d8f;
-  --red: #e5262b; --cyan: #22d3ee; --yellow: #facc15; --green: #4ade80; --magenta: #ff2d78; --purple: #a78bfa;
+:root{
+  --bg:#0b0b16;--bg2:#12122a;--card:#151528;--hair:#26264a;
+  --ink:#f2f2fa;--ink2:#a5a5c3;--ink4:#6d6d8f;
+  --red:#e5262b;--cyan:#22d3ee;--yellow:#facc15;--green:#4ade80;--magenta:#ff2d78;--purple:#a78bfa;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5;
-  background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(229, 38, 43, 0.12), transparent), radial-gradient(ellipse 60% 30% at 80% 110%, rgba(34, 211, 238, 0.07), transparent); }
-.pc-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-
-/* --- logo y título arcade --- */
-.pc-logo { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 30px; letter-spacing: 4px; color: #fff;
-  text-shadow: 0 0 8px rgba(34, 211, 238, .8), 0 0 24px rgba(34, 211, 238, .35); margin: 0 0 2px; animation: pc-neonpulse 2.6s ease-in-out infinite; }
-.pc-logo span { color: var(--red); text-shadow: 0 0 8px rgba(229, 38, 43, .9), 0 0 26px rgba(229, 38, 43, .45); }
-.pc-tag { font-family: "Courier New", ui-monospace, monospace; font-size: 11px; letter-spacing: 2px; color: var(--ink4); text-transform: uppercase; margin: 0 0 18px; }
-@keyframes pc-neonpulse { 0%, 100% { opacity: 1; } 50% { opacity: .82; } }
-
-h1 { font-family: "Courier New", ui-monospace, monospace; font-size: 22px; line-height: 1.25; letter-spacing: 1px; margin: 4px 0 6px; color: var(--ink); text-shadow: 0 0 14px rgba(34, 211, 238, .25); }
-.pc-fact { color: var(--yellow); font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; text-shadow: 0 0 10px rgba(250, 204, 21, .4); }
-.pc-intro { color: var(--ink2); font-size: 15px; }
-h2 { font-family: "Courier New", ui-monospace, monospace; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; margin: 34px 0 6px; color: var(--cyan); text-shadow: 0 0 12px rgba(34, 211, 238, .35); }
-h3 { font-family: "Courier New", ui-monospace, monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 8px; color: var(--ink); }
-p { font-size: 15px; margin: 8px 0; }
-.pc-cap { font-size: 13px; color: var(--ink2); margin: 8px 0; }
-.pc-note { background: rgba(34, 211, 238, .08); border: 1px solid rgba(34, 211, 238, .35); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
-.pc-warn { background: rgba(250, 204, 21, .07); border: 1px solid rgba(250, 204, 21, .4); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
-
-/* --- campos --- */
-.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 4px; }
-@media (min-width: 640px) { .pc-grid { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; } }
-.pc-field label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink2); margin-bottom: 4px; }
-.pc-field input { width: 100%; padding: 10px 12px; font-size: 16px; background: var(--bg2); color: var(--ink); border: 1px solid var(--hair); border-radius: 10px; }
-.pc-field input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(34, 211, 238, .35), 0 0 14px rgba(34, 211, 238, .25); }
-.pc-problema { color: var(--magenta); font-size: 13px; margin: 6px 0; text-shadow: 0 0 8px rgba(255, 45, 120, .35); }
-
-/* --- botones máquina arcade --- */
-.pc-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-.pc-btn { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; letter-spacing: 1px; border: 1px solid var(--hair); background: linear-gradient(180deg, #1d1d38, #131324); color: var(--ink); border-radius: 10px; padding: 8px 14px; font-size: 13px; cursor: pointer;
-  box-shadow: 0 3px 0 #050510, 0 4px 10px rgba(0, 0, 0, .5); transition: transform .08s ease, box-shadow .08s ease, border-color .15s ease; }
-.pc-btn:hover { border-color: var(--cyan); box-shadow: 0 3px 0 #050510, 0 0 12px rgba(34, 211, 238, .35); }
-.pc-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #050510; }
-.pc-btn.sel { background: linear-gradient(180deg, #e5262b, #a1121a); border-color: #ff5a5e; color: #fff; box-shadow: 0 3px 0 #5c0a10, 0 0 16px rgba(229, 38, 43, .55); }
-.pc-btn.small { padding: 6px 11px; font-size: 12px; }
-
-/* --- tarjetas neón --- */
-.pc-card { border: 1px solid rgba(34, 211, 238, .28); border-radius: 12px; background: var(--card); padding: 14px 16px; margin: 0 0 12px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 0 14px rgba(34, 211, 238, .10); transition: box-shadow .2s ease, border-color .2s ease; }
-.pc-card:hover { border-color: rgba(34, 211, 238, .55); box-shadow: 0 0 18px rgba(34, 211, 238, .22); }
-.pc-card.sel { border-color: var(--yellow); box-shadow: 0 0 18px rgba(250, 204, 21, .35); }
-.pc-card.pend { opacity: .68; }
-.pc-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.pc-nombre { font-weight: 700; font-size: 15px; }
-.pc-uni { font-size: 12px; color: var(--ink2); margin-top: 2px; }
-.pc-pond { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 26px; color: var(--green); white-space: nowrap; text-shadow: 0 0 12px rgba(74, 222, 128, .45); }
-.pc-pond.vacio { color: var(--ink4); text-shadow: none; }
-
-.pc-barra { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 10px 0 2px; background: #1c1c33; }
-.pc-barra span { height: 100%; display: block; }
-.seg-cl { background: #22d3ee; } .seg-m1 { background: #4ade80; } .seg-elect { background: #facc15; }
-.seg-m2 { background: #a78bfa; } .seg-nem { background: #475569; } .seg-rank { background: #94a3b8; }
-
-.pc-meta { font-size: 13px; font-weight: 700; margin-top: 6px; }
-.pc-meta:not(.ok) { color: var(--yellow); text-shadow: 0 0 8px rgba(250, 204, 21, .3); }
-.pc-meta.ok { color: var(--green); text-shadow: 0 0 10px rgba(74, 222, 128, .4); animation: pc-acierto 1.8s ease-in-out infinite; }
-@keyframes pc-acierto { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
-.pc-faltan, .pc-pesos { font-size: 12px; color: var(--ink2); margin-top: 6px; }
-.pc-fuente { font-size: 12px; color: var(--ink4); margin-top: 2px; }
-.pc-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-
-/* --- HUD panorama --- */
-.pc-facts { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
-@media (min-width: 640px) { .pc-facts { grid-template-columns: 1fr 1fr 1fr; } }
-.pc-facts div { border: 1px solid rgba(250, 204, 21, .3); border-radius: 10px; background: var(--bg2); padding: 10px 12px; font-size: 13px; box-shadow: inset 0 0 18px rgba(0, 0, 0, .35); }
-.pc-facts dt { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink2); margin-bottom: 4px; }
-.pc-facts dd { margin: 0; font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 14px; color: var(--yellow); text-shadow: 0 0 10px rgba(250, 204, 21, .3); }
-
-/* --- tabla comparación --- */
-table.pc-tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
-table.pc-tabla th, table.pc-tabla td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
-table.pc-tabla th { color: var(--cyan); font-weight: 700; font-size: 12px; }
-table.pc-tabla td b { color: var(--green); }
-.pc-tabla-wrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: 10px; background: var(--card); padding: 4px 6px; }
-
-.pc-panel { border: 1px solid rgba(34, 211, 238, .3); border-radius: 12px; background: var(--card); padding: 14px 16px; margin-top: 12px; box-shadow: 0 0 14px rgba(34, 211, 238, .10); }
-ul.pc-lista { padding-left: 20px; font-size: 14px; color: var(--ink2); } ul.pc-lista li { margin: 6px 0; }
-ol.pc-pasos { padding-left: 20px; font-size: 14px; color: var(--ink2); } ol.pc-pasos li { margin: 8px 0; }
-a { color: var(--cyan); }
-.pc-footer { font-size: 12px; color: var(--ink4); margin-top: 32px; border-top: 1px solid var(--hair); padding-top: 12px; }
-.pc-motto { font-family: "Courier New", ui-monospace, monospace; letter-spacing: 1px; color: var(--ink2); margin-top: 10px; }
-.pc-motto b { color: var(--red); text-shadow: 0 0 8px rgba(229, 38, 43, .5); }
-.pc-picks { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 6px 0; }
-
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-image:radial-gradient(ellipse 80% 40% at 50% -10%,rgba(229,38,43,.12),transparent),radial-gradient(ellipse 60% 30% at 80% 110%,rgba(34,211,238,.07),transparent)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 14px 48px}
+.logo{font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:28px;letter-spacing:4px;color:#fff;
+  text-shadow:0 0 8px rgba(34,211,238,.8),0 0 24px rgba(34,211,238,.35);margin:0}
+.logo span{color:var(--red);text-shadow:0 0 8px rgba(229,38,43,.9),0 0 26px rgba(229,38,43,.45)}
+.tag{font-family:"Courier New",ui-monospace,monospace;font-size:11px;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin:2px 0 16px}
+h1{font-family:"Courier New",ui-monospace,monospace;font-size:20px;line-height:1.25;letter-spacing:.5px;margin:0 0 6px;text-shadow:0 0 14px rgba(34,211,238,.25)}
+.fact{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;text-shadow:0 0 10px rgba(250,204,21,.4)}
+h2{font-family:"Courier New",ui-monospace,monospace;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;margin:30px 0 8px;color:var(--cyan);text-shadow:0 0 12px rgba(34,211,238,.35)}
+h3{font-family:"Courier New",ui-monospace,monospace;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 6px}
+p{margin:8px 0;font-size:14.5px}
+.cap{font-size:12.5px;color:var(--ink2);margin:6px 0}
+.note{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.35);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.warn{background:rgba(250,204,21,.07);border:1px solid rgba(250,204,21,.4);border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(5,1fr)}}
+.field{min-width:0}
+.field label{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
+.field input{width:100%;padding:9px 10px;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--hair);border-radius:9px}
+.field input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+.problema{color:var(--magenta);font-size:12.5px;margin:6px 0}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.btn{font-family:"Courier New",ui-monospace,monospace;font-weight:700;letter-spacing:.5px;border:1px solid var(--hair);
+  background:linear-gradient(180deg,#1d1d38,#131324);color:var(--ink);border-radius:9px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--cyan)}
+.btn.sel{background:linear-gradient(180deg,#e5262b,#a1121a);border-color:#ff5a5e;color:#fff}
+.btn.small{padding:5px 10px;font-size:11.5px}
+.btn[disabled]{opacity:.45;cursor:default}
+.card{border:1px solid rgba(34,211,238,.28);border-radius:12px;background:var(--card);padding:12px 13px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 14px rgba(34,211,238,.10);min-width:0}
+.card.sel{border-color:var(--yellow);box-shadow:0 0 16px rgba(250,204,21,.3)}
+.card.pend{opacity:.72}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cname{font-weight:700;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.csub{font-size:11.5px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}
+.pond{font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:24px;color:var(--green);white-space:nowrap;text-shadow:0 0 12px rgba(74,222,128,.45)}
+.pond.vacio{color:var(--ink4);text-shadow:none;font-size:20px}
+.pbar{display:flex;height:5px;border-radius:3px;overflow:hidden;margin:9px 0 0;background:#1c1c33}
+.pbar span{height:100%;display:block}
+.seg-cl{background:#22d3ee}.seg-m1{background:#4ade80}.seg-elect{background:#facc15}
+.seg-m2{background:#a78bfa}.seg-nem{background:#7c8aa5}.seg-rank{background:#cbd5e1}.seg-esp{background:#ff2d78}
+.meta{font-size:12.5px;font-weight:700;margin-top:6px}
+.meta.no{color:var(--yellow)}.meta.ok{color:var(--green)}
+.faltan{font-size:12px;color:var(--ink2);margin-top:5px}
+.pesos{font-size:11.5px;color:var(--ink2);margin-top:5px;overflow-wrap:anywhere}
+.fuente{font-size:11px;color:var(--ink4);margin-top:3px}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#lista{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:820px){#lista{grid-template-columns:1fr 1fr}}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+@media(min-width:640px){.facts{grid-template-columns:repeat(3,1fr)}}
+.facts div{border:1px solid rgba(250,204,21,.3);border-radius:10px;background:var(--bg2);padding:9px 11px;min-width:0}
+.facts dt{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
+.facts dd{margin:0;font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:13.5px;color:var(--yellow);overflow-wrap:anywhere}
+#q,#q2{width:100%;padding:12px 14px;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--hair);border-radius:11px}
+#q:focus,#q2:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+.contador{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+ul.lista{padding-left:18px;font-size:13px;color:var(--ink2)}ul.lista li{margin:5px 0}
+ol.pasos{padding-left:18px;font-size:13px;color:var(--ink2)}ol.pasos li{margin:7px 0}
+a{color:var(--cyan)}
+.footer{font-size:11.5px;color:var(--ink4);margin-top:30px;border-top:1px solid var(--hair);padding-top:12px}
+.motto{font-family:"Courier New",ui-monospace,monospace;letter-spacing:1px;color:var(--ink2);margin-top:8px;font-size:12px}
+.motto b{color:var(--red)}
+.picks{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0}
+.panel{border:1px solid rgba(34,211,238,.3);border-radius:12px;background:var(--card);padding:12px 14px;margin-top:10px}
+.cmp{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:700px){.cmp{grid-template-columns:repeat(3,1fr)}}
+.cmp .card{padding:10px 11px}
+#cargando{font-size:13px;color:var(--ink2);padding:14px 0}
 </style>
 </head>
 <body>
-<div class="pc-wrap">
-  <div class="pc-logo">PAES <span>X</span></div>
-  <p class="pc-tag">Arcade de puntajes &middot; Admisi&oacute;n 2027</p>
+<div class="wrap">
+  <p class="logo">PAES <span>X</span></p>
+  <p class="tag">Arcade de puntajes &middot; Admisión 2027</p>
   <h1>Calculadora de puntaje ponderado PAES</h1>
-  <p class="pc-fact">Admisión 2027</p>
-  <p class="pc-intro" id="intro"></p>
+  <p class="fact">Admisión 2027 · 47 universidades</p>
+  <p class="cap" id="intro">Cargando las ponderaciones oficiales…</p>
 
   <h2>Tus puntajes</h2>
-  <p>Valores entre 100 y 1000. Si no rendiste una prueba, déjala vacía: las carreras que la necesiten quedarán marcadas como pendientes. Tus puntajes y tu meta se guardan solo en este navegador (localStorage de tu propio dispositivo): al volver a abrir la página estarán como los dejaste. Nada se envía a ningún servidor.</p>
-  <div class="pc-grid" id="campos"></div>
-  <div id="aviso-guardado"></div>
-  <div id="aviso-invalidos"></div>
-  <p class="pc-cap">Tu meta es el puntaje que quieres alcanzar, por ejemplo el corte del año pasado de la carrera que te interesa. Los cortes no están en esta calculadora: la Oferta del DEMRE no los publica y los de Admisión 2026 los informa cada universidad por separado.</p>
-  <div class="pc-note"><b>Sobre la electiva:</b> cuando una carrera pondera "Historia o Ciencias", la postulación centralizada usa la electiva que más te favorece. Así lo señalan las universidades en la misma Oferta. Cuando la carrera fija una sola electiva (por ejemplo Ciencias en Medicina), se usa esa.</div>
+  <p class="cap">Valores entre 100 y 1000. Si no rendiste una prueba, déjala vacía: las carreras que la necesiten quedan marcadas como pendientes. Se guardan solo en este navegador (localStorage); nada se envía a ningún servidor.</p>
+  <div class="grid" id="campos"></div>
+  <div id="aviso"></div>
+  <p class="cap">La meta es el puntaje que quieres alcanzar (por ejemplo el corte del año pasado). Los cortes no están en la Oferta del DEMRE: los publica cada universidad.</p>
+  <div class="note"><b>Sobre la electiva:</b> cuando la carrera pondera “Historia o Ciencias”, la postulación centralizada usa la electiva que más te favorece. Cuando fija una sola (por ejemplo Ciencias en Medicina), se usa esa. La prueba especial solo la piden algunas carreras de Arte, Música y Teatro.</div>
 
   <div id="panorama"></div>
 
-  <h2 id="titulo-resultados">Resultados</h2>
-  <div class="pc-grid" style="grid-template-columns:1fr">
-    <div class="pc-field"><label for="f-filtro">Filtrar por carrera o universidad</label><input id="f-filtro" type="text" autocomplete="off"></div>
-  </div>
-  <div class="pc-bar" id="orden-bar"></div>
-  <p class="pc-cap">Marca hasta 3 carreras con "Comparar" para verlas lado a lado. "Copiar" te deja el resultado listo para pegar en Discord o WhatsApp.</p>
-  <div id="resultados"></div>
+  <h2>Buscar carreras</h2>
+  <p class="cap">Escribe el nombre de la carrera, la universidad o la ciudad. Se puede buscar por código también.</p>
+  <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Medicina, U. de Chile, Valparaíso…" aria-label="Buscar carrera, universidad o ciudad">
+  <p class="contador" id="contador" aria-live="polite"></p>
+  <div class="bar" id="orden"></div>
+  <div id="cargando">Cargando 2.174 programas de las 47 universidades…</div>
+  <div id="lista"></div>
+  <div class="bar" id="masbar"></div>
 
   <div id="comparacion"></div>
 
   <h2>Modo meta: ¿qué necesito?</h2>
-  <p>Elige una carrera y la calculadora te dice cuánto necesitas en las pruebas que aún no ingresas para llegar a tu meta. Usa los puntajes de arriba: mientras más completes, más preciso el cálculo.</p>
-  <div class="pc-field" style="max-width:420px"><label for="mm-busca">Busca la carrera</label><input id="mm-busca" type="text" autocomplete="off"></div>
-  <div class="pc-picks" id="mm-picks"></div>
-  <div id="mm-panel"></div>
+  <p class="cap">Elige una carrera y la calculadora dice cuánto necesitas en las pruebas que aún no ingresas para llegar a tu meta.</p>
+  <input id="q2" type="search" autocomplete="off" placeholder="Busca la carrera" aria-label="Buscar carrera para el modo meta">
+  <div class="picks" id="picks"></div>
+  <div id="panel"></div>
 
   <h2>¿Otra carrera?</h2>
-  <p>Ingresa los porcentajes de cualquier carrera de la Oferta Definitiva que no esté en la lista. Deben sumar 100%.</p>
-  <div class="pc-grid" id="custom-campos"></div>
-  <div class="pc-bar" id="custom-electiva"></div>
-  <div id="custom-aviso"></div>
-  <p class="pc-cap">La calculadora personalizada usa el promedio mínimo general de 458 puntos (C. Lectora + M1). Si la carrera real exige un mínimo mayor (por ejemplo 485 o 500), verifícalo en su fila de la Oferta.</p>
-  <div id="custom-resultado"></div>
+  <p class="cap">Ingresa los porcentajes de cualquier carrera de la Oferta. Deben sumar 100%.</p>
+  <div class="grid" id="ccampos"></div>
+  <div class="bar" id="celect"></div>
+  <div id="caviso"></div>
+  <div id="cres"></div>
 
   <h2>Fuentes y verificación</h2>
-  <ul class="pc-lista">
-    <li>Todas las ponderaciones, mínimos y códigos salen de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Proceso de Admisión 2027 (Publicación oficial N°2, DEMRE y Ministerio de Educación, 24 de septiembre de 2026, versión del 13 de noviembre de 2026). Cada fila de esta calculadora se verificó contra la tabla impresa del documento, en la página que indica cada carrera, el 6 de diciembre de 2026.</li>
-    <li>Criterios generales de habilitación del mismo documento: puntajes vigentes de las PAES de Invierno 2025, Regular 2025, Invierno 2026 o Regular 2026 (se usa automáticamente el más alto de cada prueba), Competencia Lectora + M1 + al menos una electiva, M2 si la carrera la exige, y promedio C. Lectora y M1 de al menos 458 puntos o estar dentro del 10% superior de notas de tu promoción.</li>
-    <li>Las universidades pueden pedir un ponderado mínimo de postulación; si tu ponderado queda bajo ese mínimo, la postulación a esa carrera no es válida.</li>
-    <li>Lo que esta calculadora no tiene: puntajes de corte (último matriculado). Esos se conocen después de cada proceso y los publica cada universidad. Por eso la meta se ingresa a mano.</li>
-    <li>Los datos están fijos dentro de esta página: no consulta internet ni depende de ningún servicio. Funciona igual hoy, mañana y mientras dure el proceso, incluso sin conexión.</li>
+  <ul class="lista">
+    <li>Los 2.174 programas con sus ponderaciones, mínimos, vacantes y códigos salen de la <b>Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Proceso de Admisión 2027</b> (Publicación oficial N°2 del DEMRE y el Ministerio de Educación; portada del 24 de septiembre de 2026, archivo del 13 de noviembre de 2026, 577 páginas).</li>
+    <li>Las filas se extrajeron del PDF oficial con un programa (<code>extraer_oferta.py</code>), no a mano: cada fila se leyó de su tabla y se validó que sus ponderaciones sumen 100%. Cada carrera muestra la página impresa del documento.</li>
+    <li>Criterios generales del mismo documento: puntajes vigentes de las PAES de Invierno 2025, Regular 2025, Invierno 2026 o Regular 2026 (se usa el más alto de cada prueba), Competencia Lectora + M1 + al menos una electiva, M2 si la carrera la exige, y promedio C. Lectora y M1 de al menos 458 puntos o estar en el 10% superior de tu promoción.</li>
+    <li>Las universidades pueden fijar un ponderado mínimo de postulación: si tu ponderado queda bajo ese mínimo, la postulación a esa carrera no es válida.</li>
+    <li>Lo que esta calculadora no tiene: puntajes de corte (último matriculado). Se conocen después de cada proceso y los publica cada universidad; por eso la meta se ingresa a mano.</li>
   </ul>
   <p><a href="https://acceso.mineduc.cl/wp-content/uploads/2026/11/oferta-2027-13-11-26_compressed-1.pdf">Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (PDF oficial)</a></p>
   <p><a href="https://demre.cl/">Sitio oficial del DEMRE</a></p>
-  <div class="pc-warn"><b>Antes de postular:</b> confirma siempre la ponderación de tu carrera en la Oferta Definitiva y en el portal de la universidad: las condiciones finales las fija el proceso oficial de postulación de enero de 2027.</div>
+  <div class="warn"><b>Antes de postular:</b> confirma la ponderación de tu carrera en la Oferta Definitiva y en el portal de la universidad. Las condiciones finales las fija el proceso oficial de postulación de enero de 2027.</div>
 
   <h2>Cómo mantenerla al día</h2>
-  <p>La calculadora es autónoma: sus datos viven dentro de la página, con su fuente y fecha. Para el proceso siguiente solo hay que refrescar esos datos:</p>
-  <ol class="pc-pasos">
-    <li>Cuando el DEMRE publique la Oferta Definitiva de Admisión 2028 (sale alrededor de septiembre-octubre de 2027 en acceso.mineduc.cl y demre.cl), descargar el PDF oficial.</li>
-    <li>Para cada carrera de la lista, buscar su fila en la tabla de ponderaciones del PDF nuevo y actualizar porcentajes, mínimos, código y página impresa en la lista CARRERAS del código de esta página. Las columnas son: NEM, Ranking, C. Lectora, M1, Historia, Ciencias, M2, ponderado mínimo y promedio mínimo.</li>
-    <li>Revisar también las reglas generales de habilitación de las primeras páginas (vigencia de puntajes, promedio mínimo 458 o 10% superior) por si cambian.</li>
-    <li>Actualizar la fecha de verificación del pie. Mientras no se actualice, la página sigue mostrando Admisión 2027 con su fecha, para que nadie la confunda con datos vigentes.</li>
+  <ol class="pasos">
+    <li>Cuando el DEMRE publique la Oferta Definitiva del proceso siguiente (sale entre septiembre y noviembre en acceso.mineduc.cl y demre.cl), descarga el PDF oficial.</li>
+    <li>Corre <code>python3 extraer_oferta.py oferta-2028.pdf carreras2027.json</code>: el programa lee el PDF y reescribe el archivo de datos. Revisa el informe que imprime (filas, suma de pesos, universidades).</li>
+    <li>Copia el JSON nuevo a <code>herramientas/</code> y regenera <code>carreras2027.js</code> (es el mismo contenido con <code>window.CARRERAS2027 =</code> delante, para abrir la página con doble clic).</li>
+    <li>Actualiza la fecha y el nombre del proceso en esta página.</li>
   </ol>
 
-  <p class="pc-footer">Ponderaciones y mínimos verificados contra la Oferta Definitiva Admisión 2027 el 6 de diciembre de 2026. Los puntajes se guardan solo en tu navegador; nada se envía ni se publica desde esta página. Herramienta de la comunidad PAES X.</p>
-  <p class="pc-motto"><b>PAES X</b> &bull; Tu esfuerzo de hoy es tu cupo de ma&ntilde;ana.</p>
+  <p class="footer">Ponderaciones, mínimos y vacantes de la Oferta Definitiva Admisión 2027 (DEMRE y Mineduc). Los puntajes se guardan solo en tu navegador; nada se envía ni se publica desde esta página. Herramienta de la comunidad PAES X.</p>
+  <p class="motto"><b>PAES X</b> &bull; Tu esfuerzo de hoy es tu cupo de mañana.</p>
 </div>
 
 <script>
 'use strict';
-const CARRERAS = [{"uni": "U. Católica de Chile", "nombre": "Medicina", "sede": "Santiago", "codigo": "12058", "pagina": 18, "nem": 20, "ranking": 20, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Odontología", "sede": "Santiago", "codigo": "12056", "pagina": 18, "nem": 20, "ranking": 25, "cl": 10, "m1": 20, "electiva": "cien", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Enfermería", "sede": "Santiago", "codigo": "12057", "pagina": 17, "nem": 20, "ranking": 25, "cl": 10, "m1": 20, "electiva": "cien", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Kinesiología", "sede": "Santiago", "codigo": "12061", "pagina": 17, "nem": 20, "ranking": 25, "cl": 10, "m1": 20, "electiva": "cien", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Nutrición y Dietética", "sede": "Santiago", "codigo": "12060", "pagina": 18, "nem": 20, "ranking": 25, "cl": 10, "m1": 20, "electiva": "cien", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Medicina Veterinaria", "sede": "Santiago", "codigo": "12033", "pagina": 18, "nem": 20, "ranking": 20, "cl": 20, "m1": 25, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Derecho", "sede": "Santiago", "codigo": "12021", "pagina": 16, "nem": 20, "ranking": 20, "cl": 25, "m1": 10, "electiva": "hist", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Psicología", "sede": "Santiago", "codigo": "12017", "pagina": 19, "nem": 20, "ranking": 20, "cl": 25, "m1": 25, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Ingeniería", "sede": "Santiago", "codigo": "12039", "pagina": 17, "nem": 20, "ranking": 20, "cl": 10, "m1": 20, "electiva": "cien", "electivaPct": 15, "m2": 15, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Ingeniería Comercial", "sede": "Santiago", "codigo": "12014", "pagina": 17, "nem": 20, "ranking": 20, "cl": 10, "m1": 30, "electiva": "any", "electivaPct": 10, "m2": 10, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Arquitectura", "sede": "Santiago", "codigo": "12004", "pagina": 16, "nem": 20, "ranking": 20, "cl": 15, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Lic. en Ingeniería en Ciencia de la Computación", "sede": "Santiago", "codigo": "12100", "pagina": 17, "nem": 20, "ranking": 20, "cl": 10, "m1": 25, "electiva": "cien", "electivaPct": 15, "m2": 10, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Chile", "nombre": "Pedagogía en Educación General Básica", "sede": "Santiago", "codigo": "12024", "pagina": 18, "nem": 25, "ranking": 25, "cl": 20, "m1": 20, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. de Chile", "nombre": "Medicina", "sede": "Santiago", "codigo": "11083", "pagina": 269, "nem": 10, "ranking": 20, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 35, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Odontología", "sede": "Santiago", "codigo": "11095", "pagina": 270, "nem": 10, "ranking": 20, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 35, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Enfermería", "sede": "Santiago", "codigo": "11080", "pagina": 268, "nem": 10, "ranking": 20, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 35, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Kinesiología", "sede": "Santiago", "codigo": "11082", "pagina": 269, "nem": 10, "ranking": 20, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 35, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Nutrición y Dietética", "sede": "Santiago", "codigo": "11084", "pagina": 270, "nem": 10, "ranking": 20, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 35, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Medicina Veterinaria", "sede": "Santiago", "codigo": "11022", "pagina": 270, "nem": 10, "ranking": 20, "cl": 20, "m1": 35, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Derecho", "sede": "Santiago", "codigo": "11055", "pagina": 267, "nem": 20, "ranking": 20, "cl": 25, "m1": 10, "electiva": "hist", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Psicología", "sede": "Santiago", "codigo": "11069", "pagina": 270, "nem": 10, "ranking": 30, "cl": 25, "m1": 20, "electiva": "any", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Ingeniería y Ciencias - Plan Común", "sede": "Santiago", "codigo": "11045", "pagina": 269, "nem": 10, "ranking": 25, "cl": 10, "m1": 20, "electiva": "cien", "electivaPct": 15, "m2": 20, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Ingeniería Comercial", "sede": "Santiago", "codigo": "11042", "pagina": 268, "nem": 10, "ranking": 20, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 15, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Arquitectura", "sede": "Santiago", "codigo": "11001", "pagina": 267, "nem": 10, "ranking": 20, "cl": 20, "m1": 30, "electiva": "any", "electivaPct": 10, "m2": 10, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Periodismo", "sede": "Santiago", "codigo": "11068", "pagina": 270, "nem": 15, "ranking": 25, "cl": 25, "m1": 20, "electiva": "hist", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Chile", "nombre": "Pedagogía en Educación Básica", "sede": "Santiago", "codigo": "11523", "pagina": 270, "nem": 10, "ranking": 20, "cl": 25, "m1": 25, "electiva": "any", "electivaPct": 20, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Concepción", "nombre": "Medicina", "sede": "Concepción", "codigo": "13086", "pagina": 298, "nem": 15, "ranking": 25, "cl": 15, "m1": 35, "electiva": "cien", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Odontología", "sede": "Concepción", "codigo": "13091", "pagina": 298, "nem": 15, "ranking": 25, "cl": 25, "m1": 25, "electiva": "cien", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Enfermería", "sede": "Concepción", "codigo": "13087", "pagina": 295, "nem": 15, "ranking": 25, "cl": 25, "m1": 25, "electiva": "cien", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Kinesiología", "sede": "Concepción", "codigo": "13083", "pagina": 298, "nem": 15, "ranking": 25, "cl": 20, "m1": 25, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Derecho", "sede": "Concepción", "codigo": "13024", "pagina": 295, "nem": 15, "ranking": 25, "cl": 25, "m1": 25, "electiva": "hist", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Psicología", "sede": "Concepción", "codigo": "13067", "pagina": 299, "nem": 15, "ranking": 25, "cl": 20, "m1": 30, "electiva": "cien", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Ingeniería Civil", "sede": "Concepción", "codigo": "13069", "pagina": 296, "nem": 20, "ranking": 15, "cl": 15, "m1": 25, "electiva": "cien", "electivaPct": 10, "m2": 15, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Ingeniería Civil Informática", "sede": "Concepción", "codigo": "13073", "pagina": 296, "nem": 20, "ranking": 15, "cl": 15, "m1": 25, "electiva": "cien", "electivaPct": 10, "m2": 15, "pondMin": 500, "promMin": 485}, {"uni": "U. de Concepción", "nombre": "Ingeniería Civil Industrial", "sede": "Concepción", "codigo": "13072", "pagina": 296, "nem": 20, "ranking": 15, "cl": 15, "m1": 25, "electiva": "cien", "electivaPct": 10, "m2": 15, "pondMin": 500, "promMin": 485}, {"uni": "U. de Santiago", "nombre": "Ingeniería Civil en Informática - Plan Común", "sede": "Región Metropolitana", "codigo": "16113", "pagina": 383, "nem": 25, "ranking": 25, "cl": 15, "m1": 10, "electiva": "cien", "electivaPct": 10, "m2": 15, "pondMin": 550, "promMin": 485}, {"uni": "U. de Santiago", "nombre": "Ingeniería Civil Industrial", "sede": "Región Metropolitana", "codigo": "16003", "pagina": 384, "nem": 25, "ranking": 25, "cl": 10, "m1": 15, "electiva": "cien", "electivaPct": 10, "m2": 15, "pondMin": 550, "promMin": 485}, {"uni": "U. de Santiago", "nombre": "Ingeniería Comercial", "sede": "Región Metropolitana", "codigo": "16035", "pagina": 384, "nem": 10, "ranking": 40, "cl": 10, "m1": 25, "electiva": "any", "electivaPct": 10, "m2": 5, "pondMin": 550, "promMin": 485}, {"uni": "U. de Santiago", "nombre": "Pedagogía en Educación General Básica", "sede": "Región Metropolitana", "codigo": "16056", "pagina": 386, "nem": 10, "ranking": 40, "cl": 20, "m1": 20, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 550, "promMin": 485}, {"uni": "U. Técnica Federico Santa María", "nombre": "Ingeniería Civil Plan Común", "sede": "Casa Central, Valparaíso", "codigo": "15100", "pagina": 552, "nem": 15, "ranking": 20, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 10, "pondMin": 600, "promMin": 485}, {"uni": "U. Técnica Federico Santa María", "nombre": "Ingeniería Civil", "sede": "Casa Central, Valparaíso", "codigo": "15111", "pagina": 551, "nem": 15, "ranking": 20, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 10, "pondMin": 600, "promMin": 485}, {"uni": "U. Técnica Federico Santa María", "nombre": "Ingeniería Civil Informática", "sede": "Casa Central, Valparaíso", "codigo": "15160", "pagina": 552, "nem": 15, "ranking": 20, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 10, "pondMin": 600, "promMin": 485}, {"uni": "U. Técnica Federico Santa María", "nombre": "Ingeniería Civil Industrial", "sede": "Casa Central, Valparaíso", "codigo": "15170", "pagina": 552, "nem": 15, "ranking": 20, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 10, "pondMin": 600, "promMin": 485}, {"uni": "U. Técnica Federico Santa María", "nombre": "Arquitectura", "sede": "Casa Central, Valparaíso", "codigo": "15180", "pagina": 551, "nem": 15, "ranking": 25, "cl": 10, "m1": 40, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 550, "promMin": 485}, {"uni": "U. Católica de Valparaíso", "nombre": "Derecho", "sede": "Valparaíso", "codigo": "14030", "pagina": 49, "nem": 20, "ranking": 20, "cl": 30, "m1": 20, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": null, "promMin": 485}, {"uni": "U. Católica de Valparaíso", "nombre": "Ingeniería Civil", "sede": "Valparaíso", "codigo": "14081", "pagina": 49, "nem": 20, "ranking": 20, "cl": 15, "m1": 30, "electiva": "any", "electivaPct": 10, "m2": 5, "pondMin": null, "promMin": 485}, {"uni": "U. Adolfo Ibáñez", "nombre": "Derecho", "sede": "Santiago", "codigo": "42003", "pagina": 94, "nem": 10, "ranking": 30, "cl": 40, "m1": 10, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 640, "promMin": 500}, {"uni": "U. Adolfo Ibáñez", "nombre": "Psicología", "sede": "Santiago", "codigo": "42004", "pagina": 95, "nem": 10, "ranking": 30, "cl": 30, "m1": 20, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 640, "promMin": 500}, {"uni": "U. Adolfo Ibáñez", "nombre": "Ingeniería Comercial", "sede": "Santiago", "codigo": "42001", "pagina": 95, "nem": 10, "ranking": 25, "cl": 10, "m1": 45, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 640, "promMin": 500}, {"uni": "U. Adolfo Ibáñez", "nombre": "Ingeniería en Computer Science", "sede": "Santiago", "codigo": "42202", "pagina": 95, "nem": 10, "ranking": 25, "cl": 10, "m1": 40, "electiva": "any", "electivaPct": 10, "m2": 5, "pondMin": 640, "promMin": 500}, {"uni": "U. Adolfo Ibáñez", "nombre": "Comunicación Estratégica - Periodismo", "sede": "Santiago", "codigo": "42005", "pagina": 94, "nem": 10, "ranking": 30, "cl": 35, "m1": 15, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 640, "promMin": 500}, {"uni": "U. Andrés Bello", "nombre": "Medicina", "sede": "Las Condes, Santiago", "codigo": "41228", "pagina": 140, "nem": 10, "ranking": 30, "cl": 15, "m1": 20, "electiva": "cien", "electivaPct": 25, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. Andrés Bello", "nombre": "Medicina Veterinaria", "sede": "Santiago", "codigo": "41026", "pagina": 140, "nem": 20, "ranking": 10, "cl": 10, "m1": 30, "electiva": "cien", "electivaPct": 30, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Los Andes", "nombre": "Medicina", "sede": "Santiago", "codigo": "43014", "pagina": 330, "nem": 10, "ranking": 15, "cl": 20, "m1": 35, "electiva": "cien", "electivaPct": 20, "m2": 0, "pondMin": 770, "promMin": 500}, {"uni": "U. de Los Andes", "nombre": "Odontología", "sede": "Santiago", "codigo": "43018", "pagina": 330, "nem": 20, "ranking": 20, "cl": 15, "m1": 30, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": 660, "promMin": 500}, {"uni": "U. de Los Andes", "nombre": "Psicología", "sede": "Santiago", "codigo": "43025", "pagina": 330, "nem": 20, "ranking": 25, "cl": 20, "m1": 20, "electiva": "any", "electivaPct": 15, "m2": 0, "pondMin": 620, "promMin": 500}, {"uni": "U. de Los Andes", "nombre": "Ingeniería Civil (Plan Común)", "sede": "Santiago", "codigo": "43013", "pagina": 330, "nem": 10, "ranking": 25, "cl": 10, "m1": 40, "electiva": "cien", "electivaPct": 10, "m2": 5, "pondMin": 600, "promMin": 500}, {"uni": "U. Diego Portales", "nombre": "Medicina", "sede": "Santiago", "codigo": "38170", "pagina": 476, "nem": 10, "ranking": 20, "cl": 20, "m1": 40, "electiva": "cien", "electivaPct": 10, "m2": 0, "pondMin": 650, "promMin": 650}, {"uni": "U. Diego Portales", "nombre": "Derecho", "sede": "Santiago", "codigo": "38004", "pagina": 475, "nem": 10, "ranking": 20, "cl": 40, "m1": 20, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 600, "promMin": 600}, {"uni": "U. Diego Portales", "nombre": "Psicología", "sede": "Santiago", "codigo": "38005", "pagina": 477, "nem": 10, "ranking": 20, "cl": 35, "m1": 25, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 600, "promMin": 600}, {"uni": "U. Diego Portales", "nombre": "Ingeniería Comercial", "sede": "Santiago", "codigo": "38003", "pagina": 476, "nem": 10, "ranking": 35, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 530, "promMin": 500}, {"uni": "U. Diego Portales", "nombre": "Periodismo", "sede": "Santiago", "codigo": "38009", "pagina": 477, "nem": 10, "ranking": 30, "cl": 40, "m1": 10, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 500}, {"uni": "U. Diego Portales", "nombre": "Arquitectura", "sede": "Santiago", "codigo": "38083", "pagina": 475, "nem": 10, "ranking": 30, "cl": 20, "m1": 30, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 500, "promMin": 500}, {"uni": "U. Diego Portales", "nombre": "Ingeniería Civil Plan Común", "sede": "Santiago", "codigo": "38080", "pagina": 476, "nem": 10, "ranking": 30, "cl": 10, "m1": 35, "electiva": "any", "electivaPct": 10, "m2": 5, "pondMin": 500, "promMin": 500}, {"uni": "U. de Valparaíso", "nombre": "Medicina", "sede": "Casa Central", "codigo": "19040", "pagina": 424, "nem": 10, "ranking": 30, "cl": 20, "m1": 20, "electiva": "cien", "electivaPct": 20, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Valparaíso", "nombre": "Odontología", "sede": "Casa Central", "codigo": "19050", "pagina": 424, "nem": 25, "ranking": 25, "cl": 20, "m1": 20, "electiva": "cien", "electivaPct": 10, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Valparaíso", "nombre": "Medicina Veterinaria", "sede": "Casa Central", "codigo": "19101", "pagina": 424, "nem": 25, "ranking": 20, "cl": 20, "m1": 20, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Magallanes", "nombre": "Medicina", "sede": "Punta Arenas", "codigo": "33053", "pagina": 350, "nem": 20, "ranking": 25, "cl": 15, "m1": 25, "electiva": "any", "electivaPct": 15, "m2": 0, "pondMin": 650, "promMin": 600}, {"uni": "U. de Magallanes", "nombre": "Derecho", "sede": "Punta Arenas", "codigo": "33025", "pagina": 350, "nem": 35, "ranking": 15, "cl": 20, "m1": 10, "electiva": "hist", "electivaPct": 20, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Magallanes", "nombre": "Enfermería", "sede": "Punta Arenas", "codigo": "33060", "pagina": 350, "nem": 20, "ranking": 25, "cl": 15, "m1": 20, "electiva": "any", "electivaPct": 20, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. de Magallanes", "nombre": "Kinesiología", "sede": "Punta Arenas", "codigo": "33023", "pagina": 350, "nem": 30, "ranking": 40, "cl": 10, "m1": 10, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. Mayor", "nombre": "Medicina", "sede": "Santiago", "codigo": "39118", "pagina": 500, "nem": 10, "ranking": 20, "cl": 15, "m1": 25, "electiva": "cien", "electivaPct": 30, "m2": 0, "pondMin": 600, "promMin": 480}, {"uni": "U. Mayor", "nombre": "Odontología", "sede": "Santiago", "codigo": "39122", "pagina": 501, "nem": 10, "ranking": 20, "cl": 20, "m1": 40, "electiva": "any", "electivaPct": 10, "m2": 0, "pondMin": 550, "promMin": 550}, {"uni": "U. Mayor", "nombre": "Kinesiología", "sede": "Santiago", "codigo": "39117", "pagina": 500, "nem": 10, "ranking": 10, "cl": 20, "m1": 45, "electiva": "any", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 458}, {"uni": "U. Austral de Chile", "nombre": "Medicina", "sede": "Campus Isla Teja, Valdivia", "codigo": "17013", "pagina": 161, "nem": 10, "ranking": 30, "cl": 15, "m1": 30, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 500}, {"uni": "U. Austral de Chile", "nombre": "Medicina Veterinaria", "sede": "Campus Isla Teja, Valdivia", "codigo": "17014", "pagina": 161, "nem": 15, "ranking": 30, "cl": 10, "m1": 25, "electiva": "cien", "electivaPct": 20, "m2": 0, "pondMin": null, "promMin": 500}, {"uni": "U. Austral de Chile", "nombre": "Odontología", "sede": "Campus Isla Teja, Valdivia", "codigo": "17089", "pagina": 161, "nem": 15, "ranking": 35, "cl": 20, "m1": 15, "electiva": "cien", "electivaPct": 15, "m2": 0, "pondMin": null, "promMin": 500}];
+/* ---------- datos ---------- */
+var FUENTES = ['carreras2027.json', '../carreras2027.json'];
+var DATA = null, IDX = null;
+var CAMPOS = [['nem', 'NEM (notas)'], ['ranking', 'Ranking'], ['cl', 'Competencia Lectora'],
+  ['m1', 'Matemática 1 (M1)'], ['m2', 'Matemática 2 (M2)'], ['hist', 'Historia y Cs. Sociales'],
+  ['cien', 'Ciencias'], ['esp', 'Prueba especial'], ['meta', 'Tu meta']];
+var NOMBRES = {nem: 'NEM', ranking: 'Ranking', cl: 'C. Lectora', m1: 'M1', m2: 'M2', hist: 'Historia', cien: 'Ciencias', esp: 'prueba especial', meta: 'tu meta'};
 
-const CAMPOS = [
-  ['nem', 'NEM (notas)'], ['ranking', 'Ranking'], ['cl', 'Competencia Lectora'], ['m1', 'Matemática 1 (M1)'],
-  ['hist', 'Historia y Cs. Sociales'], ['cien', 'Ciencias'], ['m2', 'Matemática 2 (M2)'], ['meta', 'Tu meta (puntaje de corte objetivo)']
-];
-const NOMBRES = { nem: 'NEM', ranking: 'Ranking', cl: 'C. Lectora', m1: 'M1', hist: 'Historia', cien: 'Ciencias', m2: 'M2', meta: 'tu meta' };
+function norm(s) {
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+var CONECT = {de: 1, del: 1, la: 1, las: 1, los: 1, y: 1, en: 1, a: 1, al: 1, con: 1, para: 1, por: 1, el: 1};
+function pretty(s) {
+  return String(s).split(/\s+/).map(function (w, i) {
+    if (!w || /^\(.*\)$/.test(w) || w === '-' || w === '.') return w;
+    var low = w.toLowerCase();
+    if (i > 0 && CONECT[low]) return low;
+    if (low === 'pe' || low === 'm1' || low === 'm2') return w.toUpperCase();
+    return low.charAt(0).toUpperCase() + low.slice(1);
+  }).join(' ');
+}
 
-function parsePuntaje(v) {
-  const t = String(v).trim().replace(',', '.');
+function num(v) {
+  var t = String(v == null ? '' : v).trim().replace(',', '.');
   if (!t) return null;
-  const n = Number(t);
+  var n = Number(t);
   if (!isFinite(n) || n < 100 || n > 1000) return null;
   return n;
 }
 function fmt(n) {
-  const r = Math.round(n * 10) / 10;
+  var r = Math.round(n * 10) / 10;
   return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)).replace('.', ',');
 }
-function key(c) { return c.codigo + '|' + c.uni + '|' + c.sede; }
-
-function electivaValor(c, p) {
-  const hist = parsePuntaje(p.hist), cien = parsePuntaje(p.cien);
-  if (c.electiva === 'cien') return { valor: cien, usada: cien === null ? null : 'Ciencias', faltante: cien === null ? 'Ciencias' : null, incompleta: false };
-  if (c.electiva === 'hist') return { valor: hist, usada: hist === null ? null : 'Historia', faltante: hist === null ? 'Historia y Cs. Sociales' : null, incompleta: false };
-  if (hist === null && cien === null) return { valor: null, usada: null, faltante: 'una electiva (Historia o Ciencias)', incompleta: false };
-  const valor = Math.max(hist === null ? -1 : hist, cien === null ? -1 : cien);
-  return { valor, usada: (cien === null ? -1 : cien) >= (hist === null ? -1 : hist) ? 'Ciencias' : 'Historia', faltante: null, incompleta: hist === null || cien === null };
-}
-
-function calcular(c, p) {
-  const nem = parsePuntaje(p.nem), ranking = parsePuntaje(p.ranking), cl = parsePuntaje(p.cl), m1 = parsePuntaje(p.m1), m2 = parsePuntaje(p.m2);
-  const faltantes = [];
-  if (nem === null) faltantes.push('NEM');
-  if (ranking === null) faltantes.push('Ranking');
-  if (cl === null) faltantes.push('C. Lectora');
-  if (m1 === null) faltantes.push('M1');
-  const el = electivaValor(c, p);
-  if (el.faltante) faltantes.push(el.faltante);
-  if (c.m2 > 0 && m2 === null) faltantes.push('M2');
-  if (faltantes.length > 0) return { carrera: c, pond: null, faltantes, problemas: [], electivaUsada: el.usada, electivaIncompleta: el.incompleta };
-  const pond = Math.round((cl * c.cl + m1 * c.m1 + nem * c.nem + ranking * c.ranking + el.valor * c.electivaPct + (c.m2 > 0 ? m2 * c.m2 : 0)) / 10) / 10;
-  const problemas = [];
-  const prom = (cl + m1) / 2;
-  if (prom < c.promMin) problemas.push('Promedio C. Lectora y M1 bajo el mínimo: ' + fmt(prom) + ' < ' + c.promMin);
-  if (c.pondMin !== null && pond < c.pondMin) problemas.push('Bajo el ponderado mínimo de postulación de la carrera (' + c.pondMin + '): la postulación no sería válida');
-  return { carrera: c, pond, faltantes, problemas, electivaUsada: el.usada, electivaIncompleta: el.incompleta };
-}
-
-function pesosTexto(c) {
-  const partes = ['C. Lectora ' + c.cl + '%', 'M1 ' + c.m1 + '%'];
-  if (c.electiva === 'any') partes.push('Historia o Ciencias ' + c.electivaPct + '%');
-  else partes.push((c.electiva === 'cien' ? 'Ciencias' : 'Historia') + ' ' + c.electivaPct + '%');
-  if (c.m2 > 0) partes.push('M2 ' + c.m2 + '%');
-  partes.push('NEM ' + c.nem + '%', 'Ranking ' + c.ranking + '%');
-  return partes.join(' · ');
-}
-function minimosTexto(c) {
-  const partes = [];
-  if (c.pondMin !== null) partes.push('ponderado mínimo ' + c.pondMin);
-  partes.push('promedio C. Lectora+M1 mínimo ' + c.promMin);
-  return partes.join(' · ');
-}
-function resumenTexto(r, meta) {
-  const c = r.carrera;
-  const lineas = [c.nombre + ' — ' + c.uni + ' (' + c.sede + '), código ' + c.codigo,
-    r.pond !== null ? 'Mi ponderado: ' + fmt(r.pond) : 'Pendiente: falta ' + r.faltantes.join(', ')];
-  if (r.pond !== null && meta !== null) lineas.push(r.pond === meta ? 'Justo en mi meta de ' + fmt(meta) : r.pond > meta ? 'Sobre mi meta de ' + fmt(meta) + ' por ' + fmt(r.pond - meta) + ' puntos' : 'Me faltan ' + fmt(meta - r.pond) + ' puntos para mi meta de ' + fmt(meta));
-  lineas.push('Ponderaciones: ' + pesosTexto(c) + (r.electivaUsada && c.electiva === 'any' ? ' (electiva usada: ' + r.electivaUsada + ')' : ''));
-  lineas.push('Requisitos: ' + minimosTexto(c));
-  lineas.push('Fuente: Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE/Mineduc), pág. ' + c.pagina);
-  return lineas.join('\n');
-}
+function clave(c) { return c.codigo + '|' + c.sede; }
 
 /* ---------- estado ---------- */
-const LS_KEY = 'paes-perfil.v1';
-let storageOk = true;
+var LS = 'paes-perfil.v1';
+var guardaOk = true;
 function cargarPerfil() {
   try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw) { const d = JSON.parse(raw); if (d && d.puntajes) return d; }
-  } catch (e) { storageOk = false; }
-  return { puntajes: { nem: '', ranking: '', cl: '', m1: '', hist: '', cien: '', m2: '' }, meta: '' };
+    var raw = localStorage.getItem(LS);
+    if (raw) { var d = JSON.parse(raw); if (d && d.puntajes) return d; }
+  } catch (e) { guardaOk = false; }
+  return {puntajes: {nem: '', ranking: '', cl: '', m1: '', hist: '', cien: '', m2: '', esp: ''}, meta: ''};
 }
 function guardarPerfil() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(estado.perfil)); }
-  catch (e) { storageOk = false; mostrarAvisoGuardado(); }
+  try { localStorage.setItem(LS, JSON.stringify(estado.perfil)); } catch (e) { guardaOk = false; avisoGuardado(); }
 }
-const estado = { perfil: cargarPerfil(), filtro: '', orden: 'pond', comparar: [], mmSel: null,
-  custom: { nombre: '', cl: '', m1: '', elect: '', m2: '', nem: '', ranking: '' }, customElectiva: 'any' };
+var estado = {perfil: cargarPerfil(), q: '', orden: 'pond', comparar: [], visible: 24, mmSel: null,
+  custom: {nombre: '', cl: '', m1: '', elect: '', m2: '', nem: '', ranking: ''}, customElectiva: 'any'};
 
-function el(tag, cls, texto) { const e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
-function copiar(texto, btn) {
-  const ok = () => { const t = btn.textContent; btn.textContent = 'Copiado'; setTimeout(() => { btn.textContent = t; }, 1600); };
-  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(ok, () => copiarFallback(texto, ok)); }
-  else copiarFallback(texto, ok);
-}
-function copiarFallback(texto, ok) {
-  const ta = document.createElement('textarea'); ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); ok(); } catch (e) { alert('No se pudo copiar. Selecciona y copia manualmente.'); }
-  document.body.removeChild(ta);
+function el(tag, cls, texto) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
 }
 
-function mostrarAvisoGuardado() {
-  const d = document.getElementById('aviso-guardado');
+/* ---------- cálculo ---------- */
+function electivaValor(c, p) {
+  var h = num(p.hist), ci = num(p.cien);
+  if (c.electiva === 'cien') return {valor: ci, usada: 'Ciencias', falta: ci === null ? 'Ciencias' : null};
+  if (c.electiva === 'hist') return {valor: h, usada: 'Historia', falta: h === null ? 'Historia y Cs. Sociales' : null};
+  if (h === null && ci === null) return {valor: null, usada: null, falta: 'una electiva (Historia o Ciencias)'};
+  if (ci === null) return {valor: h, usada: 'Historia', falta: null};
+  if (h === null) return {valor: ci, usada: 'Ciencias', falta: null};
+  return ci >= h ? {valor: ci, usada: 'Ciencias', falta: null} : {valor: h, usada: 'Historia', falta: null};
+}
+function calcular(c, p) {
+  var nem = num(p.nem), ranking = num(p.ranking), cl = num(p.cl), m1 = num(p.m1), m2 = num(p.m2), esp = num(p.esp);
+  var faltan = [];
+  if (nem === null) faltan.push('NEM');
+  if (ranking === null) faltan.push('Ranking');
+  if (cl === null) faltan.push('C. Lectora');
+  if (m1 === null) faltan.push('M1');
+  var elv = electivaValor(c, p);
+  if (elv.falta) faltan.push(elv.falta);
+  if (c.m2 > 0 && m2 === null) faltan.push('M2');
+  if (c.esp > 0 && esp === null) faltan.push('prueba especial');
+  if (faltan.length) return {c: c, pond: null, faltan: faltan, probs: [], usada: elv.usada};
+  var suma = nem * c.nem + ranking * c.ranking + cl * c.cl + m1 * c.m1
+    + (c.m2 ? m2 * c.m2 : 0) + (c.esp ? esp * c.esp : 0) + elv.valor * c.electivaPct;
+  var pond = Math.round(suma) / 100;
+  var probs = [];
+  var prom = (cl + m1) / 2;
+  if (c.promMin && prom < c.promMin) probs.push('Promedio C. Lectora y M1 bajo el mínimo: ' + fmt(prom) + ' < ' + fmt(c.promMin));
+  if (c.pondMin && pond < c.pondMin) probs.push('Bajo el ponderado mínimo de postulación (' + fmt(c.pondMin) + '): la postulación no sería válida');
+  return {c: c, pond: pond, faltan: [], probs: probs, usada: elv.usada};
+}
+function pesosTexto(c) {
+  var p = ['C. Lectora ' + c.cl + '%', 'M1 ' + c.m1 + '%'];
+  if (c.electiva === 'any') p.push('Historia o Ciencias ' + c.electivaPct + '%');
+  else if (c.electiva === 'cien') p.push('Ciencias ' + c.cien + '%');
+  else p.push('Historia ' + c.hist + '%');
+  if (c.m2) p.push('M2 ' + c.m2 + '%');
+  if (c.esp) p.push('prueba especial ' + c.esp + '%');
+  p.push('NEM ' + c.nem + '%', 'Ranking ' + c.ranking + '%');
+  return p.join(' · ');
+}
+function minimosTexto(c) {
+  var p = [];
+  if (c.pondMin) p.push('ponderado mínimo ' + fmt(c.pondMin));
+  if (c.promMin) p.push('promedio C. Lectora+M1 mínimo ' + fmt(c.promMin));
+  return p.join(' · ');
+}
+function vacantesTexto(c) {
+  if (c.vac == null) return '';
+  var p = ['vacantes ' + c.vac];
+  if (c.vac2) p.push('2º semestre ' + c.vac2);
+  if (c.mc) p.push('MC ' + c.mc);
+  if (c.bea) p.push('BEA ' + c.bea);
+  if (c.pace) p.push('PACE ' + c.pace);
+  return p.join(' · ');
+}
+function resumen(r, meta) {
+  var c = r.c;
+  var l = [c.nombre + ' — ' + c.uni + ' (' + c.sede + '), código ' + c.codigo];
+  l.push(r.pond !== null ? 'Mi ponderado: ' + fmt(r.pond) : 'Pendiente: falta ' + r.faltan.join(', '));
+  if (r.pond !== null && meta !== null) l.push(r.pond >= meta ? 'Sobre mi meta de ' + fmt(meta) + ' por ' + fmt(r.pond - meta) : 'Me faltan ' + fmt(meta - r.pond) + ' puntos para mi meta de ' + fmt(meta));
+  l.push('Ponderaciones: ' + pesosTexto(c) + (c.electiva === 'any' && r.usada ? ' (electiva usada: ' + r.usada + ')' : ''));
+  l.push('Requisitos: ' + minimosTexto(c));
+  l.push('Vacantes: ' + vacantesTexto(c));
+  l.push('Fuente: Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), pág. ' + c.pagina);
+  return l.join('\n');
+}
+
+/* ---------- campos ---------- */
+function avisoGuardado() {
+  var d = document.getElementById('aviso');
   d.innerHTML = '';
-  if (!storageOk) d.appendChild(el('p', 'pc-cap', 'Este navegador no permite guardar: los puntajes se mantienen solo mientras esta pestaña esté abierta.'));
+  if (!guardaOk) d.appendChild(el('p', 'cap', 'Este navegador no permite guardar: los puntajes se mantienen solo mientras la pestaña esté abierta.'));
 }
-
-/* ---------- campos de puntajes ---------- */
 function construirCampos() {
-  const grid = document.getElementById('campos');
-  CAMPOS.forEach(([k, label]) => {
-    const w = el('div', 'pc-field');
-    const lb = el('label', null, label); lb.setAttribute('for', 'f-' + k);
-    const inp = el('input'); inp.id = 'f-' + k; inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
-    inp.value = k === 'meta' ? estado.perfil.meta : (estado.perfil.puntajes[k] || '');
-    inp.addEventListener('input', () => {
+  var g = document.getElementById('campos');
+  CAMPOS.forEach(function (par) {
+    var k = par[0], label = par[1];
+    var w = el('div', 'field');
+    var lb = el('label', null, label); lb.setAttribute('for', 'f-' + k);
+    var inp = el('input'); inp.id = 'f-' + k; inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+    inp.value = k === 'meta' ? (estado.perfil.meta || '') : (estado.perfil.puntajes[k] || '');
+    inp.addEventListener('input', function () {
       if (k === 'meta') estado.perfil.meta = inp.value; else estado.perfil.puntajes[k] = inp.value;
-      guardarPerfil(); renderResultados(); renderPanorama(); renderInvalidos(); renderMM();
+      guardarPerfil(); RES = null; renderTodo();
     });
-    w.appendChild(lb); w.appendChild(inp); grid.appendChild(w);
+    w.appendChild(lb); w.appendChild(inp); g.appendChild(w);
   });
 }
-function renderInvalidos() {
-  const d = document.getElementById('aviso-invalidos'); d.innerHTML = '';
-  const malos = CAMPOS.filter(([k]) => { const v = k === 'meta' ? estado.perfil.meta : estado.perfil.puntajes[k]; return String(v).trim() !== '' && parsePuntaje(v) === null; }).map(([k]) => NOMBRES[k]);
-  if (malos.length) d.appendChild(el('p', 'pc-problema', 'Revisa ' + malos.join(', ') + ': los puntajes válidos van de 100 a 1000.'));
+function avisoInvalidos() {
+  var d = document.getElementById('aviso'); d.innerHTML = '';
+  if (!guardaOk) { d.appendChild(el('p', 'cap', 'Este navegador no permite guardar: los puntajes se mantienen solo mientras la pestaña esté abierta.')); return; }
+  var malos = CAMPOS.filter(function (par) {
+    var v = par[0] === 'meta' ? estado.perfil.meta : estado.perfil.puntajes[par[0]];
+    return String(v == null ? '' : v).trim() !== '' && num(v) === null;
+  }).map(function (par) { return NOMBRES[par[0]]; });
+  if (malos.length) d.appendChild(el('p', 'problema', 'Revisa ' + malos.join(', ') + ': los puntajes válidos van de 100 a 1000.'));
 }
 
-/* ---------- tarjetas ---------- */
-function barraPesos(c) {
-  const b = el('div', 'pc-barra'); b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Ponderaciones: ' + pesosTexto(c));
-  const segs = [[c.cl, 'seg-cl'], [c.m1, 'seg-m1'], [c.electivaPct, 'seg-elect']];
-  if (c.m2 > 0) segs.push([c.m2, 'seg-m2']);
+/* ---------- tarjeta ---------- */
+function barra(c) {
+  var b = el('div', 'pbar');
+  var segs = [[c.cl, 'seg-cl'], [c.m1, 'seg-m1'], [c.electivaPct, 'seg-elect']];
+  if (c.m2) segs.push([c.m2, 'seg-m2']);
+  if (c.esp) segs.push([c.esp, 'seg-esp']);
   segs.push([c.nem, 'seg-nem'], [c.ranking, 'seg-rank']);
-  segs.filter(s => s[0] > 0).forEach(s => { const sp = document.createElement('span'); sp.className = s[1]; sp.style.width = s[0] + '%'; b.appendChild(sp); });
+  segs.forEach(function (s) {
+    if (!s[0]) return;
+    var sp = document.createElement('span'); sp.className = s[1]; sp.style.width = s[0] + '%'; b.appendChild(sp);
+  });
   return b;
 }
-function tarjeta(r, meta, opciones) {
-  const c = r.carrera; const listo = r.pond !== null;
-  const enComp = estado.comparar.includes(key(c));
-  const card = el('div', 'pc-card' + (listo ? '' : ' pend') + (enComp ? ' sel' : ''));
-  const head = el('div', 'pc-card-head');
-  const izq = el('div');
-  izq.appendChild(el('div', 'pc-nombre', c.nombre));
-  izq.appendChild(el('div', 'pc-uni', c.uni + ' · ' + c.sede + ' · código ' + c.codigo));
+function tarjeta(r, meta, conAcciones) {
+  var c = r.c, listo = r.pond !== null, enCmp = estado.comparar.indexOf(clave(c)) >= 0;
+  var card = el('div', 'card' + (listo ? '' : ' pend') + (enCmp ? ' sel' : ''));
+  var head = el('div', 'chead');
+  var izq = el('div');
+  izq.appendChild(el('div', 'cname', pretty(c.nombre)));
+  izq.appendChild(el('div', 'csub', c.uni + ' · ' + pretty(c.sede) + ' · código ' + c.codigo));
   head.appendChild(izq);
-  head.appendChild(el('div', 'pc-pond' + (listo ? '' : ' vacio'), listo ? fmt(r.pond) : '—'));
+  head.appendChild(el('div', 'pond' + (listo ? '' : ' vacio'), listo ? fmt(r.pond) : '—'));
   card.appendChild(head);
-  card.appendChild(barraPesos(c));
+  card.appendChild(barra(c));
   if (listo && meta !== null) {
-    const txt = r.pond === meta ? 'Justo en tu meta de ' + fmt(meta) : r.pond > meta ? 'Sobre tu meta de ' + fmt(meta) + ' por ' + fmt(r.pond - meta) + ' puntos' : 'Te faltan ' + fmt(meta - r.pond) + ' puntos para tu meta de ' + fmt(meta);
-    card.appendChild(el('div', 'pc-meta' + (r.pond >= meta ? ' ok' : ''), txt));
+    var txt = r.pond === meta ? 'Justo en tu meta de ' + fmt(meta)
+      : (r.pond > meta ? 'Sobre tu meta de ' + fmt(meta) + ' por ' + fmt(r.pond - meta) + ' puntos' : 'Te faltan ' + fmt(meta - r.pond) + ' puntos para tu meta de ' + fmt(meta));
+    card.appendChild(el('div', 'meta' + (r.pond >= meta ? ' ok' : ' no'), txt));
   }
-  if (!listo) card.appendChild(el('div', 'pc-faltan', 'Falta: ' + r.faltantes.join(', ')));
-  r.problemas.forEach(p => card.appendChild(el('div', 'pc-problema', p)));
-  card.appendChild(el('div', 'pc-pesos', pesosTexto(c) + (r.electivaUsada && c.electiva === 'any' ? ' · electiva usada: ' + r.electivaUsada : '') + (r.electivaIncompleta ? ' · ingresaste una sola electiva: si rindes la otra y te va mejor, se usará esa' : '')));
-  card.appendChild(el('div', 'pc-fuente', 'Requisitos: ' + minimosTexto(c) + ' · Oferta Admisión 2027, pág. ' + c.pagina));
-  if (!opciones || opciones.acciones !== false) {
-    const acc = el('div', 'pc-acc');
-    const bComp = el('button', 'pc-btn small' + (enComp ? ' sel' : ''), enComp ? 'En comparación' : (estado.comparar.length >= 3 ? 'Comparar (máx. 3)' : 'Comparar'));
-    bComp.addEventListener('click', () => {
-      const k = key(c);
-      estado.comparar = estado.comparar.includes(k) ? estado.comparar.filter(x => x !== k) : (estado.comparar.length >= 3 ? estado.comparar : estado.comparar.concat([k]));
-      renderResultados(); renderComparacion();
+  if (!listo) card.appendChild(el('div', 'faltan', 'Falta: ' + r.faltan.join(', ')));
+  r.probs.forEach(function (p) { card.appendChild(el('div', 'problema', p)); });
+  card.appendChild(el('div', 'pesos', pesosTexto(c) + (c.electiva === 'any' && r.usada ? ' · electiva usada: ' + r.usada : '')));
+  var linea = [minimosTexto(c), vacantesTexto(c), c.pagina ? 'pág. ' + c.pagina : ''].filter(Boolean).join(' · ');
+  if (linea) card.appendChild(el('div', 'fuente', linea));
+  if (conAcciones !== false) {
+    var acc = el('div', 'acc');
+    var b1 = el('button', 'btn small' + (enCmp ? ' sel' : ''), enCmp ? 'En comparación' : 'Comparar');
+    b1.addEventListener('click', function () {
+      var k = clave(c);
+      if (estado.comparar.indexOf(k) >= 0) estado.comparar = estado.comparar.filter(function (x) { return x !== k; });
+      else if (estado.comparar.length < 3) estado.comparar = estado.comparar.concat([k]);
+      renderLista(); renderComparacion();
     });
-    acc.appendChild(bComp);
+    acc.appendChild(b1);
     if (listo) {
-      const bCop = el('button', 'pc-btn small', 'Copiar');
-      bCop.addEventListener('click', () => copiar(resumenTexto(r, meta), bCop));
-      acc.appendChild(bCop);
+      var b2 = el('button', 'btn small', 'Copiar');
+      b2.addEventListener('click', function () { copiar(resumen(r, meta), b2); });
+      acc.appendChild(b2);
     }
     card.appendChild(acc);
   }
   return card;
 }
+function copiar(texto, btn) {
+  var ok = function () { var t = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = t; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, function () { fallback(texto, ok); });
+  else fallback(texto, ok);
+}
+function fallback(texto, ok) {
+  var ta = document.createElement('textarea');
+  ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); ok(); } catch (e) { alert('No se pudo copiar. Selecciona y copia a mano.'); }
+  document.body.removeChild(ta);
+}
 
-/* ---------- panorama, resultados ---------- */
-function resultadosActuales() { return CARRERAS.map(c => calcular(c, estado.perfil.puntajes)); }
-
+/* ---------- resultados ---------- */
+var RES = null;
+function resultados() {
+  if (!RES) RES = DATA.map(function (c) { return calcular(c, estado.perfil.puntajes); });
+  return RES;
+}
+function filtrar(rs) {
+  var q = norm(estado.q).trim();
+  if (!q) return rs;
+  var toks = q.split(/\s+/).filter(Boolean);
+  var out = [];
+  for (var i = 0; i < rs.length; i++) {
+    var s = IDX[i], ok = true;
+    for (var j = 0; j < toks.length; j++) { if (s.indexOf(toks[j]) < 0) { ok = false; break; } }
+    if (ok) out.push(rs[i]);
+  }
+  return out;
+}
+function ordenar(lista) {
+  var o = estado.orden;
+  var copia = lista.slice();
+  if (o === 'pond') copia.sort(function (a, b) {
+    var pa = a.pond === null ? -1 : a.pond, pb = b.pond === null ? -1 : b.pond;
+    if (pb !== pa) return pb - pa;
+    return a.c.nombre.localeCompare(b.c.nombre, 'es');
+  });
+  else if (o === 'uni') copia.sort(function (a, b) {
+    return a.c.uni.localeCompare(b.c.uni, 'es') || a.c.nombre.localeCompare(b.c.nombre, 'es') || a.c.sede.localeCompare(b.c.sede, 'es');
+  });
+  else copia.sort(function (a, b) {
+    return a.c.nombre.localeCompare(b.c.nombre, 'es') || a.c.uni.localeCompare(b.c.uni, 'es');
+  });
+  return copia;
+}
 function renderPanorama() {
-  const d = document.getElementById('panorama'); d.innerHTML = '';
-  const meta = parsePuntaje(estado.perfil.meta);
-  const rs = resultadosActuales().filter(r => r.pond !== null);
+  var d = document.getElementById('panorama'); d.innerHTML = '';
+  if (!DATA) return;
+  var meta = num(estado.perfil.meta);
+  var rs = resultados().filter(function (r) { return r.pond !== null; });
   if (!rs.length) return;
-  const mejor = rs.reduce((a, r) => (a === null || r.pond > a.pond ? r : a), null);
-  const h = el('h3', null, 'Tu panorama'); d.appendChild(h);
-  const dl = el('dl', 'pc-facts');
-  const fila = (t, v) => { const w = el('div'); const dt = el('dt', null, t); const dd = el('dd', null, v); w.appendChild(dt); w.appendChild(dd); dl.appendChild(w); };
-  fila('Tu mejor ponderado', fmt(mejor.pond) + ' — ' + mejor.carrera.nombre + ', ' + mejor.carrera.uni);
-  fila('Carreras calculables', rs.length + ' de ' + CARRERAS.length);
-  if (meta !== null) fila('Sobre tu meta de ' + fmt(meta), rs.filter(r => r.pond >= meta).length + ' de ' + rs.length + ' carreras');
+  var mejor = rs[0];
+  rs.forEach(function (r) { if (r.pond > mejor.pond) mejor = r; });
+  d.appendChild(el('h3', null, 'Tu panorama'));
+  var dl = el('dl', 'facts');
+  function fila(t, v) { var w = el('div'); w.appendChild(el('dt', null, t)); w.appendChild(el('dd', null, v)); dl.appendChild(w); }
+  fila('Tu mejor ponderado', fmt(mejor.pond) + ' · ' + pretty(mejor.c.nombre) + ', ' + mejor.c.uni);
+  fila('Programas calculables', rs.length + ' de ' + DATA.length);
+  if (meta !== null) fila('Sobre tu meta de ' + fmt(meta), rs.filter(function (r) { return r.pond >= meta; }).length + ' programas');
   d.appendChild(dl);
 }
-
-function renderResultados() {
-  const meta = parsePuntaje(estado.perfil.meta);
-  const rs = resultadosActuales();
-  document.getElementById('titulo-resultados').textContent = 'Resultados (' + rs.filter(r => r.pond !== null).length + ' de ' + CARRERAS.length + ' calculables)';
-  const q = estado.filtro.trim().toLowerCase();
-  let lista = rs.filter(r => !q || (r.carrera.nombre + ' ' + r.carrera.uni + ' ' + r.carrera.sede).toLowerCase().includes(q));
-  if (estado.orden === 'pond') lista = lista.slice().sort((a, b) => (b.pond === null ? -1 : b.pond) - (a.pond === null ? -1 : a.pond));
-  else if (estado.orden === 'uni') lista = lista.slice().sort((a, b) => a.carrera.uni.localeCompare(b.carrera.uni, 'es') || a.carrera.nombre.localeCompare(b.carrera.nombre, 'es'));
-  else lista = lista.slice().sort((a, b) => a.carrera.nombre.localeCompare(b.carrera.nombre, 'es') || a.carrera.uni.localeCompare(b.carrera.uni, 'es'));
-  const d = document.getElementById('resultados'); d.innerHTML = '';
-  if (!lista.length) d.appendChild(el('p', null, 'No hay carreras que coincidan con el filtro.'));
-  lista.forEach(r => d.appendChild(tarjeta(r, meta)));
+function renderLista() {
+  if (!DATA) return;
+  var meta = num(estado.perfil.meta);
+  var todos = resultados();
+  var lista = ordenar(filtrar(todos));
+  var calc = lista.filter(function (r) { return r.pond !== null; }).length;
+  document.getElementById('contador').textContent = lista.length === DATA.length
+    ? DATA.length + ' programas · ' + calc + ' calculables con tus puntajes'
+    : lista.length + (lista.length === 1 ? ' coincidencia' : ' coincidencias') + ' · ' + calc + ' calculables con tus puntajes';
+  var d = document.getElementById('lista'); d.innerHTML = '';
+  document.getElementById('cargando').style.display = 'none';
+  if (!lista.length) {
+    d.appendChild(el('p', 'cap', 'No hay carreras que coincidan con esa búsqueda. Prueba con el nombre de la carrera, la universidad o la ciudad.'));
+    document.getElementById('masbar').innerHTML = '';
+    return;
+  }
+  var frag = document.createDocumentFragment();
+  var n = Math.min(estado.visible, lista.length);
+  for (var i = 0; i < n; i++) frag.appendChild(tarjeta(lista[i], meta));
+  d.appendChild(frag);
+  var mb = document.getElementById('masbar'); mb.innerHTML = '';
+  if (lista.length > n) {
+    var b = el('button', 'btn', 'Mostrar 24 más (' + (lista.length - n) + ' restantes)');
+    b.addEventListener('click', function () { estado.visible += 24; renderLista(); });
+    mb.appendChild(b);
+  }
 }
-
 function renderComparacion() {
-  const d = document.getElementById('comparacion'); d.innerHTML = '';
-  const meta = parsePuntaje(estado.perfil.meta);
-  const rs = resultadosActuales();
-  const comps = estado.comparar.map(k => rs.find(r => key(r.carrera) === k)).filter(Boolean);
-  if (comps.length < 2) return;
-  d.appendChild(el('h2', null, 'Comparación lado a lado (' + comps.length + ')'));
-  const wrap = el('div', 'pc-tabla-wrap');
-  const tabla = el('table', 'pc-tabla');
-  const thead = document.createElement('thead'); const trh = document.createElement('tr');
-  trh.appendChild(el('th', null, ''));
-  comps.forEach(r => trh.appendChild(el('th', null, r.carrera.nombre + ' — ' + r.carrera.uni)));
-  thead.appendChild(trh); tabla.appendChild(thead);
-  const tbody = document.createElement('tbody');
-  const filaTabla = (label, valores, bestIdx) => {
-    const tr = document.createElement('tr'); tr.appendChild(el('th', null, label));
-    valores.forEach((v, i) => { const td = el('td'); if (bestIdx === i) { const b = el('b', null, v); td.appendChild(b); } else td.textContent = v; tr.appendChild(td); });
-    tbody.appendChild(tr);
-  };
-  const todosListos = comps.every(r => r.pond !== null);
-  const bestIdx = todosListos ? comps.reduce((bi, r, i, arr) => r.pond > arr[bi].pond ? i : bi, 0) : -1;
-  filaTabla('Tu ponderado', comps.map(r => r.pond !== null ? fmt(r.pond) : 'pendiente'), bestIdx);
-  if (meta !== null) filaTabla('Brecha con tu meta', comps.map(r => r.pond === null ? '—' : (r.pond === meta ? 'justo' : r.pond > meta ? '+' + fmt(r.pond - meta) : '−' + fmt(meta - r.pond))), -1);
-  filaTabla('Ponderaciones', comps.map(r => pesosTexto(r.carrera)), -1);
-  filaTabla('Requisitos', comps.map(r => minimosTexto(r.carrera)), -1);
-  filaTabla('Sede · código', comps.map(r => r.carrera.sede + ' · ' + r.carrera.codigo), -1);
-  filaTabla('Fuente (Oferta 2027)', comps.map(r => 'pág. ' + r.carrera.pagina), -1);
-  tabla.appendChild(tbody); wrap.appendChild(tabla); d.appendChild(wrap);
-  const acc = el('div', 'pc-acc');
-  const bCop = el('button', 'pc-btn small', 'Copiar comparación');
-  bCop.addEventListener('click', () => copiar(comps.map(r => resumenTexto(r, meta)).join('\n\n'), bCop));
-  const bLim = el('button', 'pc-btn small', 'Limpiar comparación');
-  bLim.addEventListener('click', () => { estado.comparar = []; renderResultados(); renderComparacion(); });
-  acc.appendChild(bCop); acc.appendChild(bLim); d.appendChild(acc);
+  var d = document.getElementById('comparacion'); d.innerHTML = '';
+  if (!DATA || estado.comparar.length < 2) return;
+  var meta = num(estado.perfil.meta);
+  var rs = resultados().filter(function (r) { return estado.comparar.indexOf(clave(r.c)) >= 0; });
+  if (rs.length < 2) return;
+  d.appendChild(el('h2', null, 'Comparación (' + rs.length + ')'));
+  var g = el('div', 'cmp');
+  var mejor = null;
+  rs.forEach(function (r) { if (r.pond !== null && (mejor === null || r.pond > mejor)) mejor = r.pond; });
+  rs.forEach(function (r) {
+    var card = el('div', 'card' + (r.pond !== null && r.pond === mejor ? ' sel' : ''));
+    card.appendChild(el('div', 'cname', pretty(r.c.nombre)));
+    card.appendChild(el('div', 'csub', r.c.uni + ' · ' + pretty(r.c.sede)));
+    card.appendChild(el('div', 'pond' + (r.pond === null ? ' vacio' : ''), r.pond === null ? '—' : fmt(r.pond)));
+    if (r.pond !== null && meta !== null) card.appendChild(el('div', 'meta' + (r.pond >= meta ? ' ok' : ' no'), r.pond >= meta ? '+' + fmt(r.pond - meta) + ' sobre tu meta' : '−' + fmt(meta - r.pond) + ' bajo tu meta'));
+    card.appendChild(el('div', 'pesos', pesosTexto(r.c)));
+    card.appendChild(el('div', 'fuente', minimosTexto(r.c) + ' · pág. ' + r.c.pagina));
+    g.appendChild(card);
+  });
+  d.appendChild(g);
+  var acc = el('div', 'acc');
+  var bc = el('button', 'btn small', 'Copiar comparación');
+  bc.addEventListener('click', function () { copiar(rs.map(function (r) { return resumen(r, meta); }).join('\n\n'), bc); });
+  var bl = el('button', 'btn small', 'Limpiar');
+  bl.addEventListener('click', function () { estado.comparar = []; renderLista(); renderComparacion(); });
+  acc.appendChild(bc); acc.appendChild(bl);
+  d.appendChild(acc);
 }
+function renderTodo() { avisoInvalidos(); renderPanorama(); renderLista(); renderComparacion(); renderMM(); }
 
 /* ---------- modo meta ---------- */
-function factoresDe(c, p) {
-  const elv = electivaValor(c, p);
-  const f = [
-    { nombre: 'C. Lectora', w: c.cl, valor: parsePuntaje(p.cl) },
-    { nombre: 'M1', w: c.m1, valor: parsePuntaje(p.m1) },
-    { nombre: c.electiva === 'any' ? 'Electiva (Historia o Ciencias)' : (c.electiva === 'cien' ? 'Ciencias' : 'Historia y Cs. Sociales'), w: c.electivaPct, valor: elv.valor },
-  ];
-  if (c.m2 > 0) f.push({ nombre: 'M2', w: c.m2, valor: parsePuntaje(p.m2) });
-  f.push({ nombre: 'NEM', w: c.nem, valor: parsePuntaje(p.nem) }, { nombre: 'Ranking', w: c.ranking, valor: parsePuntaje(p.ranking) });
-  return f.filter(x => x.w > 0);
-}
 function renderMMPicks() {
-  const d = document.getElementById('mm-picks'); d.innerHTML = '';
-  const q = document.getElementById('mm-busca').value.trim().toLowerCase();
-  if (!q) return;
-  const matches = CARRERAS.filter(c => (c.nombre + ' ' + c.uni + ' ' + c.sede).toLowerCase().includes(q)).slice(0, 6);
-  if (!matches.length) { d.appendChild(el('p', 'pc-cap', 'No hay coincidencias con esa búsqueda.')); return; }
-  matches.forEach(c => {
-    const b = el('button', 'pc-btn small' + (estado.mmSel === key(c) ? ' sel' : ''), c.nombre + ' · ' + c.uni);
-    b.addEventListener('click', () => { estado.mmSel = key(c); renderMMPicks(); renderMM(); });
+  var d = document.getElementById('picks'); d.innerHTML = '';
+  var q = norm(document.getElementById('q2').value).trim();
+  if (!q || !DATA) return;
+  var toks = q.split(/\s+/).filter(Boolean);
+  var out = [];
+  for (var i = 0; i < DATA.length && out.length < 6; i++) {
+    var ok = true;
+    for (var j = 0; j < toks.length; j++) if (IDX[i].indexOf(toks[j]) < 0) { ok = false; break; }
+    if (ok) out.push(i);
+  }
+  if (!out.length) { d.appendChild(el('p', 'cap', 'No hay coincidencias con esa búsqueda.')); return; }
+  out.forEach(function (i) {
+    var c = DATA[i];
+    var b = el('button', 'btn small' + (estado.mmSel === clave(c) ? ' sel' : ''), pretty(c.nombre) + ' · ' + c.uni + ' · ' + pretty(c.sede));
+    b.addEventListener('click', function () { estado.mmSel = clave(c); renderMMPicks(); renderMM(); });
     d.appendChild(b);
   });
 }
 function renderMM() {
-  const d = document.getElementById('mm-panel'); d.innerHTML = '';
-  const sel = CARRERAS.find(c => key(c) === estado.mmSel);
+  var d = document.getElementById('panel'); d.innerHTML = '';
+  if (!DATA || !estado.mmSel) return;
+  var sel = null;
+  for (var i = 0; i < DATA.length; i++) if (clave(DATA[i]) === estado.mmSel) { sel = DATA[i]; break; }
   if (!sel) return;
-  const meta = parsePuntaje(estado.perfil.meta);
-  const panel = el('div', 'pc-panel');
-  panel.appendChild(el('div', 'pc-nombre', sel.nombre + ' · ' + sel.uni));
-  panel.appendChild(el('div', 'pc-uni', sel.sede + ' · código ' + sel.codigo + ' · ' + pesosTexto(sel)));
-  const objetivo = meta !== null ? meta : sel.pondMin;
-  const factores = factoresDe(sel, estado.perfil.puntajes);
-  const desc = factores.filter(f => f.valor === null);
-  const sumaConocida = factores.filter(f => f.valor !== null).reduce((a, f) => a + f.valor * f.w, 0);
-  const wDesc = desc.reduce((a, f) => a + f.w, 0);
-  let textoCopia = '';
+  var meta = num(estado.perfil.meta);
+  var p = el('div', 'panel');
+  p.appendChild(el('div', 'cname', pretty(sel.nombre) + ' · ' + sel.uni));
+  p.appendChild(el('div', 'csub', pretty(sel.sede) + ' · código ' + sel.codigo + ' · pág. ' + sel.pagina));
+  p.appendChild(el('div', 'pesos', pesosTexto(sel)));
+  var objetivo = meta !== null ? meta : sel.pondMin;
+  var factores = [
+    {n: 'C. Lectora', w: sel.cl, v: num(estado.perfil.puntajes.cl)},
+    {n: 'M1', w: sel.m1, v: num(estado.perfil.puntajes.m1)},
+    {n: sel.electiva === 'any' ? 'la electiva (Historia o Ciencias)' : (sel.electiva === 'cien' ? 'Ciencias' : 'Historia y Cs. Sociales'), w: sel.electivaPct, v: electivaValor(sel, estado.perfil.puntajes).valor}
+  ];
+  if (sel.m2) factores.push({n: 'M2', w: sel.m2, v: num(estado.perfil.puntajes.m2)});
+  if (sel.esp) factores.push({n: 'la prueba especial', w: sel.esp, v: num(estado.perfil.puntajes.esp)});
+  factores.push({n: 'NEM', w: sel.nem, v: num(estado.perfil.puntajes.nem)});
+  factores.push({n: 'Ranking', w: sel.ranking, v: num(estado.perfil.puntajes.ranking)});
+  factores = factores.filter(function (f) { return f.w > 0; });
+  var desc = factores.filter(function (f) { return f.v === null; });
+  var suma = factores.filter(function (f) { return f.v !== null; }).reduce(function (a, f) { return a + f.v * f.w; }, 0);
+  var wdesc = desc.reduce(function (a, f) { return a + f.w; }, 0);
+  var copia = '';
   if (objetivo === null) {
-    panel.appendChild(el('p', null, 'Esta carrera no fija ponderado mínimo, así que ingresa tu meta arriba (por ejemplo el corte del año pasado) para calcular lo que necesitas.'));
+    p.appendChild(el('p', null, 'Esta carrera no fija ponderado mínimo, así que escribe tu meta arriba (por ejemplo el corte del año pasado) para calcular lo que necesitas.'));
+  } else if (!desc.length) {
+    var pond = Math.round(suma) / 100;
+    p.appendChild(el('p', null, pond >= objetivo
+      ? 'Con tus puntajes llegas a ' + fmt(pond) + ' en ' + pretty(sel.nombre) + ' (' + sel.uni + '): estás sobre el objetivo de ' + fmt(objetivo) + ' por ' + fmt(pond - objetivo) + ' puntos.'
+      : 'Con tus puntajes llegas a ' + fmt(pond) + ' en ' + pretty(sel.nombre) + ' (' + sel.uni + '): te faltan ' + fmt(objetivo - pond) + ' puntos para el objetivo de ' + fmt(objetivo) + '.'));
+    copia = pretty(sel.nombre) + ' — ' + sel.uni + ': mi ponderado es ' + fmt(pond) + ' frente a un objetivo de ' + fmt(objetivo) + '.';
+  } else if (desc.length === 1) {
+    var dd = desc[0];
+    var req = (objetivo * 100 - suma) / dd.w;
+    if (req <= 100) p.appendChild(el('p', null, 'Para llegar a ' + fmt(objetivo) + ' en ' + pretty(sel.nombre) + ' te basta cualquier puntaje en ' + dd.n + ': con lo que ya tienes, esa prueba aporta de sobra.'));
+    else if (req > 1000) p.appendChild(el('p', null, 'Para llegar a ' + fmt(objetivo) + ' necesitarías ' + fmt(req) + ' en ' + dd.n + ', sobre el máximo de 1000: con tus otros puntajes no es alcanzable. Conviene subir otra prueba o ajustar la meta.'));
+    else p.appendChild(el('p', null, 'Para llegar a ' + fmt(objetivo) + ' necesitas al menos ' + fmt(req) + ' en ' + dd.n + ', manteniendo el resto como está. Cada 10 puntos más ahí suman ' + fmt(dd.w / 10) + ' al ponderado.'));
+    copia = pretty(sel.nombre) + ' — ' + sel.uni + ': necesito ' + fmt(req) + ' en ' + dd.n + ' para llegar a ' + fmt(objetivo) + '.';
   } else {
-    if (meta === null && sel.pondMin !== null) panel.appendChild(el('p', 'pc-cap', 'Objetivo usado: el ponderado mínimo de postulación de la carrera (' + sel.pondMin + '). Ingresa tu propia meta arriba para apuntar más alto.'));
-    if (desc.length === 0) {
-      const pond = Math.round(sumaConocida / 10) / 10;
-      panel.appendChild(el('p', null, pond >= objetivo
-        ? 'Con los puntajes que ingresaste llegas a ' + fmt(pond) + ' en ' + sel.nombre + ' (' + sel.uni + '): estás sobre el objetivo de ' + fmt(objetivo) + ' por ' + fmt(pond - objetivo) + ' puntos.'
-        : 'Con los puntajes que ingresaste llegas a ' + fmt(pond) + ' en ' + sel.nombre + ' (' + sel.uni + '): te faltan ' + fmt(objetivo - pond) + ' puntos para el objetivo de ' + fmt(objetivo) + '. Sube algún puntaje de los campos de arriba para ver cuánto necesitas mejorar.'));
-      textoCopia = sel.nombre + ' — ' + sel.uni + ': mi ponderado es ' + fmt(pond) + ' frente a un objetivo de ' + fmt(objetivo) + '.';
-    } else if (desc.length === 1) {
-      const dd = desc[0];
-      const req = (objetivo * 100 - sumaConocida) / dd.w;
-      if (req <= 100) {
-        panel.appendChild(el('p', null, 'Para llegar al objetivo de ' + fmt(objetivo) + ' en ' + sel.nombre + ' (' + sel.uni + ') te basta cualquier puntaje en ' + dd.nombre + ' (incluso el mínimo de 100): con lo que ya tienes, esa prueba aporta suficiente.'));
-        textoCopia = sel.nombre + ' — ' + sel.uni + ': con mis puntajes me basta cualquier resultado en ' + dd.nombre + ' para llegar a ' + fmt(objetivo) + '.';
-      } else if (req > 1000) {
-        const falta = (req - 1000) * dd.w / 100;
-        panel.appendChild(el('p', null, 'Para llegar al objetivo de ' + fmt(objetivo) + ' en ' + sel.nombre + ' (' + sel.uni + ') necesitarías ' + fmt(req) + ' en ' + dd.nombre + ', sobre el máximo de 1000: ni sacando puntaje nacional se llega con el resto de tus puntajes actuales (quedarías ' + fmt(falta) + ' puntos bajo el objetivo). Conviene subir otra prueba o ajustar la meta.'));
-        textoCopia = sel.nombre + ' — ' + sel.uni + ': necesitaría ' + fmt(req) + ' en ' + dd.nombre + ' para llegar a ' + fmt(objetivo) + ', no es alcanzable con mis otros puntajes.';
-      } else {
-        panel.appendChild(el('p', null, 'Para llegar al objetivo de ' + fmt(objetivo) + ' en ' + sel.nombre + ' (' + sel.uni + ') necesitas al menos ' + fmt(req) + ' en ' + dd.nombre + ', manteniendo los demás puntajes como están. Cada 10 puntos más en ' + dd.nombre + ' suman ' + fmt(dd.w / 10) + ' puntos al ponderado.'));
-        textoCopia = sel.nombre + ' — ' + sel.uni + ': necesito al menos ' + fmt(req) + ' en ' + dd.nombre + ' para llegar a mi objetivo de ' + fmt(objetivo) + '.';
-      }
-    } else {
-      const req = (objetivo * 100 - sumaConocida) / wDesc;
-      const nombres = desc.map(x => x.nombre).join(', ');
-      if (req <= 100) {
-        panel.appendChild(el('p', null, 'Te faltan ' + desc.length + ' factores (' + nombres + '), pero con lo que ya tienes te basta cualquier puntaje en ellos para llegar al objetivo de ' + fmt(objetivo) + ' en ' + sel.nombre + ' (' + sel.uni + ').'));
-      } else if (req > 1000) {
-        panel.appendChild(el('p', null, 'Te faltan ' + desc.length + ' factores (' + nombres + '). Para llegar al objetivo de ' + fmt(objetivo) + ' en ' + sel.nombre + ' (' + sel.uni + ') necesitarías en promedio ' + fmt(req) + ' en ellos, sobre el máximo de 1000: con tus puntajes actuales no es alcanzable. Ingresa o ajusta puntajes arriba para afinar el cálculo.'));
-      } else {
-        panel.appendChild(el('p', null, 'Te faltan ' + desc.length + ' factores (' + nombres + '). Si rindes parejo en todas, necesitas en promedio ' + fmt(req) + ' en cada una para llegar al objetivo de ' + fmt(objetivo) + ' en ' + sel.nombre + ' (' + sel.uni + ').'));
-        const ul = el('ul', 'pc-lista');
-        desc.forEach(x => ul.appendChild(el('li', null, x.nombre + ': pesa ' + x.w + '% — cada 10 puntos aquí mueven ' + fmt(x.w / 10) + ' puntos el ponderado')));
-        panel.appendChild(ul);
-      }
-      textoCopia = sel.nombre + ' — ' + sel.uni + ': me faltan ' + nombres + '; necesito en promedio ' + fmt(req) + ' en cada una para llegar a ' + fmt(objetivo) + '.';
+    var req2 = (objetivo * 100 - suma) / wdesc;
+    var nombres = desc.map(function (f) { return f.n; }).join(', ');
+    if (req2 <= 100) p.appendChild(el('p', null, 'Te faltan ' + desc.length + ' factores (' + nombres + '), pero con lo que ya tienes basta cualquier puntaje en ellos para llegar a ' + fmt(objetivo) + '.'));
+    else if (req2 > 1000) p.appendChild(el('p', null, 'Te faltan ' + desc.length + ' factores (' + nombres + '). Necesitarías ' + fmt(req2) + ' en promedio en ellos, sobre el máximo de 1000: no es alcanzable con tus puntajes actuales.'));
+    else {
+      p.appendChild(el('p', null, 'Te faltan ' + desc.length + ' factores (' + nombres + '). Si rindes parejo, necesitas ' + fmt(req2) + ' en promedio en cada uno para llegar a ' + fmt(objetivo) + '.'));
+      var ul = el('ul', 'lista');
+      desc.forEach(function (f) { ul.appendChild(el('li', null, f.n + ': pesa ' + f.w + '% — cada 10 puntos ahí mueven ' + fmt(f.w / 10) + ' del ponderado')); });
+      p.appendChild(ul);
     }
+    copia = pretty(sel.nombre) + ' — ' + sel.uni + ': me faltan ' + nombres + '; necesito ' + fmt(req2) + ' en promedio para llegar a ' + fmt(objetivo) + '.';
   }
-  if (textoCopia) {
-    const acc = el('div', 'pc-acc');
-    const b = el('button', 'pc-btn small', 'Copiar resultado');
-    b.addEventListener('click', () => copiar(textoCopia, b));
-    acc.appendChild(b); panel.appendChild(acc);
+  if (copia) {
+    var acc = el('div', 'acc');
+    var b = el('button', 'btn small', 'Copiar resultado');
+    b.addEventListener('click', function () { copiar(copia, b); });
+    acc.appendChild(b); p.appendChild(acc);
   }
-  d.appendChild(panel);
+  d.appendChild(p);
 }
 
 /* ---------- carrera personalizada ---------- */
 function construirCustom() {
-  const grid = document.getElementById('custom-campos');
-  const defs = [['nombre', 'Nombre (opcional)'], ['cl', 'C. Lectora %'], ['m1', 'M1 %'], ['elect', 'Electiva %'], ['m2', 'M2 %'], ['nem', 'NEM %'], ['ranking', 'Ranking %']];
-  defs.forEach(([k, label]) => {
-    const w = el('div', 'pc-field');
-    const lb = el('label', null, label); lb.setAttribute('for', 'c-' + k);
-    const inp = el('input'); inp.id = 'c-' + k; inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'off';
-    inp.addEventListener('input', () => { estado.custom[k] = inp.value; renderCustom(); });
-    w.appendChild(lb); w.appendChild(inp); grid.appendChild(w);
+  var g = document.getElementById('ccampos');
+  var defs = [['nombre', 'Nombre (opcional)'], ['cl', 'C. Lectora %'], ['m1', 'M1 %'], ['elect', 'Electiva %'], ['m2', 'M2 %'], ['nem', 'NEM %'], ['ranking', 'Ranking %']];
+  defs.forEach(function (d) {
+    var k = d[0], label = d[1];
+    var w = el('div', 'field');
+    var lb = el('label', null, label); lb.setAttribute('for', 'c-' + k);
+    var inp = el('input'); inp.id = 'c-' + k; inp.type = 'text'; inp.inputMode = 'numeric'; inp.autocomplete = 'off';
+    inp.addEventListener('input', function () { estado.custom[k] = inp.value; renderCustom(); });
+    w.appendChild(lb); w.appendChild(inp); g.appendChild(w);
   });
-  const bar = document.getElementById('custom-electiva');
-  [['any', 'Historia o Ciencias'], ['cien', 'Solo Ciencias'], ['hist', 'Solo Historia']].forEach(([v, label]) => {
-    const b = el('button', 'pc-btn small' + (estado.customElectiva === v ? ' sel' : ''), label);
-    b.addEventListener('click', () => {
-      estado.customElectiva = v;
-      [...bar.children].forEach(ch => ch.classList.remove('sel')); b.classList.add('sel');
+  var bar = document.getElementById('celect');
+  [['any', 'Historia o Ciencias'], ['cien', 'Solo Ciencias'], ['hist', 'Solo Historia']].forEach(function (par) {
+    var b = el('button', 'btn small' + (estado.customElectiva === par[0] ? ' sel' : ''), par[1]);
+    b.addEventListener('click', function () {
+      estado.customElectiva = par[0];
+      Array.prototype.forEach.call(bar.children, function (ch) { ch.classList.remove('sel'); });
+      b.classList.add('sel');
       renderCustom();
     });
     bar.appendChild(b);
   });
 }
 function renderCustom() {
-  const aviso = document.getElementById('custom-aviso'); aviso.innerHTML = '';
-  const res = document.getElementById('custom-resultado'); res.innerHTML = '';
-  const cu = estado.custom;
-  const suma = ['cl', 'm1', 'elect', 'm2', 'nem', 'ranking'].reduce((a, k) => a + (Number(cu[k]) || 0), 0);
-  if (suma > 0 && suma !== 100) aviso.appendChild(el('p', 'pc-problema', 'Los porcentajes suman ' + suma + '%, deben sumar 100%.'));
+  var aviso = document.getElementById('caviso'); aviso.innerHTML = '';
+  var res = document.getElementById('cres'); res.innerHTML = '';
+  var cu = estado.custom;
+  var suma = ['cl', 'm1', 'elect', 'm2', 'nem', 'ranking'].reduce(function (a, k) { return a + (Number(cu[k]) || 0); }, 0);
+  if (suma > 0 && suma !== 100) aviso.appendChild(el('p', 'problema', 'Los porcentajes suman ' + suma + '%, deben sumar 100%.'));
   if (suma === 100 && Number(cu.cl) > 0 && Number(cu.m1) > 0 && Number(cu.elect) > 0) {
-    const carrera = { uni: 'Carrera personalizada', nombre: cu.nombre.trim() || 'Mi carrera', sede: 'ponderaciones ingresadas por ti', codigo: '—', pagina: 0,
+    var c = {uni: 'Carrera personalizada', nombre: cu.nombre.trim() || 'Mi carrera', sede: 'ponderaciones ingresadas por ti', codigo: '—', pagina: 0,
       nem: Number(cu.nem) || 0, ranking: Number(cu.ranking) || 0, cl: Number(cu.cl), m1: Number(cu.m1),
-      electiva: estado.customElectiva, electivaPct: Number(cu.elect), m2: Number(cu.m2) || 0, pondMin: null, promMin: 458 };
-    res.appendChild(tarjeta(calcular(carrera, estado.perfil.puntajes), parsePuntaje(estado.perfil.meta), { acciones: false }));
+      electiva: estado.customElectiva, electivaPct: Number(cu.elect), m2: Number(cu.m2) || 0, esp: 0, pondMin: null, promMin: 458, vac: null};
+    res.appendChild(tarjeta(calcular(c, estado.perfil.puntajes), num(estado.perfil.meta), false));
   }
+}
+
+/* ---------- carga de datos ---------- */
+function listo(d) {
+  DATA = d;
+  IDX = DATA.map(function (c) { return norm(c.nombre + ' ' + c.uni + ' ' + c.sede + ' ' + c.codigo); });
+  var unis = {};
+  DATA.forEach(function (c) { unis[c.uni] = 1; });
+  var nU = Object.keys(unis).length;
+  document.getElementById('intro').textContent = 'Calcula tu ponderado en los ' + DATA.length.toLocaleString('es-CL') + ' programas de las ' + nU + ' universidades del Sistema de Acceso, con las ponderaciones oficiales de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027. Cada carrera indica la página impresa del documento oficial de donde salieron sus porcentajes.';
+  document.getElementById('cargando').style.display = 'none';
+  renderTodo();
+  autoprueba();
+}
+function fallo() {
+  var d = document.getElementById('cargando');
+  d.style.display = 'block';
+  d.innerHTML = '';
+  d.appendChild(el('p', 'problema', 'No se pudo cargar el archivo de datos (carreras2027.json).'));
+  d.appendChild(el('p', 'cap', 'Si abriste el archivo con doble clic, el navegador bloquea la lectura de archivos vecinos: usa la versión publicada en GitHub Pages o abre la carpeta con un servidor local (python3 -m http.server). Si la página está publicada, revisa que carreras2027.json esté en la misma carpeta.'));
+  d.appendChild(el('p', 'cap', 'La página publicada: https://mativta.github.io/QX2/herramientas/puntaje.html'));
+}
+function cargarDatos() {
+  var i = 0;
+  function intenta() {
+    if (i >= FUENTES.length) { scriptFallback(0); return; }
+    var url = FUENTES[i++];
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d || !d.length) throw new Error('vacio');
+      listo(d);
+    }).catch(function () { intenta(); });
+  }
+  intenta();
+}
+function scriptFallback(j) {
+  var urls = ['carreras2027.js', '../carreras2027.js'];
+  if (j >= urls.length) { fallo(); return; }
+  var s = document.createElement('script');
+  s.src = urls[j];
+  s.onload = function () { if (window.CARRERAS2027 && window.CARRERAS2027.length) listo(window.CARRERAS2027); else scriptFallback(j + 1); };
+  s.onerror = function () { scriptFallback(j + 1); };
+  document.head.appendChild(s);
 }
 
 /* ---------- init ---------- */
 function init() {
-  document.getElementById('intro').textContent = 'Ingresa tus puntajes y compara tu ponderado en ' + CARRERAS.length + ' carreras de 14 universidades, con las ponderaciones oficiales de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones del DEMRE y el Ministerio de Educación. Cada carrera indica la página impresa del documento oficial de donde salieron sus porcentajes.';
-  construirCampos(); construirCustom(); mostrarAvisoGuardado();
-  const ordBar = document.getElementById('orden-bar');
-  [['pond', 'Mayor ponderado'], ['uni', 'Universidad'], ['nombre', 'Carrera']].forEach(([v, label]) => {
-    const b = el('button', 'pc-btn small' + (estado.orden === v ? ' sel' : ''), label);
-    b.addEventListener('click', () => { estado.orden = v; [...ordBar.children].forEach(ch => ch.classList.remove('sel')); b.classList.add('sel'); renderResultados(); });
-    ordBar.appendChild(b);
+  construirCampos(); construirCustom();
+  var ob = document.getElementById('orden');
+  [['pond', 'Mejor ponderado'], ['uni', 'Universidad'], ['nombre', 'Carrera']].forEach(function (par) {
+    var b = el('button', 'btn small' + (estado.orden === par[0] ? ' sel' : ''), par[1]);
+    b.addEventListener('click', function () {
+      estado.orden = par[0]; estado.visible = 24;
+      Array.prototype.forEach.call(ob.children, function (ch) { ch.classList.remove('sel'); });
+      b.classList.add('sel');
+      renderLista();
+    });
+    ob.appendChild(b);
   });
-  document.getElementById('f-filtro').addEventListener('input', (e) => { estado.filtro = e.target.value; renderResultados(); });
-  document.getElementById('mm-busca').addEventListener('input', () => { renderMMPicks(); });
-  renderPanorama(); renderResultados(); renderComparacion(); renderMM();
+  var tmr = null;
+  document.getElementById('q').addEventListener('input', function (e) {
+    var v = e.target.value;
+    clearTimeout(tmr);
+    tmr = setTimeout(function () { estado.q = v; estado.visible = 24; renderLista(); }, 90);
+  });
+  document.getElementById('q2').addEventListener('input', function () { renderMMPicks(); });
+  renderPanorama();
+  cargarDatos();
 }
-init();
 
 /* ---------- autoprueba (abrir con #selftest) ---------- */
-if (location.hash === '#selftest') {
-  const out = [];
-  const t = (nombre, cond) => out.push((cond ? 'PASS' : 'FAIL') + ' ' + nombre);
-  const set = (id, v) => { const i = document.getElementById(id); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); };
-  set('f-nem', '780'); set('f-ranking', '750'); set('f-cl', '700'); set('f-m1', '720'); set('f-hist', '650'); set('f-cien', '740'); set('f-m2', '600'); set('f-meta', '750');
-  const rs = resultadosActuales();
-  const busca = (uni, nombre) => rs.find(r => r.carrera.uni === uni && r.carrera.nombre === nombre);
-  t('PUC Medicina = 740', busca('U. Católica de Chile', 'Medicina').pond === 740);
-  t('UCH Medicina = 736', busca('U. de Chile', 'Medicina').pond === 736);
-  t('UMAG Kinesiología = 750', busca('U. de Magallanes', 'Kinesiología').pond === 750);
-  t('77 calculables', rs.every(r => r.pond !== null));
-  t('localStorage guardó', (() => { try { const d = JSON.parse(localStorage.getItem(LS_KEY)); return d && d.puntajes.nem === '780' && d.meta === '750'; } catch (e) { return false; } })());
-  t('panorama muestra mejor', document.getElementById('panorama').textContent.includes('Kinesiología, U. de Magallanes'));
-  t('justo en meta', document.getElementById('resultados').textContent.includes('Justo en tu meta de 750'));
-  t('aviso invalido', (() => { set('f-m2', '95'); const ok = document.getElementById('aviso-invalidos').textContent.includes('Revisa M2'); set('f-m2', '600'); return ok; })());
-  t('modo meta 780 en Ciencias', (() => {
-    set('f-cien', '');
-    estado.mmSel = key(busca('U. Católica de Chile', 'Medicina').carrera); renderMM();
-    const ok = document.getElementById('mm-panel').textContent.includes('necesitas al menos 780 en Ciencias');
-    set('f-cien', '740'); estado.mmSel = null; renderMM();
-    return ok;
-  })());
-  t('comparacion funciona', (() => {
-    const ks = [key(busca('U. Católica de Chile', 'Medicina').carrera), key(busca('U. de Chile', 'Medicina').carrera)];
-    estado.comparar = ks; renderComparacion();
-    const ok = document.getElementById('comparacion').textContent.includes('Comparación lado a lado (2)');
-    estado.comparar = []; renderComparacion();
-    return ok;
-  })());
-  const pre = el('pre'); pre.id = 'selftest'; pre.textContent = out.join('\n');
+function autoprueba() {
+  if (location.hash !== '#selftest') return;
+  var out = [];
+  var t = function (nombre, cond) { out.push((cond ? 'PASS ' : 'FAIL ') + nombre); };
+  var suma = function (c) {
+    var s = (c.nem || 0) + (c.ranking || 0) + (c.cl || 0) + (c.m1 || 0) + (c.m2 || 0) + (c.esp || 0);
+    if (c.electiva === 'any') s += Math.max(c.hist || 0, c.cien || 0);
+    else if (c.electiva === 'hist') s += c.hist || 0;
+    else if (c.electiva === 'cien') s += c.cien || 0;
+    return s;
+  };
+  t('2.174 programas', DATA.length === 2174);
+  t('47 universidades', Object.keys(DATA.reduce(function (a, c) { a[c.uni] = 1; return a; }, {})).length === 47);
+  t('todas las ponderaciones suman 100', DATA.every(function (c) { return suma(c) === 100; }));
+  t('todas las filas traen página', DATA.every(function (c) { return c.pagina > 0; }));
+  t('todas traen código de 5 dígitos', DATA.every(function (c) { return /^\d{5}$/.test(c.codigo); }));
+  var p = {nem: '780', ranking: '750', cl: '700', m1: '720', hist: '650', cien: '740', m2: '600', esp: '700'};
+  var busca = function (cod) { for (var i = 0; i < DATA.length; i++) if (DATA[i].codigo === cod) return DATA[i]; return null; };
+  t('PUC Medicina = 740', calcular(busca('12058'), p).pond === 740);
+  t('U. de Chile Medicina = 736', calcular(busca('11083'), p).pond === 736);
+  t('USACH Ing. Civil Industrial = 724,5', calcular(busca('16003'), p).pond === 724.5);
+  estado.q = 'medicina';
+  t('búsqueda medicina devuelve resultados', filtrar(resultados()).length > 40);
+  estado.q = '';
+  var pre = el('pre'); pre.id = 'selftest'; pre.textContent = out.join('\n');
   document.body.appendChild(pre);
 }
+
+init();
 </script>
 </body>
 </html>

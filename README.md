@@ -82,7 +82,8 @@ El tablero de ensayos, el scraper de DEMRE y los avisos viven en el repositorio 
 | `challenges/` | Imágenes de desafíos ya publicados (incluye pruebas antiguas). Se pueden limpiar los duplicados. |
 | `anunciar.js`, `anuncios/*.json`, `anunciar.yml` | Anuncios y embeds en Discord. Al subir un JSON a `anuncios/` el workflow lo publica una sola vez (si el JSON trae `canal`, va a ese canal, si no, a #anuncios). |
 | `herramientas/` | Las 4 herramientas web (simulador, calculadora de puntaje, repaso espaciado y Arcade), servidas por GitHub Pages: https://mativta.github.io/QX2/herramientas/ |
-| `carreras2027.json` | Datos de la calculadora de puntaje (Oferta Definitiva Admisión 2027). |
+| `carreras2027.json` | Datos de la calculadora de puntaje: 2.174 programas-sede de las 47 universidades (Oferta Definitiva Admisión 2027). Lo usan `live.js` y `herramientas/puntaje.html`. |
+| `extraer_oferta.py` | Extrae ese JSON desde el PDF oficial de la Oferta Definitiva (una fila por programa-sede, con validación de que las ponderaciones suman 100%). |
 | `live.js`, `vivo.yml` | Prototipo de bot con comandos con barra. Corre como servicio continuo sobre Actions, así que tiene riesgo con los términos de GitHub. No ampliar. Detalle en `CONTINUIDAD.md`. |
 | `biblioteca.js`, `fixmsgs.js`, `canjear.js`, `apps-script.gs` | Utilidades manuales (embeds de biblioteca, correcciones de mensajes del bot, canje de Pro, Google Apps Script). `canjear.js` está desactivado hasta tener sus secretos. |
 | `ping.yml` | Prueba de workflows, no hace nada. |

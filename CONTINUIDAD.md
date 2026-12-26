@@ -47,7 +47,7 @@ Los enlaces antiguos de Instinct siguen funcionando mientras Instinct exista, pe
 
 ## Actualizaciones del 7 dic
 - Arcade v2 (231 desafíos, con óptica: espejos y lentes) ya reemplazó a `herramientas/arcade.html` en la misma URL.
-- `/puntaje` ahora permite elegir carrera (77 carreras de 14 universidades) con los datos de `carreras2027.json`, tomados de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), cada fila con su página. Para Admisión 2028: bajar el PDF nuevo de acceso.mineduc.cl, actualizar porcentajes, mínimos, código y página en `carreras2027.json` (o crear `carreras2028.json` y cambiar el nombre en `live.js`) y en la lista CARRERAS de `herramientas/puntaje.html`.
+- `/puntaje` permite elegir entre los 2.174 programas-sede de las 47 universidades con los datos de `carreras2027.json`, extraídos de la Oferta Definitiva de Carreras, Vacantes y Ponderaciones, Admisión 2027 (DEMRE y Mineduc), cada fila con su página impresa. La calculadora web (`herramientas/puntaje.html`) carga ese mismo JSON con fetch (más `herramientas/carreras2027.json` y `herramientas/carreras2027.js`, que son el mismo contenido para que funcione con doble clic). Para Admisión 2028: bajar el PDF nuevo de acceso.mineduc.cl, correr `python3 extraer_oferta.py oferta-2028.pdf carreras2027.json` (el script lee el PDF, imprime el informe de validación y reescribe el JSON) y copiar el resultado a `carreras2027.json`, `herramientas/carreras2027.json` y `herramientas/carreras2027.js` (este último con `window.CARRERAS2027 = ` delante).
 
 ## Actualizaciones del 7 dic (tarde)
 
