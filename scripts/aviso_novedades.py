@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://discord.com/api/v10"
@@ -20,6 +21,7 @@ CANAL_CALENDARIO = "1586520775794499715"
 LOGO = "https://raw.githubusercontent.com/MATIVTA/QX2/main/calendario/paesx_icon.png"
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
 EMOJI = "🔥"
+EMOJI_URL = urllib.parse.quote(EMOJI)
 
 TEXTO = (
     "**📅 Llegó el calendario DEMRE y el servidor quedó ordenado**\n"
@@ -87,13 +89,18 @@ def main():
                    "icon_url": LOGO},
     }
     payload = {"embeds": [embed], "allowed_mentions": menciones}
-    msg = pedir("POST", f"/channels/{CANAL_ANUNCIOS}/messages", payload)
-    mid = msg.get("id")
-    print(f"aviso publicado -> {mid}")
+    ya = os.environ.get("MENSAJE_ID", "").strip()
+    if ya:
+        mid = ya
+        print(f"mensaje ya publicado, no se publica otro: {mid}")
+    else:
+        msg = pedir("POST", f"/channels/{CANAL_ANUNCIOS}/messages", payload)
+        mid = msg.get("id")
+        print(f"aviso publicado -> {mid}")
     print(f"enlace: https://discord.com/channels/{GUILD}/{CANAL_ANUNCIOS}/{mid}")
 
     try:
-        pedir("PUT", f"/channels/{CANAL_ANUNCIOS}/messages/{mid}/reactions/{EMOJI}/@me")
+        pedir("PUT", f"/channels/{CANAL_ANUNCIOS}/messages/{mid}/reactions/{EMOJI_URL}/@me")
         print(f"reaccion {EMOJI} puesta")
     except urllib.error.HTTPError:
         print(f"aviso: no se pudo poner la reaccion {EMOJI}", file=sys.stderr)
