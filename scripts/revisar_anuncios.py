@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Lee los ultimos mensajes de #anuncios y los lista en el log.
+
+Sirve para saber que hay publicado sin depender de una sesion de Discord:
+id, fecha, autor, si trae embed, titulo del embed y reacciones.
+No publica ni borra nada.
+"""
+
+import datetime as dt
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+API = "https://discord.com/api/v10"
+UA = "DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
+CANAL = os.environ.get("CANAL_ID", "1520940538055102527")
+TOKEN = os.environ.get("DISCORD_TOKEN", "")
+LIMITE = int(os.environ.get("LIMITE", "10"))
+
+
+def pedir(metodo, ruta):
+    req = urllib.request.Request(f"{API}{ruta}", method=metodo,
+                                 headers={"Authorization": f"Bot {TOKEN}", "User-Agent": UA})
+    with urllib.request.urlopen(req) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def main():
+    if not TOKEN:
+        print("ERROR: falta DISCORD_TOKEN", file=sys.stderr)
+        sys.exit(1)
+    mensajes = pedir("GET", f"/channels/{CANAL}/messages?limit={LIMITE}")
+    print(f"{len(mensajes)} mensajes en el canal {CANAL} (del mas nuevo al mas viejo)")
+    for m in mensajes:
+        emb = m.get("embeds") or []
+        titulo = (emb[0].get("title") if emb else "") or ""
+        desc = (emb[0].get("description") if emb else "") or ""
+        reacc = ", ".join(f"{r['emoji'].get('name')}x{r['count']}" for r in (m.get("reactions") or []))
+        texto = (m.get("content") or "").replace("\n", " ")
+        print("-" * 60)
+        print(f"id: {m.get('id')}")
+        print(f"fecha: {m.get('timestamp')}")
+        print(f"autor: {(m.get('author') or {}).get('username')} ({(m.get('author') or {}).get('id')})")
+        print(f"webhook: {bool(m.get('webhook_id'))} | tipo: {m.get('type')}")
+        print(f"texto: {texto[:80]}")
+        print(f"embeds: {len(emb)} | titulo: {titulo}")
+        if desc:
+            print(f"descripcion: {desc[:160]}")
+        print(f"reacciones: {reacc or 'ninguna'}")
+
+
+if __name__ == "__main__":
+    main()
