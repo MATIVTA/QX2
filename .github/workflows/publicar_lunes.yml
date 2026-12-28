@@ -1,0 +1,16 @@
+name: Publicar lunes (manual)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/publicar_lunes.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
