@@ -1,7 +1,12 @@
 name: Revisar anuncios (manual)
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "ID del canal a leer (vacio = #anuncios)"
+        required: false
+        default: ""
 
 jobs:
   revisar:
@@ -14,3 +19,4 @@ jobs:
       - run: python scripts/revisar_anuncios.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CANAL_ID: ${{ inputs.canal }}
