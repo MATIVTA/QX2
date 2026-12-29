@@ -15,7 +15,7 @@ import urllib.request
 
 API = "https://discord.com/api/v10"
 UA = "DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
-CANAL = os.environ.get("CANAL_ID", "1520940538055102527")
+CANAL = (os.environ.get("CANAL_ID") or "").strip() or "1520940538055102527"
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
 LIMITE = int(os.environ.get("LIMITE", "10"))
 
@@ -42,13 +42,19 @@ def main():
         print("-" * 60)
         print(f"id: {m.get('id')}")
         print(f"fecha: {m.get('timestamp')}")
-        print(f"autor: {(m.get('author') or {}).get('username')} ({(m.get('author') or {}).get('id')})")
+        au = m.get("author") or {}
+        print(f"autor: {au.get('username')} ({au.get('id')}){' [bot]' if au.get('bot') else ''}")
         print(f"webhook: {bool(m.get('webhook_id'))} | tipo: {m.get('type')}")
         print(f"texto: {texto[:80]}")
         print(f"embeds: {len(emb)} | titulo: {titulo}")
         if desc:
             print(f"descripcion: {desc[:160]}")
         print(f"reacciones: {reacc or 'ninguna'}")
+        poll = m.get("poll") or {}
+        if poll:
+            res = poll.get("results") or {}
+            votos = sum(res.get("counts") or [])
+            print(f"encuesta: {(poll.get('question') or {}).get('text')} | votos: {votos} | finalizada: {res.get('is_finalized')}")
 
 
 if __name__ == "__main__":
