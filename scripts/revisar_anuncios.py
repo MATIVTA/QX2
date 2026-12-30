@@ -30,7 +30,8 @@ def pedir(metodo, ruta):
 def revisar(canal):
     mensajes = pedir("GET", f"/channels/{canal}/messages?limit={LIMITE}")
     print(f"{len(mensajes)} mensajes en el canal {canal} (del mas nuevo al mas viejo)")
-    hoy = dt.datetime.now(dt.timezone.utc).date()
+    # el dia se cuenta en hora de Chile, no en UTC (a las 21:00 de Chile ya es el dia siguiente en UTC)
+    hoy = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
     de_hoy = [m for m in mensajes if (m.get("timestamp") or "")[:10] == hoy.isoformat()]
     humanos = [m for m in de_hoy if not ((m.get("author") or {}).get("bot") or m.get("webhook_id"))]
     print(f"RESUMEN {canal}: hoy {len(de_hoy)} mensajes, {len(humanos)} de humanos")
