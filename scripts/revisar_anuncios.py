@@ -27,12 +27,13 @@ def pedir(metodo, ruta):
         return json.loads(r.read() or b"{}")
 
 
-def main():
-    if not TOKEN:
-        print("ERROR: falta DISCORD_TOKEN", file=sys.stderr)
-        sys.exit(1)
-    mensajes = pedir("GET", f"/channels/{CANAL}/messages?limit={LIMITE}")
-    print(f"{len(mensajes)} mensajes en el canal {CANAL} (del mas nuevo al mas viejo)")
+def revisar(canal):
+    mensajes = pedir("GET", f"/channels/{canal}/messages?limit={LIMITE}")
+    print(f"{len(mensajes)} mensajes en el canal {canal} (del mas nuevo al mas viejo)")
+    hoy = dt.datetime.now(dt.timezone.utc).date()
+    de_hoy = [m for m in mensajes if (m.get("timestamp") or "")[:10] == hoy.isoformat()]
+    humanos = [m for m in de_hoy if not ((m.get("author") or {}).get("bot") or m.get("webhook_id"))]
+    print(f"RESUMEN {canal}: hoy {len(de_hoy)} mensajes, {len(humanos)} de humanos")
     for m in mensajes:
         emb = m.get("embeds") or []
         titulo = (emb[0].get("title") if emb else "") or ""
@@ -55,6 +56,15 @@ def main():
             res = poll.get("results") or {}
             votos = sum(res.get("counts") or [])
             print(f"encuesta: {(poll.get('question') or {}).get('text')} | votos: {votos} | finalizada: {res.get('is_finalized')}")
+
+
+def main():
+    if not TOKEN:
+        print("ERROR: falta DISCORD_TOKEN", file=sys.stderr)
+        sys.exit(1)
+    for canal in [c.strip() for c in CANAL.split(",") if c.strip()]:
+        revisar(canal)
+        print("=" * 60)
 
 
 if __name__ == "__main__":
