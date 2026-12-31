@@ -35,6 +35,17 @@ def revisar(canal):
     de_hoy = [m for m in mensajes if (m.get("timestamp") or "")[:10] == hoy.isoformat()]
     humanos = [m for m in de_hoy if not ((m.get("author") or {}).get("bot") or m.get("webhook_id"))]
     print(f"RESUMEN {canal}: hoy {len(de_hoy)} mensajes, {len(humanos)} de humanos")
+    print("INDICE (fecha | autor | que dice):")
+    for m in mensajes:
+        emb = m.get("embeds") or []
+        que = (m.get("content") or "").replace("\n", " ")[:70]
+        if not que and emb:
+            que = "EMBED: " + ((emb[0].get("title") or "") + " / " + (emb[0].get("description") or "")[:60])
+        poll = m.get("poll") or {}
+        if poll:
+            votos = sum((poll.get("results") or {}).get("counts") or [])
+            que += f" [ENCUESTA votos={votos}]"
+        print(f"  {(m.get('timestamp') or '')[:16]} | {(m.get('author') or {}).get('username')} | {que}")
     for m in mensajes:
         emb = m.get("embeds") or []
         titulo = (emb[0].get("title") if emb else "") or ""
