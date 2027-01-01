@@ -87,7 +87,21 @@ El tablero de ensayos, el scraper de DEMRE y los avisos viven en el repositorio 
 | `live.js`, `vivo.yml` | Prototipo de bot con comandos con barra. Corre como servicio continuo sobre Actions, así que tiene riesgo con los términos de GitHub. No ampliar. Detalle en `CONTINUIDAD.md`. |
 | `biblioteca.js`, `fixmsgs.js`, `canjear.js`, `apps-script.gs` | Utilidades manuales (embeds de biblioteca, correcciones de mensajes del bot, canje de Pro, Google Apps Script). `canjear.js` está desactivado hasta tener sus secretos. |
 | `ping.yml` | Prueba de workflows, no hace nada. |
+| `revisar_anuncios.yml`, `canales.yml`, `leer_mensaje.yml`, `borrar.yml`, `publicar_staff.yml` | Workflows manuales de revisión y mantenimiento. Detalle abajo. |
 | `CONTINUIDAD.md` | Qué es estable, qué es prototipo, cómo seguir sin ayuda de nadie. Léelo primero. |
+
+## Workflows de mantenimiento (manuales)
+
+Todos se lanzan desde la pestaña Actions, botón Run workflow. Existen para poder revisar y arreglar el servidor sin una sesión de Discord abierta.
+
+| Workflow | Para qué sirve |
+| --- | --- |
+| `revisar_anuncios.yml` | Lista los últimos mensajes de un canal: id, fecha, autor, embed, votos de encuesta y reacciones. El campo `canal` acepta varios ids separados por coma. No publica ni borra nada. |
+| `canales.yml` | Lista todos los canales del servidor con su id, tipo y categoría. Sirve para auditar la estructura sin entrar a Discord. |
+| `leer_mensaje.yml` | Lee uno o varios mensajes puntuales de un canal y muestra su texto completo, incluidos los mensajes de componentes V2 (los tableros y embeds nuevos, que no usan `content`), sus botones y su bandera. El campo `mensajes` acepta ids separados por coma. |
+| `borrar.yml` | Borra un mensaje del bot por canal e id. Solo borra mensajes del bot; no toca mensajes de personas. |
+| `publicar_staff.yml` | Publica en el canal privado del staff el texto guardado en el secreto `STAFF_MSG`. Se usa para rotar claves del staff: el texto no queda en el repositorio. |
+| `biblioteca.yml` | Publica o actualiza los embeds de las cinco bibliotecas de materia (`biblioteca.js`). Edita el mensaje que ya existe; nunca publica uno nuevo. |
 
 ## Mapa de repositorios (cuenta MATIVTA)
 
