@@ -49,30 +49,6 @@
       "hora": "10:00",
       "titulo": "Prueba 8 de varios mensajes",
       "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-02-25",
-      "hora": "10:00",
-      "titulo": "Prueba 9 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-02-28",
-      "hora": "10:00",
-      "titulo": "Prueba 10 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-03-03",
-      "hora": "10:00",
-      "titulo": "Prueba 11 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-03-06",
-      "hora": "10:00",
-      "titulo": "Prueba 12 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
     }
   ]
 }
