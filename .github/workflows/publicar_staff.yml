@@ -1,0 +1,29 @@
+name: Publicar en el canal del staff (manual)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar mensaje
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          MENSAJE: ${{ secrets.STAFF_MSG }}
+        run: |
+          set -euo pipefail
+          API=https://discord.com/api/v10
+          CANAL=1521013457766322297
+          UA="DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
+          cuerpo=$(jq -n --arg c "$MENSAJE" '{content:$c}')
+          id=$(curl -sS -X POST "$API/channels/$CANAL/messages" \
+            -H "Authorization: Bot $DISCORD_TOKEN" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: $UA" \
+            -d "$cuerpo" | jq -r '.id')
+          echo "mensaje publicado -> $id"
+          curl -sS -o /dev/null -w 'reaccion: %{http_code}\n' -X PUT \
+            "$API/channels/$CANAL/messages/$id/reactions/%F0%9F%94%A5/@me" \
+            -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA"
+          echo "enlace: https://discord.com/channels/1520940076614553650/$CANAL/$id"
