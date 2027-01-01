@@ -1,0 +1,30 @@
+name: Leer mensajes de un canal (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "ID del canal"
+        required: true
+      mensajes:
+        description: "IDs de mensaje separados por coma"
+        required: true
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer mensajes
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CANAL: ${{ inputs.canal }}
+          MENSAJES: ${{ inputs.mensajes }}
+        run: |
+          set -euo pipefail
+          for m in $(echo "$MENSAJES" | tr ',' ' '); do
+            echo "===== mensaje $m"
+            curl -sS "https://discord.com/api/v10/channels/$CANAL/messages/$m" \
+              -H "Authorization: Bot $DISCORD_TOKEN" \
+              -H "User-Agent: DiscordBot (https://github.com/MATIVTA/QX2, 1.0)" \
+            | jq '{id, timestamp, edited: .edited_timestamp, autor: .author.username, webhook_id, flags, content, textos: [.. | objects | select(.type? == 10) | .content], embeds: (.embeds | length), botones: [.. | objects | select(.type? == 2) | .label]}'
+          done
