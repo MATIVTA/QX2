@@ -135,12 +135,19 @@ def borrar(canal, mensaje_id):
 
 
 def adoptar(canal, yo_id):
-    """Primera corrida con estado: toma los mensajes del calendario que ya están en el canal."""
+    """Primera corrida con estado: toma los mensajes del calendario que ya están en el canal.
+
+    Se reconoce por el encabezado ("Calendario DEMRE") y no por las tarjetas: así también
+    se adopta un mensaje viejo publicado sin imágenes, en vez de duplicarlo.
+    """
     previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
-    mios = [m for m in previos
-            if m.get("author", {}).get("id") == yo_id
-            and (m.get("flags") or 0) & 32768
-            and any((a.get("filename") or "").startswith("hito_") for a in (m.get("attachments") or []))]
+    mios = []
+    for m in previos:
+        if m.get("author", {}).get("id") != yo_id or not ((m.get("flags") or 0) & 32768):
+            continue
+        texto = json.dumps(m.get("components") or [], ensure_ascii=False)
+        if "Calendario DEMRE" in texto:
+            mios.append(m)
     return [m["id"] for m in sorted(mios, key=lambda m: int(m["id"]))]
 
 
@@ -289,7 +296,7 @@ def main():
     estado = cargar_estado()
     ids = [str(x) for x in (estado.get("mensajes") or []) if x]
 
-    if estado.get("anio") != anio:
+    if estado.get("anio") and estado.get("anio") != anio:
         # Año nuevo: se borran TODOS los mensajes del año anterior.
         if ids:
             fallidos = [m for m in ids if not borrar(canal, m)]
@@ -299,10 +306,20 @@ def main():
                        "esos mensajes viejos hay que borrarlos a mano.")
         ids = []
     elif not ids:
-        # Primera corrida con estado: se adoptan los mensajes que ya estan en el canal.
-        ids = adoptar(canal, yo.get("id"))
-        if ids:
-            print(f"se adoptan {len(ids)} mensaje(s) del calendario que ya estaban en el canal")
+        # Primera corrida con estado (o estado perdido): se adoptan los mensajes del canal.
+        adoptados = adoptar(canal, yo.get("id"))
+        if adoptados:
+            print(f"se adoptan {len(adoptados)} mensaje(s) del calendario que ya estaban en el canal")
+            if len(adoptados) > len(partes):
+                # Hay mas mensajes del calendario que bloques: se editan los mas nuevos y los
+                # viejos no se tocan (borrarlos es decision de una persona, no del script).
+                sobran = adoptados[:len(adoptados) - len(partes)]
+                ids = adoptados[len(adoptados) - len(partes):]
+                avisar(f"⚠️ Calendario DEMRE: hay {len(adoptados)} mensajes del calendario en el canal "
+                       f"y el año necesita {len(partes)}. Edité los {len(partes)} más nuevos y no toqué "
+                       f"estos: {', '.join(sobran)}. Si sobran, hay que borrarlos a mano.")
+            else:
+                ids = adoptados
 
     nuevos = []
     for k, bloque in enumerate(partes, 1):
