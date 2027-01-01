@@ -3,8 +3,13 @@
 
 Lee calendario/demre.json, arma una tarjeta por hito con el mismo motor de
 imagen del tablero de ensayos (tarjetas.py, copiado de tablero_img.py de
-PAES-X) y mantiene UN mensaje en el canal: si ya existe lo edita, si no lo
-publica. Publica el bot de QX2, con el apodo del servidor puesto en PAES X.
+PAES-X) y mantiene el calendario del año en uno o más mensajes: los que ya
+existen se editan y solo se publican los que faltan. Cada mensaje lleva hasta
+MAX_TARJETAS tarjetas (el límite de imágenes de Discord); si el año tiene más
+hitos, sigue en otro mensaje, con su encabezado de continuación.
+
+El estado (año y lista de ids) vive en calendario/estado.json. Publica el bot
+de QX2, con el apodo del servidor puesto en PAES X.
 """
 
 import base64
@@ -25,6 +30,9 @@ GUILD = "1520940076614553650"
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.path.join(RAIZ, "calendario", "demre.json")
+ESTADO = os.path.join(RAIZ, "calendario", "estado.json")
+MAX_TARJETAS = 10  # límite de imágenes por mensaje de Discord
+ALERTAS_CANAL = os.environ.get("ALERTAS_CANAL_ID", "1521013457766322297").strip()
 ICONO = os.path.join(RAIZ, "calendario", "paesx_icon.png")
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
 DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -79,6 +87,92 @@ def peticion_multipart(metodo, ruta, payload, archivos):
     except urllib.error.HTTPError as e:
         print(f"ERROR {metodo} {ruta}: {e.code} {e.read()[:400]!r}", file=sys.stderr)
         raise
+
+
+def cargar_estado():
+    try:
+        return json.load(open(ESTADO, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def guardar_estado(datos):
+    with open(ESTADO, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def avisar(texto):
+    """Avisa en el canal privado del staff que el calendario no se pudo actualizar."""
+    print(f"AVISO: {texto}", file=sys.stderr)
+    if not TOKEN or not ALERTAS_CANAL:
+        print("AVISO: sin token o sin canal de alertas; queda solo en el log.", file=sys.stderr)
+        return
+    try:
+        peticion_json("POST", f"/channels/{ALERTAS_CANAL}/messages",
+                      {"content": texto[:1900], "allowed_mentions": {"parse": []}})
+        print("Aviso enviado al canal del staff.")
+    except Exception as e:
+        print(f"AVISO: no se pudo mandar el aviso al staff: {e}", file=sys.stderr)
+
+
+def borrar(canal, mensaje_id):
+    """Borra un mensaje del bot. True si quedó borrado (o ya no existía)."""
+    req = urllib.request.Request(f"{API}/channels/{canal}/messages/{mensaje_id}", method="DELETE",
+                                 headers=cabeceras())
+    try:
+        with urllib.request.urlopen(req) as r:
+            r.read()
+        return True
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return True
+        print(f"ERROR al borrar {mensaje_id}: {e.code} {e.read()[:200]!r}", file=sys.stderr)
+        return False
+    except Exception as e:
+        print(f"ERROR al borrar {mensaje_id}: {e}", file=sys.stderr)
+        return False
+
+
+def adoptar(canal, yo_id):
+    """Primera corrida con estado: toma los mensajes del calendario que ya están en el canal."""
+    previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
+    mios = [m for m in previos
+            if m.get("author", {}).get("id") == yo_id
+            and (m.get("flags") or 0) & 32768
+            and any((a.get("filename") or "").startswith("hito_") for a in (m.get("attachments") or []))]
+    return [m["id"] for m in sorted(mios, key=lambda m: int(m["id"]))]
+
+
+def bloques(hitos, tam=MAX_TARJETAS):
+    return [hitos[i:i + tam] for i in range(0, len(hitos), tam)]
+
+
+def payload_de(bloque, hoy, anio, parte, total):
+    archivos, inner = [], []
+    for i, hito in enumerate(bloque, 1):
+        clave, datos = tarjeta_de(hito, hoy)
+        nombre = f"hito_{i}.png"
+        archivos.append((nombre, tarjetas.tarjeta_v4(datos)))
+        inner.append({"type": 12, "items": [{"media": {"url": "attachment://" + nombre}}]})
+    leyenda = (f"-# verde: más adelante · naranja: esta semana · dorado: hoy · gris: rendido"
+               f" · revisado {hoy.day} {MESES[hoy.month - 1]}")
+    if total == 1:
+        cab = (f"# 📅 Calendario DEMRE\n"
+               f"Fechas oficiales del proceso de Admisión {anio}. Este mensaje se actualiza solo; "
+               f"no se publica uno nuevo.\n{leyenda}")
+    elif parte == 1:
+        cab = (f"# 📅 Calendario DEMRE\n"
+               f"Fechas oficiales del proceso de Admisión {anio}. El calendario sigue en el mensaje siguiente.\n{leyenda}")
+    else:
+        cab = (f"# 📅 Calendario DEMRE · parte {parte} de {total}\n"
+               f"Continúa el calendario del proceso de Admisión {anio}.\n{leyenda}")
+    comps = [{"type": 17, "accent_color": ACCENT,
+              "components": [{"type": 10, "content": cab}, {"type": 14, "divider": True, "spacing": 1}]
+              + inner + [{"type": 10, "content": FOOT}]}]
+    payload = {"flags": 32768, "components": comps, "allowed_mentions": {"parse": []},
+               "attachments": [{"id": i, "filename": n} for i, (n, _) in enumerate(archivos)]}
+    return payload, archivos
 
 
 def tarjeta_de(hito, hoy):
@@ -174,47 +268,75 @@ def main():
     if not canal:
         print("falta el id del canal en calendario/demre.json", file=sys.stderr)
         sys.exit(1)
+    anio = cfg.get("anio") or (dt.date.fromisoformat(cfg["hitos"][0]["fecha"]).year if cfg.get("hitos") else None)
+    if not anio:
+        print("falta el año en calendario/demre.json", file=sys.stderr)
+        sys.exit(1)
 
     hoy = hoy_chile().date()
-    hitos = sorted((h for h in cfg.get("hitos", []) if dt.date.fromisoformat(h["fecha"]) >= hoy),
-                   key=lambda h: (h["fecha"], h.get("hora") or ""))
+    # El tablero muestra TODO el año: los que vienen y los que ya pasaron (marcados
+    # como rendidos). Asi no desaparecen fechas y no se congela tras el ultimo hito.
+    hitos = sorted(cfg.get("hitos", []), key=lambda h: (h["fecha"], h.get("hora") or ""))
     if not hitos:
-        print("no hay hitos vigentes: no se publica nada")
+        print("no hay hitos en calendario/demre.json: no se publica nada")
         return
-
-    archivos, inner = [], []
-    for i, hito in enumerate(hitos, 1):
-        clave, datos = tarjeta_de(hito, hoy)
-        nombre = f"hito_{i}.png"
-        archivos.append((nombre, tarjetas.tarjeta_v4(datos)))
-        inner.append({"type": 12, "items": [{"media": {"url": "attachment://" + nombre}}]})
-
-    cab = (f"# 📅 Calendario DEMRE\n"
-           f"Fechas oficiales del proceso de Admisión 2027. Este mensaje se actualiza solo; "
-           f"no se publica uno nuevo.\n"
-           f"-# verde: más adelante · naranja: esta semana · dorado: hoy · revisado {hoy.day} {MESES[hoy.month - 1]}")
-    comps = [{"type": 17, "accent_color": ACCENT,
-              "components": [{"type": 10, "content": cab}, {"type": 14, "divider": True, "spacing": 1}]
-              + inner + [{"type": 10, "content": FOOT}]}]
-    payload = {"flags": 32768, "components": comps, "allowed_mentions": {"parse": []},
-               "attachments": [{"id": i, "filename": n} for i, (n, _) in enumerate(archivos)]}
+    partes = bloques(hitos)
 
     poner_apodo()
     poner_avatar()
-
     yo = peticion_json("GET", "/users/@me")
-    previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
-    propio = next((m for m in previos
-                   if m.get("author", {}).get("id") == yo.get("id") and (m.get("flags") or 0) & 32768), None)
 
-    if propio:
-        estado, _ = peticion_multipart("PATCH", f"/channels/{canal}/messages/{propio['id']}", payload, archivos)
-        print(f"calendario editado en el mismo lugar ({propio['id']}) -> {estado}")
-    else:
-        estado, datos = peticion_multipart("POST", f"/channels/{canal}/messages", payload, archivos)
-        print(f"calendario publicado -> {estado} {datos.get('id', '')}")
+    estado = cargar_estado()
+    ids = [str(x) for x in (estado.get("mensajes") or []) if x]
 
-    recordatorios(canal, hitos, hoy, yo.get("id"))
+    if estado.get("anio") != anio:
+        # Año nuevo: se borran TODOS los mensajes del año anterior.
+        if ids:
+            fallidos = [m for m in ids if not borrar(canal, m)]
+            if fallidos:
+                avisar(f"⚠️ Calendario DEMRE: no pude borrar {len(fallidos)} mensaje(s) del año "
+                       f"{estado.get('anio')} ({', '.join(fallidos)}). Publiqué el año {anio} igual; "
+                       "esos mensajes viejos hay que borrarlos a mano.")
+        ids = []
+    elif not ids:
+        # Primera corrida con estado: se adoptan los mensajes que ya estan en el canal.
+        ids = adoptar(canal, yo.get("id"))
+        if ids:
+            print(f"se adoptan {len(ids)} mensaje(s) del calendario que ya estaban en el canal")
+
+    nuevos = []
+    for k, bloque in enumerate(partes, 1):
+        payload, archivos = payload_de(bloque, hoy, anio, k, len(partes))
+        if k <= len(ids):
+            mid = ids[k - 1]
+            try:
+                codigo, _ = peticion_multipart("PATCH", f"/channels/{canal}/messages/{mid}", payload, archivos)
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    avisar(f"⚠️ Calendario DEMRE: el mensaje guardado ({mid}) ya no existe, así que hoy "
+                           "no se actualizó nada. No publiqué uno nuevo para no duplicar el calendario. "
+                           "Si hay que republicarlo: borrar ese id en calendario/estado.json y correr el "
+                           "workflow a mano.")
+                    return 1
+                raise
+            print(f"calendario editado ({mid}) -> {codigo}")
+            nuevos.append(mid)
+        else:
+            codigo, datos = peticion_multipart("POST", f"/channels/{canal}/messages", payload, archivos)
+            print(f"calendario publicado -> {codigo} {datos.get('id', '')}")
+            nuevos.append(datos.get("id"))
+
+    # Si el año necesita menos mensajes que antes, los que sobran se borran solos.
+    for mid in ids[len(partes):]:
+        if borrar(canal, mid):
+            print(f"mensaje sobrante borrado ({mid})")
+        else:
+            avisar(f"⚠️ Calendario DEMRE: no pude borrar el mensaje sobrante ({mid}); quedó colgando abajo.")
+
+    guardar_estado({"anio": anio, "mensajes": [x for x in nuevos if x]})
+    print(f"estado guardado: año {anio}, {len(partes)} mensaje(s)")
+
+    recordatorios(canal, hitos, hoy, yo.get("id"), anio)
 
 
 if __name__ == "__main__":
