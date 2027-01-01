@@ -1,0 +1,29 @@
+name: Borrar un mensaje del bot (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "ID del canal"
+        required: true
+      mensaje:
+        description: "ID del mensaje"
+        required: true
+
+jobs:
+  borrar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Borrar mensaje
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CANAL: ${{ inputs.canal }}
+          MENSAJE: ${{ inputs.mensaje }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X DELETE \
+            "https://discord.com/api/v10/channels/$CANAL/messages/$MENSAJE" \
+            -H "Authorization: Bot $DISCORD_TOKEN" \
+            -H "User-Agent: DiscordBot (https://github.com/MATIVTA/QX2, 1.0)")
+          echo "borrado -> $code"
+          test "$code" = "204"
