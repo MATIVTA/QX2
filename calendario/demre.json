@@ -1,54 +1,36 @@
 {
   "anio": 2027,
-  "canal": "1521319129313841214",
+  "canal": "1586520775794499715",
   "hitos": [
     {
-      "fecha": "2027-02-01",
-      "hora": "10:00",
-      "titulo": "Prueba 1 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
+      "fecha": "2027-01-04",
+      "hora": "08:00",
+      "titulo": "Resultados de Puntajes PAES Regular",
+      "detalle": "Se publican los puntajes; desde las 09:00 se puede postular."
     },
     {
-      "fecha": "2027-02-04",
-      "hora": "10:00",
-      "titulo": "Prueba 2 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
+      "fecha": "2027-01-07",
+      "hora": "13:00",
+      "titulo": "Cierre de las Postulaciones",
+      "detalle": "Después de esta hora no se puede postular ni cambiar preferencias."
     },
     {
-      "fecha": "2027-02-07",
-      "hora": "10:00",
-      "titulo": "Prueba 3 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
+      "fecha": "2027-01-18",
+      "hora": "12:00",
+      "titulo": "Resultados del Proceso de Selección",
+      "detalle": "Se conocen los resultados y empieza la etapa de matrícula."
     },
     {
-      "fecha": "2027-02-10",
-      "hora": "10:00",
-      "titulo": "Prueba 4 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
+      "fecha": "2027-01-19",
+      "hora": "",
+      "titulo": "Inicio de la primera etapa de matrícula",
+      "detalle": "Primera etapa de matrícula: 19 al 21 de enero."
     },
     {
-      "fecha": "2027-02-13",
-      "hora": "10:00",
-      "titulo": "Prueba 5 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-02-16",
-      "hora": "10:00",
-      "titulo": "Prueba 6 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-02-19",
-      "hora": "10:00",
-      "titulo": "Prueba 7 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
-    },
-    {
-      "fecha": "2027-02-22",
-      "hora": "10:00",
-      "titulo": "Prueba 8 de varios mensajes",
-      "detalle": "Hito de prueba para revisar el calendario en dos mensajes."
+      "fecha": "2027-01-22",
+      "hora": "",
+      "titulo": "Inicio de la segunda etapa de matrícula",
+      "detalle": "Segunda etapa de matrícula: 22 al 28 de enero."
     }
   ]
 }
