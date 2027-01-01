@@ -26,7 +26,7 @@ jobs:
             curl -sS "https://discord.com/api/v10/channels/$CANAL/messages/$m" \
               -H "Authorization: Bot $DISCORD_TOKEN" \
               -H "User-Agent: DiscordBot (https://github.com/MATIVTA/QX2, 1.0)" \
-            | jq '{id, timestamp, autor: .author.username, autor_id: .author.id, webhook_id, flags, adjuntos: [.attachments[]?.filename], textos: [.. | objects | select(.type? == 10) | .content]}'
+            | jq '{id, timestamp, autor: .author.username, autor_id: .author.id, webhook_id, flags, n_adj: (.attachments | length), adjuntos: [.attachments[]? | {id, filename, size}], textos: [.. | objects | select(.type? == 10) | .content], media: [.components[]? | .. | objects | select(.type? == 12) | .items[]?.media.url], n_comp: (.components | length)}'
           done
           echo "===== listado del canal"
           curl -sS "https://discord.com/api/v10/channels/$CANAL/messages?limit=10" \
