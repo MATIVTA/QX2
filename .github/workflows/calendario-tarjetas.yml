@@ -2,11 +2,14 @@ name: Calendario DEMRE (tarjetas)
 
 on:
   schedule:
-    # Todos los días a las 11:30 UTC = 08:30 en Chile. Mantiene el mensaje fijo
+    # Todos los días a las 11:30 UTC = 08:30 en Chile. Mantiene el calendario
     # de #calendario-demre con las tarjetas del tablero: los colores cambian
-    # según lo que falta para cada hito.
+    # según lo que falta para cada hito, y los que ya pasaron quedan en gris.
     - cron: "30 11 * * *"
   workflow_dispatch: {}
+
+permissions:
+  contents: write
 
 jobs:
   calendario:
@@ -17,6 +20,29 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pillow
-      - run: python scripts/calendario.py
+      - name: Actualizar calendario
+        run: python scripts/calendario.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          ALERTAS_CANAL_ID: "1521013457766322297"
+
+      - name: Guardar estado del calendario (con reintento)
+        run: |
+          git config user.name "paes-x-bot"
+          git config user.email "actions@github.com"
+          git add calendario/estado.json
+          if git diff --cached --quiet; then
+            echo "Nada nuevo que guardar."
+            exit 0
+          fi
+          git commit -m "Actualiza estado del calendario DEMRE"
+          for intento in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            sleep $((RANDOM % 10 + 3))
+          done
+          echo "ERROR: no se pudo hacer push de calendario/estado.json" >&2
+          exit 1
