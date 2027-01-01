@@ -34,41 +34,6 @@ def revisar(canal):
     hoy = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
     de_hoy = [m for m in mensajes if (m.get("timestamp") or "")[:10] == hoy.isoformat()]
     humanos = [m for m in de_hoy if not ((m.get("author") or {}).get("bot") or m.get("webhook_id"))]
-"""Lee los ultimos mensajes de #anuncios y los lista en el log.
-
-Sirve para saber que hay publicado sin depender de una sesion de Discord:
-id, fecha, autor, si trae embed, titulo del embed y reacciones.
-No publica ni borra nada.
-"""
-
-import datetime as dt
-import json
-import os
-import sys
-import urllib.error
-import urllib.request
-
-API = "https://discord.com/api/v10"
-UA = "DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
-CANAL = (os.environ.get("CANAL_ID") or "").strip() or "1520940538055102527"
-TOKEN = os.environ.get("DISCORD_TOKEN", "")
-LIMITE = int(os.environ.get("LIMITE", "10"))
-
-
-def pedir(metodo, ruta):
-    req = urllib.request.Request(f"{API}{ruta}", method=metodo,
-                                 headers={"Authorization": f"Bot {TOKEN}", "User-Agent": UA})
-    with urllib.request.urlopen(req) as r:
-        return json.loads(r.read() or b"{}")
-
-
-def revisar(canal):
-    mensajes = pedir("GET", f"/channels/{canal}/messages?limit={LIMITE}")
-    print(f"{len(mensajes)} mensajes en el canal {canal} (del mas nuevo al mas viejo)")
-    # el dia se cuenta en hora de Chile, no en UTC (a las 21:00 de Chile ya es el dia siguiente en UTC)
-    hoy = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
-    de_hoy = [m for m in mensajes if (m.get("timestamp") or "")[:10] == hoy.isoformat()]
-    humanos = [m for m in de_hoy if not ((m.get("author") or {}).get("bot") or m.get("webhook_id"))]
     print(f"RESUMEN {canal}: hoy {len(de_hoy)} mensajes, {len(humanos)} de humanos")
     print("INDICE (fecha | autor | que dice):")
     for m in mensajes:
