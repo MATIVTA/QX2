@@ -229,7 +229,7 @@ def poner_avatar():
         print(f"aviso: no se pudo cambiar el avatar ({e.code})", file=sys.stderr)
 
 
-def recordatorios(canal, hitos, hoy, yo_id):
+def recordatorios(canal, hitos, hoy, yo_id, anio):
     """Cuenta regresiva en el canal nuevo: un aviso cuando falta 1 día o es hoy."""
     previos = peticion_json("GET", f"/channels/{canal}/messages?limit=50")
     ya = set()
@@ -252,7 +252,7 @@ def recordatorios(canal, hitos, hoy, yo_id):
         cuando = "Hoy" if dias == 0 else "Mañana"
         texto = (f"## ⏳ {cuando} · {hito['titulo']}\n"
                  f"{hito.get('detalle') or ''}{hora}\n"
-                 f"-# Cuenta regresiva del calendario DEMRE · Admisión 2027").strip()
+                 f"-# Cuenta regresiva del calendario DEMRE · Admisión {anio}").strip()
         payload = {"content": texto, "allowed_mentions": {"parse": []},
                    "attachments": [{"id": 0, "filename": marca}]}
         estado, _ = peticion_multipart("POST", f"/channels/{canal}/messages", payload, [(marca, png)])
