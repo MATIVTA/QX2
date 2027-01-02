@@ -1,0 +1,47 @@
+name: Buscar videos en el servidor (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      guild:
+        description: "ID del servidor"
+        required: false
+        default: "1520940076614553650"
+      limite:
+        description: "Mensajes por canal"
+        required: false
+        default: "50"
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Escanear canales
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GUILD: ${{ inputs.guild }}
+          LIMITE: ${{ inputs.limite }}
+        run: |
+          set -euo pipefail
+          UA="DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
+          curl -sS "https://discord.com/api/v10/guilds/$GUILD/channels" \
+            -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" > canales.json
+          jq -r '.[] | select(.type == 0 or .type == 5) | "\(.id)\t\(.name)"' canales.json > lista.tsv
+          echo "canales de texto: $(wc -l < lista.tsv)"
+          echo "[]" > videos.json
+          while IFS=$'\t' read -r cid cname; do
+            msgs=$(curl -sS "https://discord.com/api/v10/channels/$cid/messages?limit=$LIMITE" \
+              -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA")
+            echo "$msgs" | jq --arg cid "$cid" --arg cname "$cname" '
+              [ .[]?
+                | select(((.attachments // []) | map(select(((.content_type // "") | startswith("video/")) or ((.filename // "") | test("\\.(mp4|mov|webm|m4v|avi)$"; "i")))) | length) > 0
+                         or (((.embeds // []) | map(select(.video != null)) | length) > 0))
+                | { canal: $cname, canal_id: $cid, id, timestamp,
+                    autor: .author.username, autor_id: .author.id,
+                    contenido: ((.content // "") | .[0:200]),
+                    adjuntos: [.attachments[]? | select(((.content_type // "") | startswith("video/")) or ((.filename // "") | test("\\.(mp4|mov|webm|m4v|avi)$"; "i"))) | {filename, size, content_type, url, width, height}],
+                    embed_video: [.embeds[]? | (.video.url // empty)] } ]' > tmp.json
+            jq -s 'add' videos.json tmp.json > videos2.json && mv videos2.json videos.json
+          done < lista.tsv
+          echo "===== videos encontrados"
+          jq '{total: length, videos: .}' videos.json
