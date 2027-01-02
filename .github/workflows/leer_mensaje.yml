@@ -9,6 +9,10 @@ on:
       mensajes:
         description: "IDs de mensaje separados por coma"
         required: true
+      solo_adjuntos:
+        description: "1 = listar solo mensajes con adjuntos"
+        required: false
+        default: "0"
 
 jobs:
   leer:
@@ -19,17 +23,27 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           CANAL: ${{ inputs.canal }}
           MENSAJES: ${{ inputs.mensajes }}
+          SOLO_ADJ: ${{ inputs.solo_adjuntos }}
         run: |
           set -euo pipefail
           for m in $(echo "$MENSAJES" | tr ',' ' '); do
+            [ -z "$m" ] && continue
             echo "===== mensaje $m"
             curl -sS "https://discord.com/api/v10/channels/$CANAL/messages/$m" \
               -H "Authorization: Bot $DISCORD_TOKEN" \
               -H "User-Agent: DiscordBot (https://github.com/MATIVTA/QX2, 1.0)" \
-            | jq '{id, timestamp, autor: .author.username, autor_id: .author.id, webhook_id, flags, n_adj: (.attachments | length), adjuntos: [.attachments[]? | {id, filename, size}], textos: [.. | objects | select(.type? == 10) | .content], media: [.components[]? | .. | objects | select(.type? == 12) | .items[]?.media.url], n_comp: (.components | length), embeds: [.embeds[]? | {title, desc_len: ((.description // "") | length), desc: (.description // ""), color, footer: (.footer.text // "")}], reacciones: [.reactions[]? | "\(.emoji.name)x\(.count)"]}'
+            | jq '{id, timestamp, autor: .author.username, autor_id: .author.id, flags, contenido: .content, n_adj: (.attachments | length), adjuntos: [.attachments[]? | {id, filename, size, content_type, url, width, height}], textos: [.. | objects | select(.type? == 10) | .content], media: [.components[]? | .. | objects | select(.type? == 12) | .items[]?.media.url], embeds: [.embeds[]? | {title, desc_len: ((.description // "") | length), video: (.video // null), url}]}'
           done
           echo "===== listado del canal"
-          curl -sS "https://discord.com/api/v10/channels/$CANAL/messages?limit=10" \
+          curl -sS "https://discord.com/api/v10/channels/$CANAL/messages?limit=100" \
             -H "Authorization: Bot $DISCORD_TOKEN" \
             -H "User-Agent: DiscordBot (https://github.com/MATIVTA/QX2, 1.0)" \
-          | jq '[.[] | {id, autor_id: .author.id, flags, adjuntos: [.attachments[]?.filename]}]'
+          | jq --arg solo "$SOLO_ADJ" '
+              [ .[]
+                | select(($solo != "1") or ((.attachments | length) > 0))
+                | { id, timestamp,
+                    autor: .author.username, autor_id: .author.id,
+                    contenido: ((.content // "") | .[0:160]),
+                    adjuntos: [.attachments[]? | {filename, size, content_type, url}],
+                    embed_video: [.embeds[]? | (.video.url // empty)] } ]
+              | {total: length, mensajes: .}'
