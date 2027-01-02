@@ -1,0 +1,55 @@
+name: Icono del servidor (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "ver = solo permisos | aplicar = cambia el icono"
+        required: true
+        default: "ver"
+      ruta:
+        description: "Ruta del PNG en el repo"
+        required: false
+        default: "assets/icono-servidor.png"
+
+jobs:
+  icono:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Permisos y cambio de icono
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GUILD: "1520940076614553650"
+          BOT: "1530023929660309707"
+          MODO: ${{ inputs.modo }}
+          RUTA: ${{ inputs.ruta }}
+        run: |
+          set -euo pipefail
+          UA="DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
+          curl -sS "https://discord.com/api/v10/guilds/$GUILD" -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" > guild.json
+          curl -sS "https://discord.com/api/v10/guilds/$GUILD/members/$BOT" -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" > member.json
+          python3 - <<'PY'
+import json
+g = json.load(open('guild.json')); m = json.load(open('member.json'))
+roles = {r['id']: int(r['permissions']) for r in g['roles']}
+total = roles.get(g['id'], 0)
+for rid in m.get('roles', []):
+    total |= roles.get(rid, 0)
+if any((roles.get(rid, 0) & 8) for rid in m.get('roles', [])) or (roles.get(g['id'], 0) & 8):
+    total |= 8
+print("bot:", m.get('user', {}).get('username'), m.get('user', {}).get('id'))
+print("permisos:", total, "admin:", int(bool(total & 8)))
+print("MANAGE_GUILD:", int(bool(total & 32)))
+PY
+          if [ "$MODO" != "aplicar" ]; then echo "modo ver: no se toca nada"; exit 0; fi
+          if [ ! -f "$RUTA" ]; then echo "ERROR: no existe $RUTA en el repo"; exit 1; fi
+          B64=$(base64 -w0 "$RUTA")
+          jq -n --arg b "data:image/png;base64,$B64" '{icon: $b}' > cuerpo.json
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH "https://discord.com/api/v10/guilds/$GUILD" \
+            -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" -H "Content-Type: application/json" \
+            --data-binary @cuerpo.json)
+          echo "PATCH icono -> $code"
+          if [ "$code" != "200" ]; then echo "respuesta:"; head -c 500 resp.json; exit 1; fi
+          jq -r '"icon_hash: " + (.icon // "null")' resp.json
+          jq -r '"nombre: " + .name' resp.json
