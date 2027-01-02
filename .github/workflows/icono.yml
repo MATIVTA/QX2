@@ -10,7 +10,7 @@ on:
       ruta:
         description: "Ruta del PNG en el repo"
         required: false
-        default: "assets/icono-servidor.png"
+        default: "assets/icono-servidor.png.b64"
 
 jobs:
   icono:
@@ -32,7 +32,11 @@ jobs:
           python3 -c "import json,functools;g=json.load(open('guild.json'));m=json.load(open('member.json'));R={r['id']:int(r['permissions']) for r in g['roles']};t=functools.reduce(lambda a,x:a|R.get(x,0),m.get('roles',[]),R.get(g['id'],0));print('bot',m.get('user',{}).get('username'));print('permisos',t);print('admin',int(bool(t&8)));print('MANAGE_GUILD',int(bool(t&32)))"
           if [ "$MODO" != "aplicar" ]; then echo "modo ver: no se toca nada"; exit 0; fi
           if [ ! -f "$RUTA" ]; then echo "ERROR: no existe $RUTA en el repo"; exit 1; fi
-          B64=$(base64 -w0 "$RUTA")
+          case "$RUTA" in
+            *.b64) base64 -d "$RUTA" > icono.png ;;
+            *) cp "$RUTA" icono.png ;;
+          esac
+          B64=$(base64 -w0 icono.png)
           jq -n --arg b "data:image/png;base64,$B64" '{icon: $b}' > cuerpo.json
           code=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH "https://discord.com/api/v10/guilds/$GUILD" -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" -H "Content-Type: application/json" --data-binary @cuerpo.json)
           echo "PATCH icono -> $code"
