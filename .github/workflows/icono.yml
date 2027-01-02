@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "ver = solo permisos | aplicar = cambia el icono"
+        description: "ver = solo permisos / aplicar = cambia el icono"
         required: true
         default: "ver"
       ruta:
@@ -29,27 +29,12 @@ jobs:
           UA="DiscordBot (https://github.com/MATIVTA/QX2, 1.0)"
           curl -sS "https://discord.com/api/v10/guilds/$GUILD" -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" > guild.json
           curl -sS "https://discord.com/api/v10/guilds/$GUILD/members/$BOT" -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" > member.json
-          python3 - <<'PY'
-import json
-g = json.load(open('guild.json')); m = json.load(open('member.json'))
-roles = {r['id']: int(r['permissions']) for r in g['roles']}
-total = roles.get(g['id'], 0)
-for rid in m.get('roles', []):
-    total |= roles.get(rid, 0)
-if any((roles.get(rid, 0) & 8) for rid in m.get('roles', [])) or (roles.get(g['id'], 0) & 8):
-    total |= 8
-print("bot:", m.get('user', {}).get('username'), m.get('user', {}).get('id'))
-print("permisos:", total, "admin:", int(bool(total & 8)))
-print("MANAGE_GUILD:", int(bool(total & 32)))
-PY
+          python3 -c "import json,functools;g=json.load(open('guild.json'));m=json.load(open('member.json'));R={r['id']:int(r['permissions']) for r in g['roles']};t=functools.reduce(lambda a,x:a|R.get(x,0),m.get('roles',[]),R.get(g['id'],0));print('bot',m.get('user',{}).get('username'));print('permisos',t);print('admin',int(bool(t&8)));print('MANAGE_GUILD',int(bool(t&32)))"
           if [ "$MODO" != "aplicar" ]; then echo "modo ver: no se toca nada"; exit 0; fi
           if [ ! -f "$RUTA" ]; then echo "ERROR: no existe $RUTA en el repo"; exit 1; fi
           B64=$(base64 -w0 "$RUTA")
           jq -n --arg b "data:image/png;base64,$B64" '{icon: $b}' > cuerpo.json
-          code=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH "https://discord.com/api/v10/guilds/$GUILD" \
-            -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" -H "Content-Type: application/json" \
-            --data-binary @cuerpo.json)
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH "https://discord.com/api/v10/guilds/$GUILD" -H "Authorization: Bot $DISCORD_TOKEN" -H "User-Agent: $UA" -H "Content-Type: application/json" --data-binary @cuerpo.json)
           echo "PATCH icono -> $code"
           if [ "$code" != "200" ]; then echo "respuesta:"; head -c 500 resp.json; exit 1; fi
           jq -r '"icon_hash: " + (.icon // "null")' resp.json
-          jq -r '"nombre: " + .name' resp.json
